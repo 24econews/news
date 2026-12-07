@@ -1,0 +1,29 @@
+country:
+  slug: colombia
+  name: Colombia
+  digest_header: "Colombia: El Pulso Económico"
+
+digest:
+  max_articles: 10
+  output_dir: digests/colombia/
+  db_path: economy_colombia.db
+
+rss_feeds:
+  # Direct feed (tested 2026-12-07: 60 items, 45 within 96h, all dated)
+  - name: La República
+    url: https://www.larepublica.co/rss/economia
+
+  # Portafolio's and Valora Analitik's direct feeds carry no publication
+  # dates (undated items would bypass the 96h freshness filter), so both
+  # go through Google News site: searches instead.
+  - name: Portafolio
+    url: https://news.google.com/rss/search?q=economia+site:portafolio.co+when:2d&hl=es-419&gl=CO&ceid=CO:es-419
+
+  - name: Valora Analitik
+    url: https://news.google.com/rss/search?q=site:valoraanalitik.com+when:2d&hl=es-419&gl=CO&ceid=CO:es-419
+
+  - name: El Tiempo
+    url: https://news.google.com/rss/search?q=economia+site:eltiempo.com+when:2d&hl=es-419&gl=CO&ceid=CO:es-419
+
+  - name: El Espectador
+    url: https://news.google.com/rss/search?q=economia+site:elespectador.com+when:2d&hl=es-419&gl=CO&ceid=CO:es-419

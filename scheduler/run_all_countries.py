@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 
-COUNTRIES = ["argentina", "brazil", "chile", "uruguay", "paraguay", "bolivia"]
+COUNTRIES = ["argentina", "brazil", "chile", "uruguay", "paraguay", "bolivia", "peru", "colombia"]
 
 PIPELINE = os.path.join(SCRIPT_DIR, "daily_pipeline.py")
 

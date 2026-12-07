@@ -1,0 +1,33 @@
+country:
+  slug: peru
+  name: Peru
+  digest_header: "Perú: El Pulso Económico"
+
+digest:
+  max_articles: 10
+  output_dir: digests/peru/
+  db_path: economy_peru.db
+
+rss_feeds:
+  # Direct feeds (tested 2026-12-07: ~40 items each, all within 96h; the
+  # URLs answer with a 301 redirect, which feedparser follows)
+  - name: Gestión
+    url: https://gestion.pe/arcio/rss/category/economia/
+
+  - name: El Comercio
+    url: https://elcomercio.pe/arcio/rss/category/economia/
+
+  # No usable direct RSS; Google News site: searches (all items within 96h)
+  - name: La República Perú
+    url: https://news.google.com/rss/search?q=economia+site:larepublica.pe+when:2d&hl=es-419&gl=PE&ceid=PE:es-419
+
+  - name: RPP
+    url: https://news.google.com/rss/search?q=economia+site:rpp.pe+when:2d&hl=es-419&gl=PE&ceid=PE:es-419
+
+  # State news agency — official data releases (BCRP, INEI, MEF)
+  - name: Andina
+    url: https://news.google.com/rss/search?q=economia+site:andina.pe+when:2d&hl=es-419&gl=PE&ceid=PE:es-419
+
+  # Low volume (a few items a week) but high-quality business coverage
+  - name: Semana Económica
+    url: https://news.google.com/rss/search?q=site:semanaeconomica.com+when:2d&hl=es-419&gl=PE&ceid=PE:es-419

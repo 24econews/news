@@ -56,6 +56,24 @@ export const countries: Country[] = [
     active: true,
     sources: ['El Deber', 'Opinión Bolivia', 'Los Tiempos'],
   },
+  // Peru and Colombia: added 2026-12. Active from the start so that Bluesky
+  // links to their first digests don't hit a 404 (inactive countries 404).
+  {
+    slug: 'peru',
+    name: 'Peru',
+    flag: '🇵🇪',
+    language: 'es',
+    active: true,
+    sources: ['Gestión', 'El Comercio', 'La República'],
+  },
+  {
+    slug: 'colombia',
+    name: 'Colombia',
+    flag: '🇨🇴',
+    language: 'es',
+    active: true,
+    sources: ['La República', 'Portafolio', 'El Tiempo'],
+  },
 ]
 
 export function getCountry(slug: string): Country | undefined {

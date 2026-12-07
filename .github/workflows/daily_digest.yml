@@ -95,6 +95,22 @@ jobs:
           cp config_bolivia.yaml scheduler/config_bolivia.yaml
           python scheduler/daily_pipeline.py --country bolivia
 
+      - name: Run Peru pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          cp config_peru.yaml scheduler/config_peru.yaml
+          python scheduler/daily_pipeline.py --country peru
+
+      - name: Run Colombia pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          cp config_colombia.yaml scheduler/config_colombia.yaml
+          python scheduler/daily_pipeline.py --country colombia
+
       - name: Cross-link stories across countries
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

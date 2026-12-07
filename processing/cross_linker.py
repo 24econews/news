@@ -23,6 +23,8 @@ COUNTRY_META = {
     "uruguay":   {"flag": "🇺🇾", "display": "Uruguay",   "path": "digests/uruguay/digest_{date}.md"},
     "paraguay":  {"flag": "🇵🇾", "display": "Paraguay",  "path": "digests/paraguay/digest_{date}.md"},
     "bolivia":   {"flag": "🇧🇴", "display": "Bolivia",   "path": "digests/bolivia/digest_{date}.md"},
+    "peru":      {"flag": "🇵🇪", "display": "Peru",      "path": "digests/peru/digest_{date}.md"},
+    "colombia":  {"flag": "🇨🇴", "display": "Colombia",  "path": "digests/colombia/digest_{date}.md"},
 }
 
 _SYSTEM_PROMPT = (

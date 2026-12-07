@@ -17,6 +17,8 @@ _TITLES = {
     "uruguay": "Uruguay: El Pulso Económico",
     "paraguay": "Paraguay: El Pulso Económico",
     "bolivia": "Bolivia: The Economic Pulse",
+    "peru": "Perú: El Pulso Económico",
+    "colombia": "Colombia: El Pulso Económico",
 }
 
 _BYLINES = {
@@ -26,6 +28,8 @@ _BYLINES = {
     "uruguay": "Análisis generado con IA",
     "paraguay": "Análisis generado con IA",
     "bolivia": "Análisis generado con IA",
+    "peru": "Análisis generado con IA",
+    "colombia": "Análisis generado con IA",
 }
 
 _LANGUAGES = {
@@ -35,6 +39,8 @@ _LANGUAGES = {
     "uruguay": "Spanish",
     "paraguay": "Spanish",
     "bolivia": "Spanish",
+    "peru": "Spanish",
+    "colombia": "Spanish",
 }
 
 _COUNTRY_NAMES = {
@@ -44,6 +50,8 @@ _COUNTRY_NAMES = {
     "uruguay": "Uruguay",
     "paraguay": "Paraguay",
     "bolivia": "Bolivia",
+    "peru": "Peru",
+    "colombia": "Colombia",
 }
 
 SYSTEM_PROMPT = (

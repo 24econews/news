@@ -25,6 +25,8 @@ CONFIG_BY_COUNTRY = {
     "uruguay": "config_uruguay.yaml",
     "paraguay": "config_paraguay.yaml",
     "bolivia": "config_bolivia.yaml",
+    "peru": "config_peru.yaml",
+    "colombia": "config_colombia.yaml",
 }
 
 

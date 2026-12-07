@@ -29,6 +29,8 @@ COUNTRY_OUTPUT_DIRS = {
     "uruguay": "digests/uruguay/",
     "paraguay": "digests/paraguay/",
     "bolivia": "digests/bolivia/",
+    "peru": "digests/peru/",
+    "colombia": "digests/colombia/",
 }
 
 FLAGS = {
@@ -38,6 +40,8 @@ FLAGS = {
     "uruguay": "🇺🇾",
     "paraguay": "🇵🇾",
     "bolivia": "🇧🇴",
+    "peru": "🇵🇪",
+    "colombia": "🇨🇴",
 }
 
 

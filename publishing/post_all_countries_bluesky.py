@@ -18,8 +18,8 @@ logger = logging.getLogger(__name__)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BLUESKY_POSTER = os.path.join(SCRIPT_DIR, "bluesky_poster.py")
 
-POST_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia"]
-STAGGER_SECONDS = 1800
+POST_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia", "peru", "colombia"]
+STAGGER_SECONDS = 1200  # 20 min: 8 countries finish in ~2h20, before the 13:00 UTC Friday newsletter
 
 
 def post_country(country: str, date_str: str, dry_run: bool) -> bool:

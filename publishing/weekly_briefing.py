@@ -28,7 +28,7 @@ from generation.slugify import build_digest_url, build_opinion_url  # noqa: E402
 OPED_DIR = os.path.join(REPO_ROOT, "digests", "opinion")
 SPECIAL_MANIFEST_DIR = os.path.join(REPO_ROOT, "digests", "special")
 
-COUNTRY_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia"]
+COUNTRY_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia", "peru", "colombia"]
 
 COUNTRY_DISPLAY_NAMES = {
     "argentina": "Argentina",
@@ -37,6 +37,8 @@ COUNTRY_DISPLAY_NAMES = {
     "uruguay": "Uruguay",
     "paraguay": "Paraguay",
     "bolivia": "Bolivia",
+    "peru": "Peru",
+    "colombia": "Colombia",
 }
 
 WEEKLY_OUTPUT_DIR = os.path.join(REPO_ROOT, "digests", "weekly")
@@ -45,7 +47,7 @@ MODEL = "claude-sonnet-4-6"
 
 EDITOR_INSTRUCTIONS_TEMPLATE = """You are the editor of 24EcoNews, a weekly economic briefing covering the Mercosur region for a global audience of investors, analysts, and business professionals.
 
-Below are this week's daily digest narratives for 6 countries: Argentina, Brazil, Chile, Uruguay, Paraguay and Bolivia — with MULTIPLE dated digests provided per country (Monday through Friday, whichever days exist), each with its own URL. Also below, in OPED DATA, are any Opinion columns published since last week's briefing.
+Below are this week's daily digest narratives for 8 countries: Argentina, Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia — with MULTIPLE dated digests provided per country (Monday through Friday, whichever days exist), each with its own URL. Also below, in OPED DATA, are any Opinion columns published since last week's briefing.
 
 Write a Mercosur Weekly Briefing with this structure:
 
@@ -86,7 +88,7 @@ When you reference a specific country's development, hyperlink that reference to
 
 ## Country by Country
 
-For each of the 6 countries, write 3-4 short bullet points (fewer only if fewer days of digest data are available for that country — never invent content or pad with a repeated point). Each bullet must:
+For each of the 8 countries, write 3-4 short bullet points (fewer only if fewer days of digest data are available for that country — never invent content or pad with a repeated point). Each bullet must:
 - Cover a distinct development or angle — do not restate the same story across a country's bullets
 - Link to the specific day's digest most relevant to that bullet, using the exact URL from the DATA section for that day
 - Actively vary which day you link across a country's bullets — a reader browsing that country's bullets should end up with links to several different days' digests, not the same (likely most recent) digest repeated every time
@@ -109,7 +111,7 @@ Format:
 - [Specific development, one sentence](url)
 - ...
 
-(continue in this order: Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia)
+(continue in this order: Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, Colombia)
 
 ## Corporate Watch of the Week
 If notable corporate stories appeared this week across any country's Corporate Watch section, highlight the 2-3 most globally significant ones here in brief.

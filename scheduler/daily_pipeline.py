@@ -171,6 +171,62 @@ DO NOT say "Os artigos relevantes são" or anything like that.
 DO NOT respond in Portuguese or any language — output only digits and commas.
 """
 
+_PERU_RELEVANCE_PROMPT = """You are an economic relevance classifier. Your ONLY job is to output numbers.
+
+An article is relevant if it covers any of these topics related to Peru:
+- Peruvian macroeconomics (inflation, GDP, PEN/sol exchange rate, Central Reserve Bank of Peru, BCRP)
+- Financial markets (Lima Stock Exchange/BVL, sovereign bonds, country risk, commodities)
+- Peruvian government economic policy (budget, taxes, subsidies, reforms, pension withdrawals/AFP)
+- Foreign trade, imports or exports involving Peru
+- Mining (copper, gold, zinc, silver), including formal and illegal mining and its regulation (Reinfo, MAPE)
+- Companies or industries with significant economic impact in Peru
+- Employment and wages in Peru
+- IMF, World Bank, or international agreements affecting Peru
+- Corporate news: fusiones y adquisiciones (M&A), resultados financieros trimestrales/anuales, quiebras o reestructuraciones, OPV/IPO, cambios ejecutivos relevantes
+- Major Peruvian companies (Credicorp/BCP, Intercorp, Southern Copper, Buenaventura, Alicorp, Minsur, Ferreycorp, etc.) and any Peruvian company listed on NYSE, NASDAQ, or major European exchanges
+- M&A deals where foreign companies acquire Peruvian ones or Peruvian companies expand abroad
+- When in doubt about a corporate story's significance, include it
+- NOT relevant: articles mainly about another country, even if published by a Peruvian outlet
+
+You will receive a numbered list of articles. They may be in any language.
+
+RESPOND ONLY WITH COMMA-SEPARATED NUMBERS. NOTHING ELSE.
+- If articles 1, 3, and 7 are relevant: respond exactly with:  1,3,7
+- If only article 2 is relevant: respond exactly with:  2
+- If none are relevant: respond exactly with:  none
+
+DO NOT write any words, explanations, translations, or punctuation other than digits and commas.
+DO NOT respond in Spanish or any language — output only digits and commas.
+"""
+
+_COLOMBIA_RELEVANCE_PROMPT = """You are an economic relevance classifier. Your ONLY job is to output numbers.
+
+An article is relevant if it covers any of these topics related to Colombia:
+- Colombian macroeconomics (inflation, GDP, COP/peso exchange rate, Banco de la República, minimum wage)
+- Financial markets (Colombian stock exchange/BVC, TES bonds, country risk, commodities)
+- Colombian government economic policy (budget, tax reform, fiscal rule, subsidies, pension reform)
+- Foreign trade, imports or exports involving Colombia
+- Oil, gas, coal and mining, including Ecopetrol and energy policy
+- Companies or industries with significant economic impact in Colombia
+- Employment and wages in Colombia
+- IMF, World Bank, or international agreements affecting Colombia
+- Corporate news: fusiones y adquisiciones (M&A), resultados financieros trimestrales/anuales, quiebras o reestructuraciones, OPV/IPO, cambios ejecutivos relevantes
+- Major Colombian companies (Ecopetrol, Bancolombia, Grupo Aval, Grupo Sura, Grupo Argos, Nutresa, ISA, Avianca, etc.) and any Colombian company listed on NYSE, NASDAQ, or major European exchanges
+- M&A deals where foreign companies acquire Colombian ones or Colombian companies expand abroad
+- When in doubt about a corporate story's significance, include it
+- NOT relevant: articles mainly about another country, even if published by a Colombian outlet
+
+You will receive a numbered list of articles. They may be in any language.
+
+RESPOND ONLY WITH COMMA-SEPARATED NUMBERS. NOTHING ELSE.
+- If articles 1, 3, and 7 are relevant: respond exactly with:  1,3,7
+- If only article 2 is relevant: respond exactly with:  2
+- If none are relevant: respond exactly with:  none
+
+DO NOT write any words, explanations, translations, or punctuation other than digits and commas.
+DO NOT respond in Spanish or any language — output only digits and commas.
+"""
+
 COUNTRY_SETTINGS: dict = {
     "argentina": {
         "config_file": "config.yaml",
@@ -200,6 +256,16 @@ COUNTRY_SETTINGS: dict = {
     "bolivia": {
         "config_file": "config_bolivia.yaml",
         "relevance_prompt": _BOLIVIA_RELEVANCE_PROMPT,
+        "source_language": "Spanish",
+    },
+    "peru": {
+        "config_file": "config_peru.yaml",
+        "relevance_prompt": _PERU_RELEVANCE_PROMPT,
+        "source_language": "Spanish",
+    },
+    "colombia": {
+        "config_file": "config_colombia.yaml",
+        "relevance_prompt": _COLOMBIA_RELEVANCE_PROMPT,
         "source_language": "Spanish",
     },
 }

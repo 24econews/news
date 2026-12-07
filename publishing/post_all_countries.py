@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 X_POSTER = os.path.join(SCRIPT_DIR, "x_poster.py")
 
-POST_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia"]
+POST_ORDER = ["brazil", "argentina", "chile", "uruguay", "paraguay", "bolivia", "peru", "colombia"]
 STAGGER_SECONDS = 1800
 
 

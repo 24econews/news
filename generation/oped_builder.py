@@ -52,7 +52,7 @@ Your rhetorical style: {style}
 
 Below is recent factual reporting on Brazil and Mercosur economic and political developments.
 
-Before selecting your subject, briefly survey the grounding material from ALL SIX countries — Brazil, Argentina, Chile, Uruguay, Paraguay, and Bolivia — not just the country with the most coverage that week. Brazil often generates the most dramatic headlines simply due to its size and market attention, but do not default to it for that reason alone. Actively consider whether Argentina, Chile, Uruguay, Paraguay, or Bolivia offers a more genuinely contestable, opinion-worthy angle this week — a story where reasonable people looking at the same facts would draw different conclusions.
+Before selecting your subject, briefly survey the grounding material from ALL EIGHT countries — Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, and Colombia — not just the country with the most coverage that week. Brazil often generates the most dramatic headlines simply due to its size and market attention, but do not default to it for that reason alone. Actively consider whether Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, or Colombia offers a more genuinely contestable, opinion-worthy angle this week — a story where reasonable people looking at the same facts would draw different conclusions.
 
 Over time, this column should reflect the full breadth of the Mercosur region, not become a Brazil-only column. Weight your selection accordingly.
 {country_nudge}
@@ -76,6 +76,8 @@ COUNTRY_MENTION_PATTERNS = {
     "uruguay": r"Uruguay(?:an)?",
     "paraguay": r"Paraguay(?:an)?",
     "bolivia": r"Bolivia(?:n)?",
+    "peru": r"Peru(?:vian)?",
+    "colombia": r"Colombia(?:n)?",
 }
 
 
@@ -185,7 +187,7 @@ def build_prompt(persona: Persona, digests: list[dict], force_non_brazil: bool =
         country_nudge = (
             "\nIMPORTANT: The last two published OpEd pieces both focused primarily on Brazil. "
             "This piece MUST focus on a different country — Argentina, Chile, Uruguay, Paraguay, "
-            "or Bolivia. Do not select Brazil as your subject this time, even if its news is more "
+            "Bolivia, Peru, or Colombia. Do not select Brazil as your subject this time, even if its news is more "
             "dramatic.\n"
         )
 
