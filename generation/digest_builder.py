@@ -11,27 +11,29 @@ from ingestion.rss_fetcher import Article
 logger = logging.getLogger(__name__)
 
 _TITLES = {
-    "argentina": "Argentina: El Pulso Económico",
-    "brazil": "Brasil: O Pulso Econômico",
-    "chile": "Chile: El Pulso Económico",
-    "uruguay": "Uruguay: El Pulso Económico",
-    "paraguay": "Paraguay: El Pulso Económico",
+    "argentina": "Argentina: The Economic Pulse",
+    "brazil": "Brazil: The Economic Pulse",
+    "chile": "Chile: The Economic Pulse",
+    "uruguay": "Uruguay: The Economic Pulse",
+    "paraguay": "Paraguay: The Economic Pulse",
     "bolivia": "Bolivia: The Economic Pulse",
-    "peru": "Perú: El Pulso Económico",
-    "colombia": "Colombia: El Pulso Económico",
+    "peru": "Peru: The Economic Pulse",
+    "colombia": "Colombia: The Economic Pulse",
 }
 
 _BYLINES = {
-    "argentina": "Análisis generado con IA",
-    "brazil": "Análise gerada com IA",
-    "chile": "Análisis generado con IA",
-    "uruguay": "Análisis generado con IA",
-    "paraguay": "Análisis generado con IA",
-    "bolivia": "Análisis generado con IA",
-    "peru": "Análisis generado con IA",
-    "colombia": "Análisis generado con IA",
+    "argentina": "AI-generated analysis",
+    "brazil": "AI-generated analysis",
+    "chile": "AI-generated analysis",
+    "uruguay": "AI-generated analysis",
+    "paraguay": "AI-generated analysis",
+    "bolivia": "AI-generated analysis",
+    "peru": "AI-generated analysis",
+    "colombia": "AI-generated analysis",
 }
 
+# Language of the SOURCE articles. Digests are written directly in English
+# (since 2026-12) — there is no separate translation step any more.
 _LANGUAGES = {
     "argentina": "Spanish",
     "brazil": "Portuguese",
@@ -72,7 +74,7 @@ def build_narrative_digest(
     """Generate a Bloomberg-style narrative digest from filtered articles via Claude."""
     title = _TITLES.get(country, _TITLES["argentina"])
     byline = _BYLINES.get(country, _BYLINES["argentina"])
-    language = _LANGUAGES.get(country, "Spanish")
+    source_language = _LANGUAGES.get(country, "Spanish")
     country_name = _COUNTRY_NAMES.get(country, country.capitalize())
     date_str = digest_date.isoformat()
 
@@ -88,7 +90,7 @@ RECENCY RULE (critical):
 - Never present an older statement, data point, or announcement as if it were a new development today.
 
 ---
-PART 1 — MAIN NARRATIVE (600-800 words, required):
+PART 1 — MAIN NARRATIVE (600-800 words, hard maximum 850 words, required):
 
 Before writing, identify what is most newsworthy TODAY specifically — what has changed, what is surprising, what connects to global trends, or what contradicts expectations. Lead with that angle. Do not default to a standard macro-overview structure every day.
 
@@ -107,7 +109,11 @@ Your opening sentence should immediately signal which angle you have chosen. A r
 - Group related themes: fiscal policy, markets, trade, industry, etc.
 - When significant corporate stories exist (earnings results, M&A deals, IPOs, major restructurings), weave them naturally into the narrative. If the company trades internationally, note it explicitly — e.g., "Petrobras, whose ADRs trade on the NYSE, reported quarterly earnings that..."
 - End with a forward-looking paragraph on what to watch next
-- Write in {language}
+- Write in English. The source articles are in {source_language}: write natural, idiomatic English for an international financial readership, as if the piece had been reported in English — not a translation. Keep every figure, date and percentage exactly as the sources give it.
+- Translate translatable acronyms into their standard English form (FMI → IMF, PIB → GDP, BCE → ECB). Keep country-specific institution acronyms that have no English equivalent (e.g. BCRA, BCB, BNDES, BCRP, DANE) and gloss them briefly on first mention (e.g. "the BCRA, Argentina's central bank").
+- Keep proper nouns (people, companies, places) in their original form. Do not put quotation marks around a translated statement unless it is a faithful rendering of words the source actually quotes.
+- Use American English spelling (labor, program, favor). Leave no untranslated {source_language} words in the prose (write "auctioned", not "licitado"). Refer to institutions by their English description where one exists (e.g. "Chile's central bank" or "the Banco Central de Chile", not a bare "the Banco Central").
+- Local-currency amounts: Spanish-language sources often write local pesos with a bare "$". Never leave a bare "$" for a non-US currency — write the currency code (e.g. CLP 1,036 per dollar, ARS 1,450, COP 4,100, PEN S/ 3.75, BRL R$ 5.40). Use "US$" only for US dollars.
 - Do not list articles separately — this must read as one unified piece
 - Attribute key facts to their sources naturally within the text
 - Do NOT insert any headlines, sub-headlines, or title lines inside the narrative body. The narrative should be flowing prose only, with no # headings, no bold title lines, and no lines that summarize the article before the body begins. Start directly with the first sentence of the narrative.
@@ -130,7 +136,7 @@ Rules for this section:
 - Sub-heading format: "### Company Name (Exchange: TICKER)" — list every exchange the company trades on if more than one, e.g. "### Braskem (NYSE: BAK / B3: BRKM5)"
 - Tone: Bloomberg Markets brief — factual, precise, no editorializing
 - Make global significance explicit in every item (international listings, cross-border deals, commodity exposure, etc.)
-- Write the 1-2 sentence update in {language}, but keep "## Corporate Watch" as the section header in English, and keep each "### Company Name (Exchange: TICKER)" sub-heading unmodified — company names and tickers are not translated
+- Write the 1-2 sentence update in English; keep each "### Company Name (Exchange: TICKER)" sub-heading unmodified — company names and tickers are not translated
 - If there are no significant corporate stories today, omit this entire section — do NOT force it
 
 ---

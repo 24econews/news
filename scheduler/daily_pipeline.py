@@ -22,7 +22,6 @@ from generation.digest_builder import build_narrative_digest
 from ingestion.rss_fetcher import fetch_all_feeds
 from processing.image_fetcher import fetch_hero_image
 from processing.relevance_filter import filter_articles
-from processing.translator import translate_digest
 
 logging.basicConfig(
     level=logging.INFO,
@@ -280,7 +279,7 @@ def load_config(path: str) -> dict:
 
 
 def run_pipeline(country: str = "argentina", force: bool = False) -> None:
-    """Execute the full pipeline: fetch → filter → store → publish → translate → push.
+    """Execute the full pipeline: fetch → filter → store → publish (in English) → push.
 
     force: regenerate today's digest even if today's articles were already seen/stored
     in a previous run (bypasses the known-URL dedup against the DB).
@@ -373,17 +372,15 @@ def run_pipeline(country: str = "argentina", force: bool = False) -> None:
 
     path = publish_digest_file(digest_md, today, output_dir)
 
-    # --- Translate to English ---
+    # --- English copy ---
+    # Since 2026-12 the digest is written directly in English (no Opus
+    # translation step). The site, Bluesky, cross-linker, OpEd and briefing all
+    # read .en.md, and the site still reads .md for metadata and search, so the
+    # same English text is written to both files.
     en_path = path.replace(".md", ".en.md")
-    try:
-        logger.info("Translating digest to English…")
-        en_md = translate_digest(digest_md, client, source_language=settings["source_language"])
-        with open(en_path, "w", encoding="utf-8") as f:
-            f.write(en_md)
-        logger.info(f"English digest saved to {en_path}")
-    except Exception as exc:
-        logger.error(f"Translation failed — skipping English digest: {exc}")
-        en_path = None
+    with open(en_path, "w", encoding="utf-8") as f:
+        f.write(digest_md)
+    logger.info(f"English digest saved to {en_path}")
 
     logger.info(f"=== Pipeline complete [{country}] — digest at {path} ===")
     conn.close()
