@@ -1,10 +1,19 @@
 name: Daily Economy Digest
 
 on:
+  # Triggered by cron-job.org (POST .../dispatches with body {"ref":"main"},
+  # no inputs — so every input below takes its default).
   workflow_dispatch:
+    inputs:
+      newsletter:
+        description: "Friday newsletter: live = send to subscribers at/after 13:00 UTC, test = Buttondown draft only, skip = don't touch Buttondown"
+        type: choice
+        options: [live, test, skip]
+        default: live
 
 permissions:
   contents: write
+  issues: write   # for the failure-alert issue at the end
 
 jobs:
   run-digest:
@@ -30,6 +39,14 @@ jobs:
 
       - name: Set SSL certificate path
         run: echo "SSL_CERT_FILE=$(python -c 'import certifi; print(certifi.where())')" >> $GITHUB_ENV
+
+      # One tiny Haiku call. If the Console balance has run out, the run stops
+      # here within a minute and the failure alert names the cause.
+      - name: Preflight — Anthropic API credit
+        id: preflight
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/check_api_credit.py
 
       - name: Run Argentina pipeline
         env:
@@ -129,26 +146,19 @@ jobs:
       # would then fall on next week's exclusive lower bound too — silently
       # and permanently dropped from every Opinion Roundup.
       - name: Generate Weekly Briefing
+        id: briefing
         if: steps.check_day.outputs.is_friday == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python publishing/weekly_briefing.py
 
-      # Newsletter sending moved to a separate Friday-morning workflow
-      # (.github/workflows/send_newsletter.yml) which runs a few hours after
-      # this workflow's Friday run generates the briefing, rather than
-      # sending inline here.
-
-      # - name: Send Weekly Newsletter via Buttondown
-      #   if: github.event_name == 'schedule' &&
-      #       steps.check_day.outputs.is_friday == 'true'
-      #   env:
-      #     BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-      #   run: |
-      #     python publishing/buttondown_sender.py
+      # The Friday newsletter is sent by the last steps of this workflow (see
+      # "Send Weekly Newsletter" below), only once the briefing exists and has
+      # been pushed — never from a fixed-time schedule that could fire before it.
 
       - name: Commit and push new digests
+        id: push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -194,3 +204,61 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: |
           python publishing/oped_bluesky_poster.py --date "$RUN_DATE"
+
+      # Fridays only. Runs after the Bluesky posts and even if one of them
+      # failed (!cancelled), as long as the briefing was generated and pushed.
+      # Waits until 13:00 UTC (9:00 ET in winter) if the run finishes earlier;
+      # a late run (e.g. a re-run after a failure) sends straight away.
+      # Duplicate guard: a live send commits digests/weekly/briefing_<date>.sent;
+      # if that marker exists (a re-run of an already-sent Friday), it skips.
+      - name: Send Weekly Newsletter via Buttondown
+        if: >-
+          !cancelled() &&
+          steps.check_day.outputs.is_friday == 'true' &&
+          steps.briefing.outcome == 'success' &&
+          steps.push.outcome == 'success' &&
+          (inputs.newsletter || 'live') != 'skip'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_MODE: ${{ inputs.newsletter || 'live' }}
+        run: |
+          BRIEFING="digests/weekly/briefing_${RUN_DATE}.md"
+          MARKER="digests/weekly/briefing_${RUN_DATE}.sent"
+          git pull --ff-only origin main || true
+          if [ -f "$MARKER" ]; then
+            echo "Already sent ($MARKER exists) — skipping to avoid a duplicate send."
+            exit 0
+          fi
+          if [ "$NEWSLETTER_MODE" != "live" ]; then
+            python publishing/buttondown_sender.py --file "$BRIEFING" --test-send
+            exit 0
+          fi
+          NOW=$(date -u +%s)
+          TARGET=$(date -u -d "$(date -u +%F) 13:00" +%s)
+          if [ "$NOW" -lt "$TARGET" ]; then
+            echo "Waiting $(( (TARGET - NOW) / 60 )) min until 13:00 UTC…"
+            sleep $(( TARGET - NOW ))
+          fi
+          python publishing/buttondown_sender.py --file "$BRIEFING" --confirm-live-send
+          date -u +%FT%TZ > "$MARKER"
+          git add "$MARKER"
+          git commit -m "Newsletter sent: briefing ${RUN_DATE}"
+          git push origin main || (git pull --rebase origin main && git push origin main)
+
+      # Opens a GitHub issue when any step fails. GitHub emails new issues to
+      # the repo owner, so the alert lands in the inbox within minutes.
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REASON: ${{ steps.preflight.outputs.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$REASON" ]; then REASON="See the run log for the failing step."; fi
+          NOTE=""
+          if [ "$(date -u +%u)" = "5" ] && [ ! -f "digests/weekly/briefing_${RUN_DATE}.sent" ]; then
+            NOTE="It's Friday and the newsletter has NOT been sent. Re-running this workflow will generate and send it (the duplicate guard prevents a second send)."
+          fi
+          printf 'The daily run for %s failed.\n\nReason: %s\n\n%s\n\nRun: %s\n' \
+            "$RUN_DATE" "$REASON" "$NOTE" "$RUN_URL" > /tmp/issue.md
+          gh issue create --title "Daily run failed — ${RUN_DATE}" --body-file /tmp/issue.md

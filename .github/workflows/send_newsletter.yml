@@ -1,11 +1,11 @@
 name: Send Weekly Newsletter
 
+# Manual test tool only. The real Friday send now happens at the end of
+# daily_digest.yml, once the briefing has been generated and pushed — the old
+# fixed 13:00 UTC schedule here could fire before the briefing existed
+# (Nov 27, 2026). This workflow can only ever create a Buttondown DRAFT.
 on:
-  schedule:
-    # Friday 9:00 AM ET = 13:00 UTC (adjust for daylight saving
-    # if needed — ET is UTC-5 in winter, UTC-4 in summer/EDT)
-    - cron: '0 13 * * 5'
-  workflow_dispatch:  # allows manual triggering for testing
+  workflow_dispatch:
 
 jobs:
   send-newsletter:
@@ -26,13 +26,5 @@ jobs:
       - name: Send newsletter for this week's briefing
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-        # Only the real scheduled Friday run is a confirmed live send. A manual
-        # workflow_dispatch (used for testing) stays in safe draft mode by
-        # default — this is the exact path that caused an accidental live send
-        # to real subscribers during testing.
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python publishing/buttondown_sender.py --confirm-live-send
-          else
-            python publishing/buttondown_sender.py --test-send
-          fi
+          python publishing/buttondown_sender.py --test-send
