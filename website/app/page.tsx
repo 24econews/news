@@ -107,7 +107,12 @@ export default async function HomePage() {
                   {c.flag}&nbsp; {c.name}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 leading-snug mb-2 line-clamp-2">
-                  {title || 'Read Today\'s Analysis'}
+                  <Link
+                    href={buildDigestUrl(c.slug, content.date, title)}
+                    className="hover:text-red-600 transition-colors"
+                  >
+                    {title || 'Read Today\'s Analysis'}
+                  </Link>
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">{formatDate(content.date)}</p>
                 {teaser && (
