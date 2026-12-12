@@ -60,7 +60,12 @@ export default function HeroRotator({ items }: { items: HeroItem[] }) {
               {item.country.flag}&nbsp; {item.country.name}
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white mb-4">
-              {item.title || "Read Today's Analysis"}
+              <Link
+                href={buildDigestUrl(item.country.slug, item.content.date, item.title)}
+                className="hover:text-red-200 transition-colors"
+              >
+                {item.title || "Read Today's Analysis"}
+              </Link>
             </h1>
             <p className="text-slate-300 text-sm mb-8">
               {formatDate(item.content.date)}
@@ -106,7 +111,12 @@ export default function HeroRotator({ items }: { items: HeroItem[] }) {
               {item.country.flag}&nbsp; {item.country.name}
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-slate-900 mb-4">
-              {item.title || "Read Today's Analysis"}
+              <Link
+                href={buildDigestUrl(item.country.slug, item.content.date, item.title)}
+                className="hover:text-red-600 transition-colors"
+              >
+                {item.title || "Read Today's Analysis"}
+              </Link>
             </h1>
             <p className="text-slate-500 text-sm mb-8">
               {formatDate(item.content.date)}
