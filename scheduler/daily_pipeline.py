@@ -226,6 +226,9 @@ DO NOT write any words, explanations, translations, or punctuation other than di
 DO NOT respond in Spanish or any language — output only digits and commas.
 """
 
+# Most recent relevant articles passed to the digest writer (cost + recency).
+MAX_DIGEST_ARTICLES = 60
+
 COUNTRY_SETTINGS: dict = {
     "argentina": {
         "config_file": "config.yaml",
@@ -347,8 +350,15 @@ def run_pipeline(country: str = "argentina", force: bool = False) -> None:
     save_articles(conn, new_articles)
 
     # --- Build narrative digest ---
-    logger.info(f"Generating narrative digest from {len(relevant)} relevant articles…")
-    digest_md = build_narrative_digest(relevant, today, country=country, client=client)
+    # Only the most recent relevant articles go to the digest writer. The 96h
+    # fetch window plus a fresh DB on every CI run can yield 200+ relevant
+    # articles (Argentina), which inflates Sonnet input cost and pulls the
+    # narrative toward older news. All relevant articles are still saved above.
+    digest_articles = sorted(relevant, key=lambda a: a.published_at, reverse=True)[:MAX_DIGEST_ARTICLES]
+    if len(digest_articles) < len(relevant):
+        logger.info(f"Capping digest input to the {len(digest_articles)} most recent of {len(relevant)} relevant articles")
+    logger.info(f"Generating narrative digest from {len(digest_articles)} relevant articles…")
+    digest_md = build_narrative_digest(digest_articles, today, country=country, client=client)
 
     # --- Fetch hero image ---
     title_match = next(
