@@ -3,14 +3,6 @@
 > TITLE: Paraguay's Growth is Real, But Its Government is Handing the IMF the Keys
 > DATE: 2026-09-04
 
-The Mercosur-EU agreement is generating real export gains in Argentina and Uruguay. Bolivia is in institutional freefall. Paraguay's fiscal crisis has a "hidden debt" angle I've already covered recently. Chile's recession is real but its contestability this week sits mainly in technical monetary policy debates. Uruguay's gap between external credibility and domestic stagnation is interesting but well-trodden. Brazil's fiscal debate is loud but consumed most recent columns.
-
-What stands out as genuinely contestable this week — where reasonable people looking at the same facts would draw sharply different conclusions — is **Paraguay's 2027 budget**, specifically the collision between its remarkable growth rates (5.9% in the first half, second-fastest in South America) and a fiscal structure the IMF itself has exposed as carrying a 3.5% of GDP deficit, with a proposed budget that independent economists call "neither sustainable nor realistic," and Congress debating raising the deficit ceiling to 6% of GDP. The contestability: is Paraguay a genuine development success story whose fiscal slippage is manageable, or is it a sovereignty trap in the making — a country being pushed toward IMF conditionality precisely when its growth figures suggest it should have the leverage to chart its own course?
-
-This is the right angle for my perspective: the IMF is being invited in through the fiscal back door while Paraguay grows faster than almost anyone in the hemisphere.
-
----
-
 Paraguay is growing at nearly 6% annually, positioning itself as the second-fastest expanding economy in South America, and it is about to hand the IMF the keys to its fiscal house through a door left open by its own government's accounting failures. That is the central paradox deserving honest scrutiny this week — not because growth is illusory, but because a country with this much productive momentum has no strategic reason to be negotiating under IMF conditionality, and every reason to be furious that it finds itself doing so anyway.
 
 The numbers from Asunción are simultaneously impressive and alarming. The soy complex injected USD 3.5 billion into the economy through July. Exports grew 26% year-on-year. The World Bank reclassified the country as upper-middle-income. And then, sitting directly beside those figures: a USD 280 million debt that did not appear in the Ministry of Economy and Finance's own records. A public sector whose wages, pensions, and debt service absorb nearly 70% of budget rigidity. An IMF assessment exposing a fiscal deficit of 3.5% of GDP. A proposed 2027 budget that independent economists, former ministers, and the Fund itself describe as structurally implausible — with some congressional factions pushing to raise the deficit ceiling to 6% of GDP and rewrite the reference monetary indicators in the Fiscal Responsibility Law.

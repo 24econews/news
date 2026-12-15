@@ -3,10 +3,6 @@
 > TITLE: Mining Engineers' Copper Bet Trumps Bond Market's Argentine Panic
 > DATE: 2026-12-04
 
-Argentina attracted the most raw coverage this week — the LNG final investment decision, Vicuña, country risk, bond spreads. Bolivia generated genuine drama around diesel prices and transport strikes. But the single most opinion-worthy story — where reasonable people looking at the same facts would reach opposite conclusions — is the BHP-Lundin Vicuña commitment in Argentina: $8.7 billion in copper-gold mining locked in under RIGI, at exactly the moment country risk is brushing 1,000 basis points. That tension between the longest capital cycle in commodities and the shortest political memory in emerging markets is where the real argument lives.
-
----
-
 The bond market is screaming one thing and the mining engineers are doing another — and in commodities, the engineers are usually right.
 
 When BHP and Lundin Mining confirmed the $8.7 billion final investment decision for the Vicuña copper-gold project in San Juan last week, the headline looked almost designed to provoke: Argentina's country risk had just touched 1,094 basis points intraday, the AO28 bond was trading to yield more than 15% annually, and the forward rate between the Bonar 2027 and the AO28 had spiked above 40% nominal — essentially a market verdict that anything maturing after the October 2027 presidential elections carries meaningful default probability. Into that environment, two of the world's most sophisticated mining majors dropped nearly nine billion dollars and said: we're in.

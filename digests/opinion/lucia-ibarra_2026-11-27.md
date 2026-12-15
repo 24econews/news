@@ -3,12 +3,6 @@
 > TITLE: Paraguay's Banking Collapse Sabotages Its Itaipú Renegotiation Leverage With Brazil
 > DATE: 2026-11-27
 
-The collapse of Ueno Bank in Paraguay has generated some editorial attention this week, but its deepest geopolitical implication has gone largely unremarked: this is not simply a story of private banking fraud. It is a story about what happens when a small, landlocked nation's most critical strategic asset — the binational hydroelectric facility that underpins its entire fiscal architecture — becomes hostage to a domestic financial scandal, and must negotiate its own sovereignty from a position of institutional weakness.
-
-That is the story worth telling.
-
----
-
 When Itaipú Binacional, the world's largest hydroelectric generator by output, deposited funds in a recently established Paraguayan bank with governance deficiencies and an asset concentration that any competent supervisor should have flagged within months, it did not merely commit a financial error. It handed Brazil — Paraguay's co-sovereign in the binational enterprise and its counterpart in Annex C renegotiations — a negotiating advantage that Brasília did not need to manufacture. Paraguay's Foreign Minister this week pledged restitution of roughly USD 220 million in frozen Itaipú funds to his Brazilian counterpart without disclosing any mechanism or timeline. That is not a diplomatic conversation between equals. That is a debtor explaining himself.
 
 The renegotiation of Annex C — the financial annex governing how the energy surplus Paraguay sells to Brazil is priced — is precisely the terrain on which Asunción has the most to gain and the most to lose in the coming decade. ANDE, Paraguay's national electricity utility, is projected to absorb losses of USD 389 million in 2026 alone under the current tariff structure. The country generates far more power than it can consume domestically and is constitutionally obligated to sell its surplus exclusively to Brazil, at rates that have historically undervalued Paraguayan energy sovereignty. The renegotiation of those terms is therefore not a technical matter. It is the central mechanism by which Paraguay can recapture the developmental dividend of its natural endowment. And the government of Santiago Peña has just walked into that negotiation with a former Economy Minister under arrest, USD 220 million of binational funds frozen, and the new Itaipú Director General — appointed amid the scandal — already facing questions about his own prior relationship with the failed bank.

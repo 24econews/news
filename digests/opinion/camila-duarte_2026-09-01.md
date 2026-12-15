@@ -3,12 +3,6 @@
 > TITLE: Bolivia's IMF-backed reform ignores the politics of pain distribution.
 > DATE: 2026-09-01
 
-The poverty statistics from Argentina's two-speed economy are striking. So is Chile's copper paradox. Brazil's fiscal spiral is always tempting. But the story that most demands an opinion — one where reasonable people genuinely disagree, where the facts are contestable and the stakes are civilizational — is Bolivia's.
-
-Here is a government attempting a fiscal adjustment that is arguably necessary, under IMF conditions that are explicitly acknowledged, while watching its economy minister get censured and expelled, its eastern agricultural sector issue ultimatums, and its citizens absorb a diesel shock against a backdrop of 3.6% GDP contraction, 25% currency devaluation, and $2.7 billion in losses from blockades. Reasonable people look at those same facts and reach different conclusions: some see a reform that must not blink; others see a population being asked to absorb an adjustment that never touches the underlying structural failures. That tension is genuinely contestable. And it is the kind of story this column exists to address.
-
----
-
 The IMF did not design Bolivia's fuel crisis. But it is financing the political conditions under which ordinary Bolivians are paying for it, and that distinction matters more than the program's architects care to admit.
 
 When President Rodrigo Paz's government publicly acknowledged that Supreme Decree 5676 — setting diesel at Bs 18, a sharp hike from the subsidized rate — was an explicit IMF condition, it handed opponents a weapon and citizens a bill simultaneously. The parliamentary censure and removal of Economy Minister José Gabriel Espinoza was, in the cold reading of events, a political institution performing its constitutional function. But it also exposed something deeper: an adjustment program whose logic is sound at the macro level and whose pain is concentrated at the micro level, with no visible mechanism for distributing the costs fairly between those who caused the crisis and those who are now being asked to absorb it.

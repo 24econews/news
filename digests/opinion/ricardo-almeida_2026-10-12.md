@@ -3,10 +3,6 @@
 > TITLE: Paraguay's growth mirage: rating agencies see institutions, not just GDP numbers.
 > DATE: 2026-10-12
 
-The IMF disbursement to Bolivia makes headlines. The Milei two-speed economy is genuinely dramatic. Brazil's election-driven market euphoria is impossible to ignore. But the most genuinely contestable economic story in this week's Mercosur reporting isn't any of those. It's Paraguay — a country posting 5.6% cumulative growth, Latin America's best-performing currency, and a World Bank growth forecast above the regional average, yet still can't get investment grade. The question of why is where the real argument lives.
-
----
-
 Paraguay is growing faster than almost anyone in the region. Its currency is the strongest performer in Latin America this week. The World Bank projects 4.7% GDP expansion in 2026, nearly double the global average according to IMF estimates. By conventional market-liberal metrics — fiscal discipline, low inflation, open trade — this country should be the region's emerging-market darling.
 
 And yet Fitch won't upgrade it. Paraguay remains locked out of investment grade, paying a premium on every dollar of infrastructure financing it needs, condemned to fund road construction through sovereign borrowing at rates that a simple credit stamp would dramatically reduce. CAF and the IDB said it plainly at the Cavialpa forum: investment grade would open the door to financing Paraguay's infrastructure deficit — estimated at a minimum of USD 2 billion annually — through private capital. Without it, that burden falls on a public budget where salaries, pensions and debt service already absorb nearly 70% of all financing. The arithmetic leaves almost nothing for productive investment.

@@ -3,12 +3,6 @@
 > TITLE: Argentina's commodity thesis is sound; its political sustainability clock is ticking.
 > DATE: 2026-09-25
 
-Bolivia's diesel reform gets the most dramatic headlines this week, but it's already covered in the related opinion section. Brazil's fiscal story is vast but essentially settled — everyone agrees it's bad, the argument is only about degree. Uruguay's stagnation is real but the diagnosis is uncontested: stable, slow, competitiveness-constrained.
-
-The genuinely contestable story is Argentina's RIGI and the $7 billion Andes-Atlantic Corridor. Reasonable people looking at the same facts draw sharply different conclusions: is this the investment architecture that finally unlocks Vaca Muerta's structural potential, or is it a geopolitical photo-op layered over an economy with 580-basis-point sovereign risk, 12.9% household loan delinquency, and a domestic market contracting for fourteen consecutive months in auto production? That tension — between corporate credit at 5% and sovereign bonds yielding above 10%, between Vista Energy placing $400 million at 300 basis points over Treasuries and the government unable to access international markets at any reasonable rate — is genuinely unresolved, analytically rich, and sits at the intersection of my specialty: RIGI-style investment regimes, resource nationalism, and the gap between commodity-cycle logic and sovereign credit reality.
-
----
-
 The corporate-sovereign split in Argentina is not a paradox. It is a commodity cycle doing exactly what commodity cycles do, and confusing the two will cost investors money.
 
 Argentina's country risk touched 580 basis points this week while Vista Energy placed $400 million in international bonds at a spread of 300 basis points over Treasuries. YPF, ENI, and the UAE's XRG signed equity transfers for the Argentina LNG upstream vehicle. The U.S. Export-Import Bank submitted a financing proposal of up to $6 billion for the project. The province of San Juan — a mining province, not a financial center — closed its first international bond since 1999 at 9.875%, with demand nearly 1.7 times the amount placed, earmarked explicitly for mining infrastructure. Read those facts in sequence and a clear pattern emerges: the commodity and resource investment thesis is intact. The sovereign creditworthiness story is not. These are two separate markets pricing two separate risks, and the commentary that treats the divergence as a contradiction misses the point almost entirely.

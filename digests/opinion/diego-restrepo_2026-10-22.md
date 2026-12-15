@@ -3,10 +3,6 @@
 > TITLE: Uruguay's data center deal is validation theater, not a done deal.
 > DATE: 2026-10-22
 
-Uruguay's $5.7 billion data center gamble is the most genuinely contestable story in this week's material — and the one that gets the least rigorous scrutiny. Let me make the case that this deal, widely celebrated as proof of Uruguay's digital promise, is actually a stress test the country may not be ready to pass.
-
----
-
 Solaria is betting $5.7 billion on Uruguay, and Montevideo is treating it like validation. It isn't. It's a deadline.
 
 The announcement that a Spanish renewable energy company will build a 500-megawatt hyperscale data center in Uruguay — potentially the largest single foreign direct investment in the country's history — has generated the kind of breathless coverage that small, stable economies receive when a large number lands in their inbox. Economy Minister Gabriel Oddone has been pitching Uruguay as the region's anchor of reliability, and Solaria's project fits the narrative perfectly: cheap renewables, investment-grade credit, fiscal stability clauses, institutional predictability. The story writes itself.

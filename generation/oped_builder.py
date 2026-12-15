@@ -64,7 +64,9 @@ Write with conviction and a clear point of view — this is opinion writing, not
 
 Structure: a sharp opening that states your thesis, 3-4 paragraphs of argument grounded in specific facts, a closing that doesn't hedge.
 
-Do not include a byline or title — just the piece itself."""
+Do not include a byline or title — just the piece itself.
+
+Do your survey and story selection silently. Your output is published exactly as written, so it must contain ONLY the column: no preliminary note explaining which story you chose or why, no "---" separator lines, and no references to "this week's material", "the grounding material", "the reporting provided" or "this column"."""
 
 # Word-boundary patterns for each country's name plus its common English
 # adjectival form (e.g. "Brazilian"), used to mechanically infer which
@@ -259,7 +261,24 @@ def generate_headline(piece: str) -> str:
     return response.content[0].text.strip()
 
 
+def strip_planning_note(piece: str) -> str:
+    """Remove a story-selection note Sonnet sometimes writes before the column.
+
+    The leak always takes the same shape: a short note, then a "---" line, then
+    the column. A stylistic "---" divider inside a column comes much later, so
+    only a lead-in under 30% of the piece's words is treated as a note.
+    """
+    parts = re.split(r"\n\s*---\s*\n", piece.strip(), maxsplit=1)
+    if len(parts) == 2:
+        lead, rest = parts
+        if len(lead.split()) < 0.3 * len(piece.split()):
+            logger.warning(f"Stripped a {len(lead.split())}-word planning note from the OpEd output: {lead[:120]!r}")
+            return rest.strip()
+    return piece.strip()
+
+
 def save_oped(persona: Persona, day: date, headline: str, piece: str) -> str:
+    piece = strip_planning_note(piece)
     os.makedirs(OPED_OUTPUT_DIR, exist_ok=True)
     path = os.path.join(OPED_OUTPUT_DIR, f"{persona.slug}_{day.isoformat()}.md")
     metadata = (
@@ -336,7 +355,7 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
         return
 
     logger.info("Generating OpEd piece via Claude Sonnet…")
-    piece = generate_oped(prompt)
+    piece = strip_planning_note(generate_oped(prompt))
 
     logger.info("Generating headline via Claude Haiku…")
     headline = generate_headline(piece)

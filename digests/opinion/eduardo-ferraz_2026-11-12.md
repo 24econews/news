@@ -3,10 +3,6 @@
 > TITLE: Strong macro cannot substitute for strong institutions: Paraguay's Ueno test
 > DATE: 2026-11-12
 
-The Paraguay crisis deserves the column this week. It is the region's most genuinely contestable story: a country with real, documented macroeconomic strength — 5.7% cumulative growth through August, IMF projections nearly double the global average, inflation under control — that has simultaneously suffered one of the most severe institutional failures in its democratic history. Reasonable people looking at the same facts genuinely disagree about whether the Ueno Bank collapse is a containable supervisory episode or a structural indictment of Paraguay's governance model. That tension is worth unpacking with precision.
-
----
-
 Paraguay's Ueno Bank crisis is not, at its core, a banking story. It is a stress test of the proposition that strong macroeconomic fundamentals can substitute for strong institutions — and the results are unambiguous. They cannot.
 
 The facts on the ground are damaging enough in isolation. A single digital bank, whose non-performing loan ratio jumped from 0.10% to 14.49% before its collapse, managed to accumulate deposits from Itaipú Binacional (US$163.8 million), the national electricity utility ANDE (US$21 million), the social security institute IPS (exposure exceeding US$500 million by internal estimates), Petropar, Senave, Yacyretá's pension fund, and the Ministry of Economy's own Caja Fiscal (roughly US$60 million). The former president of the Banco Central del Paraguay has been arrested. The 5G network concessionaire linked to the same group faces contract termination. The national port project in Asunción has stopped. The core banking tender for the state development bank is under review. By the time the guaraní became, by Bloomberg's accounting, the world's worst-performing currency, the institutional cascade had long since exceeded anything that could be called a contained supervisory failure.

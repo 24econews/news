@@ -3,10 +3,6 @@
 > TITLE: Paraguay's Growth Story Masks Institutional Rot Exposed by Ueno Collapse
 > DATE: 2026-11-05
 
-The most opinion-worthy angle this week isn't Brazil's monetary meltdown or Argentina's country-risk spiral — it's Paraguay's Ueno Bank collapse. Here is a story where the same facts genuinely support opposing conclusions: optimists see an isolated failure in an otherwise robust financial system, while skeptics see governance rot underneath record GDP growth numbers. That contestability, combined with the story's largely ignored status relative to its true significance, makes it the right target.
-
----
-
 Paraguay has spent years selling the world a seductive story: lowest flat-tax rate in the Southern Cone, hydroelectric abundance, five-plus percent growth, the region's only genuinely dynamic frontier economy. The Ueno Bank implosion just stress-tested every premise of that narrative, and the system is showing cracks that no amount of GDP cheerleading can paper over.
 
 Let me be precise about what actually happened, because the numbers matter here. The Instituto de Previsión Social — Paraguay's main pension fund — went from roughly USD 20 million in deposits at Ueno to USD 345 million in a compressed window of time. The Banco Central del Paraguay apparently watched this happen and said nothing publicly until the whole structure collapsed. ANDE, the state electricity utility, also had funds trapped — both from its infrastructure budget and its own pensioners' fund. At least 27 individuals have been charged, assets seized, the BCP president resigned, a director resigned, and an emergency law had to be rammed through the Senate to accelerate deposit returns. This is not a rounding error in an otherwise healthy system. This is a supervisory failure of the first order.

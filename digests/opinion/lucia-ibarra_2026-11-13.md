@@ -3,10 +3,6 @@
 > TITLE: Mercosur's Fatal Flaw: No Architecture to Stop Financial Capture
 > DATE: 2026-11-13
 
-The story that demands a column isn't Brazil's fiscal drama or Argentina's inflation print. It's Paraguay — and specifically what the Ueno Bank collapse reveals about the structural vulnerability of small Mercosur economies when their institutions are captured by politically connected capital, and when the region has no collective architecture to respond.
-
----
-
 The numbers from Asunción this week read like a confession that no one in the region's financial capitals wanted to hear. Ueno Bank's non-performing loan ratio jumped from 0.10% to 14.49% in the period before intervention. The Deposit Guarantee Fund will exhaust half its total resources covering the fallout. Itaipú Binacional — the binational hydroelectric engine that generates a substantial share of Paraguayan state revenue — had over USD 163 million frozen inside a single digital bank. The Caja Fiscal, the pension fund for public employees, reportedly committed the equivalent of USD 60 million to the same institution. The former president of the Banco Central del Paraguay has been arrested. A prosecutorial team entered the central bank itself to investigate. And through all of this, the guaraní posted the steepest depreciation of any currency in the world at the moment the presidential resignation was announced.
 
 This is not a story about one rogue bank. It is a story about what happens when an economy grows at nearly double the global average — the IMF projected 5.7% expansion through August — but builds that growth on an institutional foundation too porous to withstand the weight of politically connected capital. The Vázquez group didn't simply mismanage a bank. It systematically captured state resources across Itaipú, Yacyretá, Senave, Petropar, and Conatel, apparently leveraging political relationships that nobody in the supervisory chain was willing to interrupt. As analyst Manuel Ferreira put it with appropriate bluntness: "They stole a bank." And they did so, it appears, while regulators watched for ten months before acting.

@@ -3,12 +3,6 @@
 > TITLE: Paraguay's Fiscal Virtue Was Always Regulatory Theater
 > DATE: 2026-11-23
 
-The story that most deserves a sharply argued opinion column this week isn't Brazil's fiscal theater, Argentina's bond rout, or Chile's copper curse. It's Paraguay — specifically the Ueno Bank collapse, and what it reveals about a country that wore the badge of regional fiscal virtue while its regulatory apparatus was being quietly hollowed out.
-
-This is the most genuinely contestable story in the material: Paraguay had real macroeconomic achievements to point to, real growth numbers, real institutional reforms — and yet a catastrophic supervisory failure unfolded in plain sight, implicating state-owned entities, the central bank itself, and the binational hydroelectric giants. Reasonable people can disagree about how much blame falls on the government versus inherited dysfunction, and about whether the DNIT tax merger and ministerial consolidation represent genuine reform or cosmetic reshuffling. That's the column.
-
----
-
 Paraguay built a reputation as the region's quiet overachiever — low taxes, open trade, a currency that didn't implode every decade, and growth rates that made its neighbors look incompetent. The Ueno Bank collapse has just handed that reputation to a shredder. The question worth asking now isn't merely how a single institution accumulated a $1.5 billion hole. It's how a country that lectures the region about fiscal discipline allowed state entities — Itaipú, Yacyretá, the IPS pension fund — to park public money in a bank that didn't meet its own internal eligibility criteria, while the regulator watched, and in some cases apparently helped.
 
 The numbers are damning on their own terms. The Banco Central del Paraguay confirmed a preliminary shortfall of up to $1.5 billion at the intervened institution. The Ministry of Economy acknowledged that at least $888 million in public funds is directly at risk — equivalent to roughly two percentage points of GDP in a country whose fiscal deficit had already reached 2.3% of GDP through October. The Chamber of Deputies passed a 2027 budget projecting a 3.9% deficit, a figure the private sector calls unsustainable and that one former finance minister described as evidence that "investment grade went to the economic leadership's head." These are not the fiscal coordinates of a model economy. They are the coordinates of a country that mistook low tax rates for sound governance.

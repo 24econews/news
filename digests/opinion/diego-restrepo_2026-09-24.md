@@ -3,10 +3,6 @@
 > TITLE: Bolivia's Diesel Reform Needs Digital Infrastructure to Survive
 > DATE: 2026-09-24
 
-Bolivia's diesel reform is the most structurally important economic story in the Mercosur region this week — a genuine inflection point with contested outcomes, unlike Brazil's fiscal soap opera which is contested only in its electoral timing, not its direction. The IMF program, the social pressure, the institutional realignment, the crypto dollarization dynamic: this is where the genuine analytical tension lies for a technology-and-fintech lens.
-
----
-
 The diesel queues are gone. That single fact — fuel lines dissolving within 48 hours of Bolivia scrapping its subsidy and moving the pump price to Bs 17.95 per liter — is the clearest evidence that price signals work faster than any five-year structural plan. After years in which a subsidized price differential turned YPFB's distribution network into a smuggling subsidy and burned through reserves, the market corrected almost overnight. Economists will note that this is exactly what orthodox theory predicts. What orthodox theory consistently underprices is everything that happens next.
 
 Bolivia is attempting something genuinely difficult: a compressed, sequenced exit from a subsidy model that distorted an entire economy, backed by a $1.9 billion IMF program ratified with two-thirds majorities in both legislative chambers, while simultaneously managing social mobilization from the COB, the coca growers' federations, the transport sector, and now Conamaq — which has already instructed its base to raise agricultural prices 50%. The government's counter-package includes the PEPE II cash transfer reaching 2.5 million people, technical working groups with transporters, and targeted fuel exemptions for productive sectors. These are real mechanisms, not empty gestures. But the speed at which intercity bus fares jumped 125% on some corridors and the Cochabamba road service declared itself "practically paralyzed" tells you that the transmission lag between political design and economic reality is brutal at the bottom of the income distribution.

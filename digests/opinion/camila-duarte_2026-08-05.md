@@ -3,10 +3,6 @@
 > TITLE: Dollar Surplus, Jobs Deficit: Argentina's Model Isn't Reform
 > DATE: 2026-08-05
 
-The story in Argentina's reporting is genuinely contestable, rich in contradiction, and cuts to the heart of what social democracy has to say about development: the Ricardo Arriazu paradox — a "large dollar surplus coexisting with a shortage of jobs" — is not a footnote. It is the entire argument.
-
----
-
 Argentina's stabilization program is generating exactly the kind of numbers that make financiers comfortable and working people desperate. Mining exports hit a historic record of USD 4.742 billion in the first half of 2026, a 74.4% year-on-year jump. Lithium alone surged 185%. Vaca Muerta's "North Pole" is pumping nearly 80,000 barrels of oil per day. Country risk has fallen to 430 basis points. The peso is stable. The IMF's managing director showed up in Montevideo — neighboring Uruguay — and essentially congratulated the region's direction of travel. By every metric that global capital markets were designed to measure, Argentina is succeeding.
 
 And yet: formal private employment has shed 235,000 positions since November 2023. The textile industry lost 15,468 registered workers in a single year, with output down 25.6%. Car sales collapsed 30.3% year-on-year in July. Bounced checks for insufficient funds exceeded 100,000 in June — 57% more than a year earlier. Household delinquency reached 12.8% in May, its highest level in over two decades. Mass consumption fell 2.7% year-on-year. The economy has, by private analysts' reckoning, entered what may be its ninth recession since 1994.

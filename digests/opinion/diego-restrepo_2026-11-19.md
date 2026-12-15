@@ -3,14 +3,6 @@
 > TITLE: Paraguay's fintech boom masked a supervisory collapse that regional investors ignored.
 > DATE: 2026-11-19
 
-Brazil gets three days of wall-to-wall fiscal drama, so let me genuinely survey the other five before defaulting to the loudest signal in the room.
-
-Argentina: a genuinely compelling split between record surpluses and a $17 billion 2027 financing gap — but that tension is primarily a fiscal-political story, not a technology one. Chile: the AFP derivatives loss story is striking, but it's about pension fund risk management, not my lane. Uruguay: interesting open banking legislation, but too thin to build a column around. Bolivia: structural collapse of a gas-dependent model — important, but no meaningful technology angle.
-
-Paraguay: now this is different. The Ueno Bank crisis is enormous — $1.5 billion shortfall, state entities with governance ties to the failed bank, arrested regulators, Fitch on negative watch — and embedded in the reporting is a detail that should stop any technology-and-finance observer cold: Ueno had bonds listed in New York, the BCP apparently identified seven warning signals that weren't acted on, and this is happening in a country that *the reporting explicitly notes* had been courting crypto mining and data center investment using its Itaipú energy quota. A fintech-adjacent banking collapse in the region's fastest-growing economy, inside a regulatory framework that failed completely — that is genuinely contestable, genuinely in my area, and genuinely underreported relative to Brazil's noise.
-
----
-
 Paraguay's Ueno disaster is the fintech regulation story the region didn't want to have.
 
 The numbers from Asunción this week should disturb anyone who has spent the last three years cheering on Latin America's digital finance boom. Ueno Bank — an institution that placed bonds in New York markets, attracted retail depositors by the millions, and operated in what was nominally Latin America's most dynamic economy — has collapsed with a preliminary asset-liability gap of $1.5 billion. At least $888 million in public funds from state entities including Itaipú, Yacyretá, Petropar, and the IPS pension fund are directly committed. The Banco Central del Paraguay's own Superintendent of Banks and chief legal officer have been arrested. And the BCP, it now emerges, identified warning signals at the institution and allowed it to continue operating for ten months while loans to related parties accumulated. This is not a rounding error in an otherwise sound system. This is a supervisory failure of the first order, inside the jurisdiction that international investors had been praising most effusively for its stability.

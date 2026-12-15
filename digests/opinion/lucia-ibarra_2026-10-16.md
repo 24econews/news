@@ -3,10 +3,6 @@
 > TITLE: Paraguay Must Call Brazil's Bluff on Itaipú Before Bolsonaro Returns
 > DATE: 2026-10-16
 
-The Annex C story is the most genuinely contestable angle in this week's reporting — a small economy's energy sovereignty claim against its giant neighbor, complicated by the fact that Brazilian electoral politics could render any negotiated deal null before the ink dries. Reasonable people looking at the same facts disagree: is Paraguay right to press its claim now, or is it overplaying its hand? That's the column.
-
----
-
 The most consequential energy negotiation in South America right now is not taking place in Brasília or Buenos Aires. It is happening along the banks of the Paraná River, where Paraguay is trying to extract from Brazil a fair revision of Annex C of the Itaipú Treaty — the instrument that determines how much Asunción actually receives for co-owning one of the world's most powerful hydroelectric dams. And it is happening, with brutal irony, at precisely the moment when a Bolsonarist resurgence in Brazil's Congress threatens to bury any agreement before it is ever ratified.
 
 This is what sovereignty looks like in practice: not abstract declarations, but kilowatt-hours and royalties and the asymmetric power of a small country sitting beside a giant one that controls the terms of the relationship. The numbers reported this week make the stakes plain. Yacyretá delivered 17.5% more energy to Paraguay's ANDE during the analyzed period, yet simultaneously remitted USD 23 million less to the Paraguayan state under the current Annex C — more energy in, less money back. That is not a technical anomaly. That is the architecture of dependency written into treaty language negotiated under conditions that never served Paraguay as an equal partner. It is, frankly, the same logic that the IMF embeds into its structural adjustment programs: the terms of engagement favor the stronger party, and the weaker one is expected to call this arrangement cooperation.

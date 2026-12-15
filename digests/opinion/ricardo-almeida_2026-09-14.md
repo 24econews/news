@@ -3,10 +3,6 @@
 > TITLE: Milei's Argentina: Market Success Built on Manufacturing Collapse
 > DATE: 2026-09-14
 
-The most opinion-worthy angle this week isn't Brazil's fuel subsidies — messy as they are — nor Bolivia's IMF drama, which largely follows a predictable stabilization script. The genuinely contestable story is Argentina's: a government receiving applause on Wall Street while its domestic industrial economy is structurally collapsing, and where reasonable people looking at the same numbers draw diametrically opposed conclusions about whether the Milei program is working.
-
----
-
 Javier Milei's Argentina is producing exactly the kind of economy that makes market liberals uncomfortable: one that is genuinely succeeding on the metrics we care about most — fiscal discipline, disinflation, reserve accumulation, sovereign credibility — while destroying the productive base that those achievements are supposed to serve. Applauding selectively from this would be intellectually dishonest. The numbers demand a harder look.
 
 Start with what is genuinely impressive. Two consecutive years of primary fiscal surplus. International reserves rebuilt to $50.6 billion. YPF placing $1.2 billion in nine-year paper at 300 basis points over Treasuries — the tightest spread in the company's history, with $2.2 billion in demand — the largest Argentine corporate issuance in eleven years. The JP Morgan country risk index at 485 basis points, a multi-month low, holding ground even as 10-year U.S. Treasuries push toward 5%. Monthly inflation at 1.7% in August, the softest reading in fourteen months. These are not confected numbers. They represent a genuine macro stabilization that Argentina's predecessors talked about for a decade and never delivered.

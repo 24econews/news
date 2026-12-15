@@ -3,10 +3,6 @@
 > TITLE: RIGI's Energy Boom Won't Fix Argentina's Domestic Economic Collapse
 > DATE: 2026-10-23
 
-Argentina's RIGI investment regime is generating $50 billion in approved energy projects while the domestic economy contracts — a genuinely contestable paradox that reasonable analysts read opposite ways. Here's my take.
-
----
-
 The numbers coming out of Vaca Muerta are genuinely extraordinary, and I say that as someone who has spent two decades tracking commodity cycles across five continents. September crude production brushed one million barrels per day. Fuel exports surged 89% year-on-year. The nine-month trade surplus nearly doubled the full-year 2025 result. And the RIGI investment pipeline — with $50 billion in approved projects and another $160 billion in the queue — is the most ambitious resource-incentive architecture Argentina has attempted since the privatization wave of the 1990s. By the standard metrics of a commodity cycle analyst, Argentina's upstream sector is performing exactly as a well-structured investment regime should perform.
 
 And yet the economy is in technical recession. August's EMAE posted a 1.7% year-on-year decline, with eleven of sixteen sectors in the red. Manufacturing capacity utilization in metalworking hit 40.2% in September, its lowest for that month since 2016. Supermarket volumes have strung together eight consecutive months of decline. Cattle slaughter is down. Textile firms are filing for bankruptcy. The executive director of the supermarkets association offered the most damning line of the week: consumers aren't migrating to cheaper channels, they're simply not buying. Ricardo Arriazu, one of the economists the Milei government listens to most carefully, put the central contradiction without diplomatic padding: with record harvests, record hydrocarbon output, and favorable terms of trade, Argentina should be growing above 5%. Instead it's stuck below 2%.

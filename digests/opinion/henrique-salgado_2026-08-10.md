@@ -3,10 +3,6 @@
 > TITLE: Vaca Muerta's Energy Boom Cannot Mask Argentina's Manufacturing Collapse
 > DATE: 2026-08-10
 
-Argentina's Vaca Muerta boom is generating record energy revenues while manufacturing collapses, credit contracts, and youth delinquency hits 38%. The same conflict driving Petrobras's profit nearly doubles Argentine sovereign bond losses. Reasonable analysts look at the same data and reach opposite conclusions: structural transformation or a two-economy trap. That is the column.
-
----
-
 The numbers coming out of Argentina's energy sector this week would make any resource nationalist weep with pride. Vaca Muerta hit 914,900 barrels per day in June — a new all-time record, 17.1% above last year — and BBVA Research projects the country's energy surplus will nearly double to USD 13.6 billion in 2026. Economist Ricardo Arriazu, one of the Milei government's closest intellectual allies, went further: he estimates a global trade surplus of USD 28 billion for the year, and projected that without Central Bank intervention, the sheer volume of incoming dollars would push the exchange rate down. Argentina, of all places, now faces a hard-currency abundance problem in its extractive sector.
 
 And yet. The S&P Merval posted six consecutive losing sessions this week. Country risk climbed to 451 basis points. Credit to the private sector fell 1% in real terms in July — its ninth consecutive month of real contraction. Delinquency on consumer credit has quintupled in eighteen months. Youth unemployment arrears sit at 38.2%. More than 3,000 industrial companies are projected to shut down this year, with 105,000 jobs — direct and indirect — at risk. Automotive production in July fell 16% year-on-year, its worst reading since the pandemic.
