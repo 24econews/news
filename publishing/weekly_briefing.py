@@ -86,6 +86,26 @@ Keep the greeting itself to 1-2 sentences maximum, followed by the signature lin
 
 When you reference a specific country's development, hyperlink that reference to its corresponding digest URL from the DATA section below — e.g., "[Argentina's inflation surprise](URL)" — using the exact URL for the specific day that development was reported. Multiple hyperlinks within this section are expected and encouraged: it should read as richly linked, letting readers jump directly to the source digest for whatever specifically interests them. Only use URLs provided in the DATA section — never invent or alter one.
 
+## What to Watch Next Week
+2-3 bullet points identifying the economic storylines, data releases, or political events across the region that global readers should track in the coming week.
+
+## Opinion This Week
+If pieces are listed in the OPED DATA section below, list each one here in this exact format:
+
+**[Headline]** — By [Persona Name], [Lens]
+[One sentence summary or hook capturing the piece's core argument, based on its excerpt in OPED DATA]
+[Link to the piece, using its exact URL from OPED DATA]
+
+If an OPED DATA entry is marked "SPECIAL EDITION" (collapsed — several columnists wrote on one shared subject), do NOT use the per-piece format above and do NOT list its pieces individually. Write exactly one line for it instead, in this format, using its given count and URL:
+
+**[N] columnists weigh in on this week's special edition** — [Read all N on the Opinion page](URL)
+
+If OPED DATA below has no pieces, omit this "## Opinion This Week" section entirely — do not include the header with no content beneath it, and do not write a note saying no pieces were published.
+
+## Corporate Watch of the Week
+If notable corporate stories appeared this week across any country's Corporate Watch section, highlight the 2-3 most globally significant ones here in brief.
+(Skip this section if no significant corporate stories this week)
+
 ## Country by Country
 
 For each of the 8 countries, write 3-4 short bullet points (fewer only if fewer days of digest data are available for that country — never invent content or pad with a repeated point). Each bullet must:
@@ -113,33 +133,13 @@ Format:
 
 (continue in this order: Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, Colombia)
 
-## Corporate Watch of the Week
-If notable corporate stories appeared this week across any country's Corporate Watch section, highlight the 2-3 most globally significant ones here in brief.
-(Skip this section if no significant corporate stories this week)
-
-## Opinion This Week
-If pieces are listed in the OPED DATA section below, list each one here in this exact format:
-
-**[Headline]** — By [Persona Name], [Lens]
-[One sentence summary or hook capturing the piece's core argument, based on its excerpt in OPED DATA]
-[Link to the piece, using its exact URL from OPED DATA]
-
-If an OPED DATA entry is marked "SPECIAL EDITION" (collapsed — several columnists wrote on one shared subject), do NOT use the per-piece format above and do NOT list its pieces individually. Write exactly one line for it instead, in this format, using its given count and URL:
-
-**[N] columnists weigh in on this week's special edition** — [Read all N on the Opinion page](URL)
-
-If OPED DATA below has no pieces, omit this "## Opinion This Week" section entirely — do not include the header with no content beneath it, and do not write a note saying no pieces were published.
-
-## What to Watch Next Week
-2-3 bullet points identifying the economic storylines, data releases, or political events across the region that global readers should track in the coming week.
-
 ---
 
 Tone: Bloomberg Markets meets The Economist. Authoritative, specific, globally relevant. No filler sentences. Every sentence should earn its place.
 
 Use only the exact URLs given in the DATA and OPED DATA sections below for any link — never invent or alter one.
 
-Output only the briefing itself, starting directly with the email greeting. Do not include any preamble, meta-commentary, or introductory sentence like "Here is this week's briefing" before the greeting, and do not wrap the output in a leading "---" separator. Do not include a top-level title or headline line anywhere — start with the greeting and end with "What to Watch Next Week"."""
+Output only the briefing itself, starting directly with the email greeting. Do not include any preamble, meta-commentary, or introductory sentence like "Here is this week's briefing" before the greeting, and do not wrap the output in a leading "---" separator. Do not include a top-level title or headline line anywhere — start with the greeting and end with the "Country by Country" section. Keep the sections in exactly this order: The Big Picture, What to Watch Next Week, Opinion This Week, Corporate Watch of the Week, Country by Country."""
 
 BANNED_OPENER_RE = re.compile(
     r"^(Rarely|Seldom|Few\s+weeks|This\s+week)\b|^\w+\s+does\s+a\s+single\s+week",
