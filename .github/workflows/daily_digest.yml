@@ -169,6 +169,15 @@ jobs:
         run: |
           python publishing/weekly_briefing.py
 
+      # Assembles digests/podcast/podcast_pack_<date>.md (briefing + the
+      # week's opinion columns + NotebookLM instructions). No API calls.
+      # Never blocks the run: a failure here must not stop the newsletter.
+      - name: Build NotebookLM podcast pack
+        if: steps.briefing.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python publishing/podcast_pack.py --date "$RUN_DATE"
+
       # The Friday newsletter is sent by the last steps of this workflow (see
       # "Send Weekly Newsletter" below), only once the briefing exists and has
       # been pushed — never from a fixed-time schedule that could fire before it.
