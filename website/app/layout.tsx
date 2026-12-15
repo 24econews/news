@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     'Daily economic narratives from the world\'s most important emerging markets. Coverage of Argentina, Brazil, and the Mercosur region.',
   other: {
-    'google-adsense-account': 'ca-pub-7161273140151755',
+    'google-adsense-account': 'ca-pub-7743574468432001',
   },
   robots: {
     index: true,
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7161273140151755"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7743574468432001"
           crossOrigin="anonymous"
           strategy="beforeInteractive"
         />
