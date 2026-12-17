@@ -27,7 +27,7 @@ PODCAST_DIR = os.path.join(REPO_ROOT, "digests", "podcast")
 
 # Kept under 500 characters so it fits NotebookLM's Customize box.
 CUSTOMIZE_PROMPT = (
-    "Debate format, 12-15 minutes, for the 24EcoNews weekly podcast. "
+    "Debate format, 15-20 minutes (never over 20), for the 24EcoNews weekly podcast. "
     "Open with the week's big picture across the 8 countries, then take each "
     "opinion column in turn: name the columnist, state their argument, and "
     "argue for and against it. Use only figures in the sources; never invent "
@@ -102,7 +102,7 @@ def build(friday: date) -> str:
         "",
         "1. Create a new notebook named \"24EcoNews Weekly — " + friday.isoformat() + "\".",
         "2. Add source → Copied text → paste everything below the SOURCE TEXT line.",
-        "3. Audio Overview → Customize → choose **Debate**, length **Shorter**, then paste the prompt below.",
+        "3. Audio Overview → Customize → choose **Debate**, length **Default**, then paste the prompt below.",
         "4. Generate, listen to the whole episode, and check every figure against the briefing before publishing.",
         "5. Download the audio and publish it on Substack as a podcast episode, labelled as an AI-generated audio discussion.",
         "",
