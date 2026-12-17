@@ -1,12 +1,19 @@
 """Build the daily Bloomberg-style narrative digest using Claude."""
 
+import json
 import logging
+import re
 from datetime import date
 from typing import List
 
 import anthropic
 
 from ingestion.rss_fetcher import Article
+from publishing.briefing_fact_check import find_unverified
+
+# Above this many flags the check itself has probably misread the sources
+# (an unusual number format, say): report them, but don't rewrite the digest.
+MAX_ISSUES_TO_CORRECT = 8
 
 logger = logging.getLogger(__name__)
 
@@ -106,6 +113,7 @@ Your opening sentence should immediately signal which angle you have chosen. A r
 
 - Weave the most important stories together into flowing, connected prose
 - Integrate market data (exchange rates, indices, risk indicators) naturally
+- GROUNDING RULE (critical): every figure and every comparison over time must come from the articles below. Write "N-year low/high", "highest/lowest since ...", "record" or "first time since ..." ONLY if an article states that comparison for that same figure; never add one from your own background knowledge, which is out of date. Never add up, average or otherwise compute your own totals or changes from separate figures. If the articles disagree, attribute each version to its source.
 - Group related themes: fiscal policy, markets, trade, industry, etc.
 - When significant corporate stories exist (earnings results, M&A deals, IPOs, major restructurings), weave them naturally into the narrative. If the company trades internationally, note it explicitly — e.g., "Petrobras, whose ADRs trade on the NYSE, reported quarterly earnings that..."
 - End with a forward-looking paragraph on what to watch next
@@ -152,9 +160,76 @@ Articles:
     if response.stop_reason == "max_tokens":
         logger.warning("Digest narrative generation hit max_tokens — output may be truncated. Consider raising max_tokens.")
     narrative = response.content[0].text.strip()
+    narrative = _correct_ungrounded(narrative, articles_text, digest_date, client)
 
     headline = _generate_headline(narrative, client)
     return f"> TITLE: {headline}\n\n# {title} — {date_str}\n\n*{byline} | {date_str}*\n\n{narrative}"
+
+
+def _format_issues(issues: list[dict]) -> str:
+    return "\n".join(f'- [{i["kind"]}] "{i["claim"]}" in: {i["sentence"]}' for i in issues)
+
+
+def _correct_ungrounded(narrative: str, articles_text: str, digest_date: date, client: anthropic.Anthropic) -> str:
+    """Check the digest's figures and time comparisons against the articles it
+    was written from; ask Sonnet once to fix the sentences that aren't
+    supported. Never blocks the digest: on any doubt the original is kept."""
+    try:
+        issues = find_unverified(narrative, articles_text, multilingual=True, ref_year=digest_date.year)
+    except Exception as exc:
+        logger.warning(f"[fact check] Check failed ({exc}) — digest kept as written.")
+        return narrative
+    if not issues:
+        logger.info("[fact check] All figures and time comparisons found in the source articles.")
+        return narrative
+    logger.warning(f"[fact check] {len(issues)} claim(s) not found in the source articles:\n{_format_issues(issues)}")
+    if len(issues) > MAX_ISSUES_TO_CORRECT:
+        logger.warning(f"[fact check] More than {MAX_ISSUES_TO_CORRECT} flags — likely a parsing mismatch; digest kept as written.")
+        return narrative
+
+    prompt = (
+        "You are fact-checking an English economic digest against the source articles it was written "
+        "from (in Spanish or Portuguese). An automated check flagged these claims as not appearing in "
+        "the articles:\n\n" + _format_issues(issues) + "\n\n"
+        "Check each flagged sentence against the articles. If an article supports the claim (perhaps "
+        "worded or formatted differently), leave that sentence out of your answer. Otherwise give a "
+        "corrected sentence in which the claim matches what the articles state, or the claim is "
+        "removed. Never compute your own totals or changes, and never add a comparison over time "
+        "(\"N-year low\", \"highest since ...\", \"record\") that no article states.\n\n"
+        "Answer with JSON only: a list of objects {\"original\": <the flagged sentence, copied exactly>, "
+        "\"replacement\": <the corrected sentence>}. Answer [] if every claim is supported.\n\n"
+        "ARTICLES:\n" + articles_text
+    )
+    try:
+        response = client.messages.create(
+            model="claude-sonnet-4-6",
+            max_tokens=2000,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        raw = response.content[0].text.strip()
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+        fixes = json.loads(raw)
+    except Exception as exc:
+        logger.warning(f"[fact check] Correction call failed ({exc}) — digest kept as written.")
+        return narrative
+
+    corrected = narrative
+    applied = 0
+    for fix in fixes if isinstance(fixes, list) else []:
+        original, replacement = fix.get("original", ""), fix.get("replacement", "")
+        if original and original in corrected and replacement.strip() != original.strip():
+            corrected = corrected.replace(original, replacement.strip(), 1)
+            applied += 1
+            logger.info(f"[fact check] Replaced: {original!r} -> {replacement!r}")
+    if not applied:
+        logger.info("[fact check] Sonnet found every flagged claim supported by the articles — no change.")
+        return narrative
+
+    remaining = find_unverified(corrected, articles_text, multilingual=True, ref_year=digest_date.year)
+    logger.info(f"[fact check] Corrected {applied} sentence(s): {len(issues)} flag(s) before, {len(remaining)} after.")
+    if remaining:
+        logger.warning(f"[fact check] Still not found after correction (may be source wording):\n{_format_issues(remaining)}")
+    return corrected
 
 
 def _generate_headline(narrative: str, client: anthropic.Anthropic) -> str:

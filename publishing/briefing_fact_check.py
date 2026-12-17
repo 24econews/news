@@ -122,7 +122,58 @@ def _value(num: str, unit: str | None) -> tuple[float, str]:
     return v, "plain"
 
 
-def corpus_values(corpus: str) -> dict[str, list[float]]:
+# Spanish/Portuguese sources: decimal comma, thousands dot, and their own
+# scale words. "billón/billones" is 10^12 in Spanish but some outlets use it
+# loosely, so both readings are accepted.
+ROMANCE_NUM_RE = re.compile(
+    r"(?<![\w.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)"
+    r"(\s?%|\s?por\s?ciento|\s?(?:mil\s+millones|mil\s+milh(?:ões|oes)|millones|millón|millon|"
+    r"milh(?:ões|oes|ão|ao)|bilh(?:ões|oes|ão|ao)|billones|billón|billon|trilh(?:ões|oes|ão|ao)|"
+    r"mil(?:es)?|bi|mi|mm|mn|bn)\b|\s?(?:puntos\s+básicos|pontos[\s-]base|pb|bps))?",
+    re.IGNORECASE,
+)
+ROMANCE_SCALES = [
+    (r"mil\s+mil", [1e9]), (r"^bilh|^bi$|^bn$", [1e9]), (r"^trilh", [1e12]),
+    (r"^billon|^billón|^billones", [1e12, 1e9]), (r"^mill|^milh|^mi$|^mm$|^mn$", [1e6]),
+    (r"^mil", [1e3]),
+]
+
+
+def _romance_readings(num: str) -> list[float]:
+    """Every plausible value of a number written Spanish/Portuguese-style."""
+    out = []
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", num):
+        out.append(float(num.replace(".", "").replace(",", ".")))
+    if "," in num and "." not in num:
+        out.append(float(num.replace(",", ".")))
+    if re.fullmatch(r"\d+(?:\.\d+)?", num):
+        out.append(float(num))
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+", num):
+        out.append(float(num.replace(",", "")))
+    return out
+
+
+def _add_romance_values(corpus: str, vals: dict[str, list[float]]) -> None:
+    for m in ROMANCE_NUM_RE.finditer(corpus):
+        unit = (m.group(2) or "").strip().lower()
+        for v in _romance_readings(m.group(1)):
+            vals["plain"].append(v)
+            if "%" in unit or "ciento" in unit:
+                vals["pct"].append(v)
+                continue
+            if any(k in unit for k in ("básicos", "basicos", "base", "pb", "bps")):
+                vals["bps"].append(v)
+                continue
+            scales = [1.0]
+            for pat, sc in ROMANCE_SCALES:
+                if unit and re.search(pat, unit):
+                    scales = sc
+                    break
+            for sc in scales:
+                vals["amount"].append(v * sc)
+
+
+def corpus_values(corpus: str, multilingual: bool = False) -> dict[str, list[float]]:
     vals: dict[str, list[float]] = {"pct": [], "bps": [], "amount": [], "plain": []}
     for m in NUM_RE.finditer(_clean(corpus)):
         v, kind = _value(m.group(1), m.group(2))
@@ -137,6 +188,8 @@ def corpus_values(corpus: str) -> dict[str, list[float]]:
         v = _words_to_number(m.group(1))
         if v:
             vals["amount"].append(v)
+    if multilingual:
+        _add_romance_values(corpus, vals)
     return vals
 
 
@@ -159,11 +212,40 @@ def _norm_span(s: str) -> str:
     return s
 
 
-def find_unverified(text: str, corpus: str) -> list[dict]:
-    """Return [{'claim', 'kind', 'sentence'}] for claims not supported by corpus."""
+ROMANCE_NUMBERS = {
+    1: "uno|una|um|uma", 2: "dos|dois|duas", 3: "tres|três", 4: "cuatro|quatro", 5: "cinco",
+    6: "seis", 7: "siete|sete", 8: "ocho|oito", 9: "nueve|nove", 10: "diez|dez",
+    15: "quince|quinze", 20: "veinte|vinte", 30: "treinta|trinta",
+}
+_EN_NUM = {v: k for k, v in {**UNITS, **TENS}.items()}
+
+
+def _span_grounded_multilingual(n: int, unit: str, corpus: str, ref_year: int | None) -> bool:
+    words = "|".join(filter(None, [str(n), _EN_NUM.get(n, ""), ROMANCE_NUMBERS.get(n, "")]))
+    units = {
+        "year": r"years?|años?|anos?", "month": r"months?|meses|mês|mes",
+        "week": r"weeks?|semanas?", "decade": r"decades?|décadas?|decadas?",
+    }[unit]
+    if re.search(rf"\b(?:{words})[\s-]*(?:{units})\b", corpus, re.IGNORECASE):
+        return True
+    if unit == "year" and ref_year:  # "since 2022" in the source grounds a "four-year" claim in 2026
+        for m in re.finditer(r"\b(?:desde|since|después de|depois de)\b[^.]{0,40}?\b((?:19|20)\d{2})\b", corpus, re.IGNORECASE):
+            if abs((ref_year - int(m.group(1))) - n) <= 1:
+                return True
+    return False
+
+
+def find_unverified(text: str, corpus: str, multilingual: bool = False, ref_year: int | None = None) -> list[dict]:
+    """Return [{'claim', 'kind', 'sentence'}] for claims not supported by corpus.
+
+    multilingual=True also reads the corpus as Spanish/Portuguese (number
+    formats, scale words, "desde 2022", "cuatro años") — for checking an
+    English digest against its source articles. ref_year is the year the text
+    was written, used to match "four-year low" against "desde 2022".
+    """
     issues = []
     cleaned = _clean(text)
-    vals = corpus_values(corpus)
+    vals = corpus_values(corpus, multilingual)
     corpus_norm = _norm_span(corpus)
     corpus_lower = corpus.lower()
 
@@ -198,8 +280,14 @@ def find_unverified(text: str, corpus: str) -> list[dict]:
                     ok = a.lower() in corpus_lower
                 else:      # "since 2021" is grounded by "since March-May 2021"
                     ok = re.search(rf"since\s[^.]{{0,25}}?{year}", corpus, re.IGNORECASE) is not None
+                if not ok and multilingual:
+                    ok = re.search(rf"\b(?:desde|since)\b[^.]{{0,40}}?{year}", corpus, re.IGNORECASE) is not None
             elif span:
                 ok = _norm_span(span.group(0)) in corpus_norm
+                if not ok and multilingual:
+                    sm = re.match(r"(\d+)\s+(year|month|week|decade)", _norm_span(span.group(0)))
+                    if sm:
+                        ok = _span_grounded_multilingual(int(sm.group(1)), sm.group(2), corpus, ref_year)
             else:
                 ok = claim.lower() in corpus_lower
             if not ok:
