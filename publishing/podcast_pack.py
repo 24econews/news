@@ -27,13 +27,13 @@ PODCAST_DIR = os.path.join(REPO_ROOT, "digests", "podcast")
 
 # Kept under 500 characters so it fits NotebookLM's Customize box.
 CUSTOMIZE_PROMPT = (
-    "Debate format, 15-20 minutes (never over 20), for the 24EcoNews weekly podcast. "
-    "Open with the week's big picture across the 8 countries, then take each "
-    "opinion column in turn: name the columnist, state their argument, and "
-    "argue for and against it. Use only figures in the sources; never invent "
-    "or round numbers. Say once that the hosts are AI voices. Close with what "
-    "to watch next week. Audience: investors and economists. Keep it lively, "
-    "with natural banter and the odd dry joke, but no hype."
+    "Debate, 15-20 minutes (never over 20). Start with the week's big picture "
+    "across the 8 countries, then debate each opinion column: name the "
+    "columnist, say they are an AI persona, state their argument, argue for "
+    "and against. Use only figures in the sources: never invent, project or "
+    "round numbers, and credit a columnist only with what their column says. "
+    "Say once the hosts are AI voices. End with what to watch next week. "
+    "Audience: investors, economists. Lively, dry humor, no hype."
 )
 
 FILENAME_RE = re.compile(r"^([a-z-]+)_(\d{4}-\d{2}-\d{2})\.md$")
