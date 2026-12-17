@@ -21,6 +21,7 @@ sys.path.insert(0, SCRIPT_DIR)
 
 from x_poster import COUNTRY_OUTPUT_DIRS, FLAGS, REPO_ROOT, SITE_BASE_URL  # noqa: E402
 from oped_bluesky_poster import parse_oped  # noqa: E402 (sibling module in publishing/, reuses its PERSONA/LENS/TITLE parsing)
+from briefing_fact_check import find_unverified  # noqa: E402
 
 sys.path.insert(0, REPO_ROOT)
 from generation.slugify import build_digest_url, build_opinion_url  # noqa: E402
@@ -500,6 +501,53 @@ def generate_briefing(prompt: str) -> str:
     return final_message.content[0].text.strip()
 
 
+def _format_issues(issues: list[dict]) -> str:
+    return "\n".join(f'- [{i["kind"]}] "{i["claim"]}" in: {i["sentence"]}' for i in issues)
+
+
+def correct_ungrounded(body: str, data_section: str) -> str:
+    """Check every figure, spelled-out amount and time comparison in the
+    generated briefing against this week's DATA. If any is unsupported, ask
+    Sonnet once to rewrite only those sentences, then re-check. The corrected
+    version is kept only if every section heading survives and the length is
+    close to the original; otherwise the original is kept with a warning."""
+    issues = find_unverified(body, data_section)
+    if not issues:
+        logger.info("[fact check] All figures and time comparisons found in this week's DATA.")
+        return body
+    logger.warning(f"[fact check] {len(issues)} claim(s) not found in this week's DATA:\n{_format_issues(issues)}")
+
+    prompt = (
+        "You are fact-checking the 24EcoNews weekly briefing below against this week's source DATA. "
+        "An automated check found these claims that do not appear in the DATA:\n\n"
+        f"{_format_issues(issues)}\n\n"
+        "Rewrite ONLY the sentences that contain these claims. For each one, either restate the claim "
+        "exactly as the DATA states it, or remove the claim if the DATA does not support it. Never compute "
+        "your own totals, never convert a figure into words, and never add a time comparison "
+        "(\"N-year low\", \"highest since ...\") that the DATA does not state. Keep every other "
+        "sentence, heading, link, the greeting's signature line and the section order exactly as they are.\n\n"
+        "Return the full corrected briefing and nothing else.\n\n"
+        "BRIEFING:\n" + body + "\n\nThis week's source data:\n" + data_section
+    )
+    try:
+        corrected = generate_briefing(prompt)
+    except Exception as exc:  # never let the correction pass stop the briefing
+        logger.warning(f"[fact check] Correction call failed ({exc}) — keeping the original briefing.")
+        return body
+
+    headings = lambda t: re.findall(r"^## .+$", t, re.MULTILINE)  # noqa: E731
+    if headings(corrected) != headings(body) or not (0.85 <= len(corrected) / max(len(body), 1) <= 1.15):
+        logger.warning("[fact check] Corrected briefing changed its structure or length — keeping the original.")
+        return body
+
+    remaining = find_unverified(corrected, data_section)
+    if remaining:
+        logger.warning(f"[fact check] {len(remaining)} claim(s) still not found after correction:\n{_format_issues(remaining)}")
+    else:
+        logger.info(f"[fact check] Corrected {len(issues)} claim(s); all now found in the DATA.")
+    return corrected
+
+
 def generate_headline(body: str) -> str:
     """Generate a catchy headline for the week (same follow-up-Haiku-call pattern
     as digest_builder.py's daily headline). This becomes both the document's
@@ -626,6 +674,7 @@ def run(week_arg: str | None, dry_run: bool) -> None:
 
     logger.info("Generating weekly briefing via Claude Sonnet…")
     body = generate_briefing(prompt)
+    body = correct_ungrounded(body, data_section)
 
     logger.info("Generating catchy headline via Claude Haiku…")
     headline = generate_headline(body)
@@ -645,6 +694,10 @@ def run(week_arg: str | None, dry_run: bool) -> None:
             return f"opened with a banned pattern (\"{opening.strip()[:40]}...\")"
         if UNGROUNDED_TIMEFRAME_RE.search(opening):
             return "used an ungrounded cross-time framing (\"living memory\"/\"recent memory\")"
+        unverified = find_unverified(opening, data_section)
+        if unverified:
+            claims = ", ".join(f'"{i["claim"]}"' for i in unverified)
+            return f"used claims not found in this week's DATA ({claims})"
         if word and word in recent_first_words:
             return f"opened with the word \"{word}\", matching a recent briefing's opening word"
         return None
