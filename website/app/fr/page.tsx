@@ -58,8 +58,7 @@ export default async function FrenchHomePage() {
             </h1>
             <p className="text-slate-600 max-w-2xl">
               Huit pays, une analyse par pays chaque matin : Argentine, Brésil, Chili, Uruguay, Paraguay,
-              Bolivie, Pérou et Colombie. Analyses générées par intelligence artificielle à partir de la presse
-              économique locale.
+              Bolivie, Pérou et Colombie.
             </p>
           </div>
           <Link
