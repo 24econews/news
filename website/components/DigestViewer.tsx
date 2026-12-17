@@ -4,13 +4,38 @@ import Link from 'next/link'
 import type { DigestContent } from '@/lib/digests'
 import ShareBar from './ShareBar'
 
+type Lang = 'en' | 'fr'
+
 interface Props {
   digest: DigestContent
   country: string
   countryName: string
   countryFlag: string
   canonicalUrl: string
+  lang?: Lang
+  // Link to the same digest in the other language, when it exists.
+  altLang?: { href: string; label: string }
+  backHref?: string
 }
+
+const LABELS = {
+  en: {
+    coverage: 'Related Coverage',
+    opinionBadge: 'Opinion',
+    opinion: 'Related Opinion',
+    share: 'Share this digest',
+    fallbackTitle: 'Economic Analysis',
+    published: 'Published',
+  },
+  fr: {
+    coverage: 'À lire aussi',
+    opinionBadge: 'Opinion',
+    opinion: 'Tribune liée',
+    share: 'Partager cet article',
+    fallbackTitle: 'Analyse économique',
+    published: 'Publié',
+  },
+} as const
 
 interface CrossLink {
   event: string
@@ -109,7 +134,7 @@ function parseDigestSections(rawContent: string): {
   return { mainContent, coverageItems, opinion }
 }
 
-function RelatedCoverage({ items }: { items: CrossLink[] }) {
+function RelatedCoverage({ items, lang = 'en' }: { items: CrossLink[]; lang?: Lang }) {
   if (!items.length) return null
 
   return (
@@ -119,7 +144,7 @@ function RelatedCoverage({ items }: { items: CrossLink[] }) {
     >
       <div className="bg-slate-50 px-5 py-3 border-b border-slate-200">
         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500">
-          Related Coverage
+          {LABELS[lang].coverage}
         </h2>
       </div>
       <div className="divide-y divide-slate-100">
@@ -153,17 +178,17 @@ function RelatedCoverage({ items }: { items: CrossLink[] }) {
   )
 }
 
-function RelatedOpinion({ opinion }: { opinion: RelatedOpinionLink | null }) {
+function RelatedOpinion({ opinion, lang = 'en' }: { opinion: RelatedOpinionLink | null; lang?: Lang }) {
   if (!opinion) return null
 
   return (
     <div className="mt-6 rounded-xl border-2 border-slate-900 overflow-hidden">
       <div className="bg-slate-900 px-5 py-3 flex items-center gap-2">
         <span className="inline-flex items-center px-2 py-0.5 border border-white text-white text-[10px] font-bold uppercase tracking-widest">
-          Opinion
+          {LABELS[lang].opinionBadge}
         </span>
         <h2 className="text-xs font-bold uppercase tracking-widest text-white">
-          Related Opinion
+          {LABELS[lang].opinion}
         </h2>
       </div>
       <div className="bg-white px-5 py-4">
@@ -173,7 +198,11 @@ function RelatedOpinion({ opinion }: { opinion: RelatedOpinionLink | null }) {
         >
           {opinion.title}
         </Link>
-        {opinion.byline && <p className="text-xs text-slate-500 mt-1.5">{opinion.byline}</p>}
+        {opinion.byline && (
+          <p className="text-xs text-slate-500 mt-1.5">
+            {lang === 'fr' ? opinion.byline.replace(/^By /, 'Par ') : opinion.byline}
+          </p>
+        )}
       </div>
     </div>
   )
@@ -185,7 +214,7 @@ function RelatedOpinion({ opinion }: { opinion: RelatedOpinionLink | null }) {
 // survive the byline filter below and render visibly, in italics.
 const EDITORS_NOTE_RE = /^\*(Editor's note:.+)\*$/
 
-function NarrativeContent({ rawContent }: { rawContent: string }) {
+function NarrativeContent({ rawContent, lang = 'en' }: { rawContent: string; lang?: Lang }) {
   const { mainContent, coverageItems, opinion } = parseDigestSections(rawContent)
 
   const paragraphs = mainContent
@@ -215,8 +244,8 @@ function NarrativeContent({ rawContent }: { rawContent: string }) {
           })}
         </div>
       </div>
-      <RelatedCoverage items={coverageItems} />
-      <RelatedOpinion opinion={opinion} />
+      <RelatedCoverage items={coverageItems} lang={lang} />
+      <RelatedOpinion opinion={opinion} lang={lang} />
     </>
   )
 }
@@ -227,14 +256,18 @@ export default function DigestViewer({
   countryName,
   countryFlag,
   canonicalUrl,
+  lang = 'en',
+  altLang,
+  backHref,
 }: Props) {
+  const t = LABELS[lang]
   return (
-    <div>
+    <div lang={lang}>
       {/* Sticky header bar */}
       <div className="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link
-            href={`/${country}`}
+            href={backHref ?? `/${country}`}
             className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -242,6 +275,15 @@ export default function DigestViewer({
             </svg>
             {countryFlag} {countryName}
           </Link>
+          {altLang && (
+            <Link
+              href={altLang.href}
+              hrefLang={lang === 'en' ? 'fr' : 'en'}
+              className="text-sm font-medium text-red-600 hover:text-red-700 transition-colors"
+            >
+              {altLang.label}
+            </Link>
+          )}
         </div>
       </div>
 
@@ -253,7 +295,7 @@ export default function DigestViewer({
             {countryFlag}&nbsp; {countryName}
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight tracking-tight mb-4">
-            {digest.title || 'Economic Analysis'}
+            {digest.title || t.fallbackTitle}
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
             <span>{digest.date}</span>
@@ -266,7 +308,7 @@ export default function DigestViewer({
         </div>
 
           {/* Share bar */}
-        <ShareBar title={digest.title} canonicalUrl={canonicalUrl} label="Share this digest" />
+        <ShareBar title={digest.title} canonicalUrl={canonicalUrl} label={t.share} />
 
         {/* Articles or narrative content */}
         {digest.articles.length > 0 ? (
@@ -296,14 +338,14 @@ export default function DigestViewer({
 
                 {article.publishedAt && (
                   <p className="mt-3 text-xs text-slate-400">
-                    Published: {article.publishedAt}
+                    {t.published}: {article.publishedAt}
                   </p>
                 )}
               </article>
             ))}
           </div>
         ) : (
-          <NarrativeContent rawContent={digest.rawContent} />
+          <NarrativeContent rawContent={digest.rawContent} lang={lang} />
         )}
       </div>
     </div>

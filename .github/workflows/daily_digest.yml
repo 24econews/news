@@ -145,6 +145,15 @@ jobs:
         run: |
           python scheduler/run_all_countries.py --link-opinions-only
 
+      # French edition: written from each finished English digest (after
+      # cross-links and Related Opinion are in). Never blocks the run.
+      - name: Write French digests
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python generation/french_digest.py --date "$RUN_DATE"
+
       - name: Check if Friday
         id: check_day
         run: |

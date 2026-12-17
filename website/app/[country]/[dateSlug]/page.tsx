@@ -4,6 +4,7 @@ import { getCountry, getActiveCountries } from '@/lib/countries'
 import { getDigest, getCountryDigests, extractTeaser, isTruncatedDigest } from '@/lib/digests'
 import { buildDigestUrl } from '@/lib/slugify'
 import DigestViewer from '@/components/DigestViewer'
+import { getFrenchDigest, frenchDigestUrl } from '@/lib/french'
 
 const BASE = 'https://www.24econews.com'
 
@@ -36,7 +37,7 @@ export async function generateMetadata({
   const { country, dateSlug } = await params
   const date = extractDate(dateSlug)
   if (!date) return {}
-  const digest = await getDigest(country, date)
+  const [digest, french] = await Promise.all([getDigest(country, date), getFrenchDigest(country, date)])
   if (!digest) return {}
 
   const countryInfo = getCountry(country)
@@ -48,7 +49,12 @@ export async function generateMetadata({
   return {
     title: `${title} | 24EcoNews`,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(french?.title
+        ? { languages: { en: url, fr: `${BASE}${frenchDigestUrl(country, date, french.title)}`, 'x-default': url } }
+        : {}),
+    },
     ...(isTruncatedDigest(country, date) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
@@ -82,7 +88,7 @@ export default async function DigestPage({
   const date = extractDate(dateSlug)
   if (!date) notFound()
 
-  const digest = await getDigest(countrySlug, date)
+  const [digest, french] = await Promise.all([getDigest(countrySlug, date), getFrenchDigest(countrySlug, date)])
   if (!digest) notFound()
 
   const canonicalUrl = `${BASE}${buildDigestUrl(countrySlug, date, digest.title)}`
@@ -146,6 +152,11 @@ export default async function DigestPage({
         countryName={countryInfo.name}
         countryFlag={countryInfo.flag}
         canonicalUrl={canonicalUrl}
+        altLang={
+          french?.title
+            ? { href: frenchDigestUrl(countrySlug, date, french.title), label: 'Lire en français' }
+            : undefined
+        }
       />
     </>
   )

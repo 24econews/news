@@ -3,6 +3,7 @@ import { getActiveCountries } from '@/lib/countries'
 import { getCountryDigests, isTruncatedDigest } from '@/lib/digests'
 import { getAllOpeds } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
+import { frenchDigestUrl, listFrenchDigests } from '@/lib/french'
 
 export const revalidate = 300
 
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: BASE, changeFrequency: 'daily', priority: 1 },
+    { url: `${BASE}/fr`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE}/opinion`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/archive`, changeFrequency: 'daily', priority: 0.7 },
     { url: `${BASE}/search`, changeFrequency: 'monthly', priority: 0.5 },
@@ -39,6 +41,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat()
 
+  const frenchEntries = (
+    await Promise.all(
+      countries.map(async (c) => {
+        const digests = await listFrenchDigests(c.slug)
+        return digests.map((d) => ({
+          url: `${BASE}${frenchDigestUrl(c.slug, d.date, d.title)}`,
+          lastModified: new Date(d.date),
+          changeFrequency: 'daily' as const,
+          priority: 0.8,
+        }))
+      })
+    )
+  ).flat()
+
   const opeds = await getAllOpeds()
   const opedEntries: MetadataRoute.Sitemap = opeds.map((o) => ({
     url: `${BASE}${buildOpinionUrl(o.slug, o.date, o.title)}`,
@@ -47,5 +63,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticEntries, ...digestEntries, ...opedEntries]
+  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries]
 }

@@ -59,7 +59,7 @@ def main() -> None:
     md_files = []
     for d in DIGEST_DIRS:
         md_files.extend(sorted(glob.glob(os.path.join(d, "digest_*.md"))))
-    md_files = [f for f in md_files if not f.endswith(".en.md")]
+    md_files = [f for f in md_files if not f.endswith((".en.md", ".fr.md"))]
 
     print(f"Found {len(md_files)} digest files to check.")
 

@@ -101,7 +101,7 @@ def main() -> None:
         md_files.extend(sorted(glob.glob(os.path.join(d, "digest_*.md"))))
 
     # Filter out .en.md files
-    md_files = [f for f in md_files if not f.endswith(".en.md")]
+    md_files = [f for f in md_files if not f.endswith((".en.md", ".fr.md"))]
 
     skipped = 0
     updated = 0

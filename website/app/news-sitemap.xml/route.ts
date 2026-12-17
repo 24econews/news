@@ -2,6 +2,7 @@ import { getActiveCountries } from '@/lib/countries'
 import { getCountryDigests } from '@/lib/digests'
 import { getAllOpeds } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
+import { frenchDigestUrl, getFrenchDigest, listFrenchDates } from '@/lib/french'
 
 // Google News sitemaps must only list content published in the last 48
 // hours — unlike the main sitemap.ts, which lists everything forever.
@@ -14,6 +15,7 @@ interface NewsEntry {
   url: string
   title: string
   date: string // YYYY-MM-DD
+  language?: 'en' | 'fr'
 }
 
 // Digests/opeds only carry a calendar date, not a publish timestamp (see
@@ -34,13 +36,13 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;')
 }
 
-function buildUrlEntry({ url, title, date }: NewsEntry): string {
+function buildUrlEntry({ url, title, date, language = 'en' }: NewsEntry): string {
   return `  <url>
     <loc>${escapeXml(url)}</loc>
     <news:news>
       <news:publication>
         <news:name>24EcoNews</news:name>
-        <news:language>en</news:language>
+        <news:language>${language}</news:language>
       </news:publication>
       <news:publication_date>${date}T00:00:00Z</news:publication_date>
       <news:title>${escapeXml(title)}</news:title>
@@ -66,6 +68,24 @@ export async function GET() {
     )
   ).flat()
 
+  const frenchEntries = (
+    await Promise.all(
+      countries.map(async (c) => {
+        // Only fetch the files whose date can fall inside the 48-hour window.
+        const dates = (await listFrenchDates(c.slug)).filter(isWithinNewsWindow)
+        const digests = await Promise.all(dates.map((date) => getFrenchDigest(c.slug, date)))
+        return digests
+          .filter((d): d is NonNullable<typeof d> => !!d?.title)
+          .map((d): NewsEntry => ({
+            url: `${BASE}${frenchDigestUrl(c.slug, d.date, d.title)}`,
+            title: d.title,
+            date: d.date,
+            language: 'fr',
+          }))
+      })
+    )
+  ).flat()
+
   const opeds = await getAllOpeds()
   const opedEntries: NewsEntry[] = opeds
     .filter((o) => o.title && isWithinNewsWindow(o.date))
@@ -75,7 +95,7 @@ export async function GET() {
       date: o.date,
     }))
 
-  const entries = [...digestEntries, ...opedEntries]
+  const entries = [...digestEntries, ...frenchEntries, ...opedEntries]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

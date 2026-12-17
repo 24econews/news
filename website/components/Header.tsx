@@ -16,6 +16,7 @@ export default function Header() {
     { label: 'Search', href: '/search' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Français', href: '/fr' },
   ]
 
   function isActive(href: string) {
