@@ -4,14 +4,14 @@
 
 1. Create a new notebook named "24EcoNews Weekly — 2026-12-11".
 2. Add source → Copied text → paste everything below the SOURCE TEXT line.
-3. Audio Overview → Customize → choose **Debate**, length **Default**, then paste the prompt below.
+3. Audio Overview → Customize → choose **Debate**, length **Shorter**, then paste the prompt below.
 4. Generate, listen to the whole episode, and check every figure against the briefing before publishing.
 5. Download the audio and publish it on Substack as a podcast episode, labelled as an AI-generated audio discussion.
 
 ## Customize prompt (paste into NotebookLM)
 
 ```
-Debate format, about 12 minutes, for the 24EcoNews weekly podcast. Open with the week's big picture across the 8 countries, then take each opinion column in turn: name the columnist, state their argument, and argue for and against it. Use only figures in the sources; never invent or round numbers. Say once that the hosts are AI voices. Close with what to watch next week. Audience: investors and economists. No hype.
+Debate format, 12-15 minutes, for the 24EcoNews weekly podcast. Open with the week's big picture across the 8 countries, then take each opinion column in turn: name the columnist, state their argument, and argue for and against it. Use only figures in the sources; never invent or round numbers. Say once that the hosts are AI voices. Close with what to watch next week. Audience: investors and economists. Keep it lively, with natural banter and the odd dry joke, but no hype.
 ```
 
 Columnists this week: Ricardo Almeida (Market-liberal / fiscal conservative), Camila Duarte (Social-democratic / pro-redistribution), Eduardo Ferraz (Centrist institutionalist / technocrat), Lucía Ibarra (Regional sovereigntist).
