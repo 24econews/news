@@ -244,8 +244,11 @@ jobs:
       # API): skips quietly until SUBSTACK_COOKIES and
       # SUBSTACK_PUBLICATION_URL are set, and never blocks the run.
       # Duplicate guard: digests/substack/<column>.posted, committed here.
+      # PAUSED 2026-12-17: Substack's Cloudflare protection blocks requests
+      # from GitHub's servers ("Just a moment..." challenge), and we don't
+      # work around site protections. Re-enable only if run from elsewhere.
       - name: Post OpEd teaser to Substack
-        if: steps.check_oped_day.outputs.is_oped_day == 'true'
+        if: false && steps.check_oped_day.outputs.is_oped_day == 'true'
         continue-on-error: true
         env:
           SUBSTACK_COOKIES: ${{ secrets.SUBSTACK_COOKIES }}
