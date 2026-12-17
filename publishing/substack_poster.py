@@ -20,6 +20,11 @@ Settings (environment):
 Usage:
     python publishing/substack_poster.py --date 2026-12-18            # post today's column
     python publishing/substack_poster.py --date 2026-12-18 --dry-run  # print the post, don't send
+    python publishing/substack_poster.py --catch-up 2                  # today and the 2 previous days (Mac job)
+    python publishing/substack_poster.py --check                       # log in only, post nothing
+
+Runs on Olivier's Mac (scripts/mac/), not on GitHub: Substack's Cloudflare
+protection blocks GitHub's servers. Settings come from the project's .env.
 """
 
 import argparse
@@ -27,13 +32,20 @@ import glob
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, REPO_ROOT)
 
 from generation.slugify import build_opinion_url  # noqa: E402
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(os.path.join(REPO_ROOT, ".env"))
+except ImportError:
+    pass
 
 OPED_DIR = os.path.join(REPO_ROOT, "digests", "opinion")
 MARKER_DIR = os.path.join(REPO_ROOT, "digests", "substack")
@@ -97,8 +109,11 @@ def main() -> None:
     parser.add_argument("--date", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check", action="store_true", help="log in and report the account; post nothing")
+    parser.add_argument("--catch-up", type=int, default=0, metavar="N",
+                        help="also post unposted columns from the N previous days (for a Mac that was asleep)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else date.today()
+    days = [day - timedelta(days=n) for n in range(args.catch_up, -1, -1)]
 
     if args.check:
         from substack import Api
@@ -115,11 +130,13 @@ def main() -> None:
               f"Email to subscribers: {os.getenv('SUBSTACK_SEND_EMAIL', 'false')}")
         return
 
-    columns = sorted(glob.glob(os.path.join(OPED_DIR, f"*_{day.isoformat()}.md")))
     special = special_edition_files()
-    columns = [c for c in columns if os.path.basename(c) not in special]
+    columns = [
+        c for d in days for c in sorted(glob.glob(os.path.join(OPED_DIR, f"*_{d.isoformat()}.md")))
+        if os.path.basename(c) not in special
+    ]
     if not columns:
-        print(f"[substack] No regular opinion column dated {day} — nothing to post.")
+        print(f"[substack] No regular opinion column dated {days[0]} to {day} — nothing to post.")
         return
 
     cookies = os.getenv("SUBSTACK_COOKIES", "").strip()
@@ -132,13 +149,14 @@ def main() -> None:
     api = None
     for path in columns:
         name = os.path.basename(path)[:-3]
-        slug = name.rsplit("_", 1)[0]
+        slug, col_date = name.rsplit("_", 1)
+        col_day = date.fromisoformat(col_date)
         marker = os.path.join(MARKER_DIR, f"{name}.posted")
         if os.path.exists(marker) and not args.dry_run:
             print(f"[substack] {name} already posted — skipping.")
             continue
 
-        post = build_post(parse_column(path), slug, day)
+        post = build_post(parse_column(path), slug, col_day)
         if args.dry_run:
             print(f"TITLE: {post['title']}\nSUBTITLE: {post['subtitle']}\n\n{post['markdown']}\n")
             continue
@@ -159,7 +177,7 @@ def main() -> None:
         draft_id = (result.get("draft") or {}).get("id")
         os.makedirs(MARKER_DIR, exist_ok=True)
         with open(marker, "w", encoding="utf-8") as f:
-            f.write(f"posted {day.isoformat()} draft_id={draft_id} emailed={send_email}\n")
+            f.write(f"posted {date.today().isoformat()} draft_id={draft_id} emailed={send_email}\n")
         print(f"[substack] Published {name} (post {draft_id}, emailed={send_email})")
 
 

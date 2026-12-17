@@ -239,30 +239,6 @@ jobs:
         run: |
           python publishing/oped_bluesky_poster.py --date "$RUN_DATE"
 
-      # Short version of the day's column on Substack, linking to the full
-      # column on the site. Unofficial library (Substack has no publishing
-      # API): skips quietly until SUBSTACK_COOKIES and
-      # SUBSTACK_PUBLICATION_URL are set, and never blocks the run.
-      # Duplicate guard: digests/substack/<column>.posted, committed here.
-      # PAUSED 2026-12-17: Substack's Cloudflare protection blocks requests
-      # from GitHub's servers ("Just a moment..." challenge), and we don't
-      # work around site protections. Re-enable only if run from elsewhere.
-      - name: Post OpEd teaser to Substack
-        if: false && steps.check_oped_day.outputs.is_oped_day == 'true'
-        continue-on-error: true
-        env:
-          SUBSTACK_COOKIES: ${{ secrets.SUBSTACK_COOKIES }}
-          SUBSTACK_PUBLICATION_URL: ${{ secrets.SUBSTACK_PUBLICATION_URL }}
-          SUBSTACK_SEND_EMAIL: ${{ vars.SUBSTACK_SEND_EMAIL || 'false' }}
-        run: |
-          git pull --ff-only origin main || true
-          python publishing/substack_poster.py --date "$RUN_DATE"
-          if [ -n "$(git status --porcelain digests/substack)" ]; then
-            git add digests/substack
-            git commit -m "Substack: posted opinion teaser ${RUN_DATE}"
-            git push origin main || (git pull --rebase origin main && git push origin main)
-          fi
-
       # Fridays only. Runs after the Bluesky posts and even if one of them
       # failed (!cancelled), as long as the briefing was generated and pushed.
       # Waits until 13:00 UTC (9:00 ET in winter) if the run finishes earlier;
