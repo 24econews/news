@@ -96,8 +96,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--check", action="store_true", help="log in and report the account; post nothing")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else date.today()
+
+    if args.check:
+        from substack import Api
+
+        missing = [k for k in ("SUBSTACK_COOKIES", "SUBSTACK_PUBLICATION_URL") if not os.getenv(k, "").strip()]
+        if missing:
+            sys.exit(f"[substack] Missing secret(s): {', '.join(missing)}")
+        api = Api(cookies_string=os.environ["SUBSTACK_COOKIES"].strip(),
+                  publication_url=os.environ["SUBSTACK_PUBLICATION_URL"].strip())
+        profile = api.get_user_profile()
+        drafts = api.get_drafts(limit=1)
+        print(f"[substack] Logged in as {profile.get('name')!r}; publication reachable "
+              f"({len(drafts) if isinstance(drafts, list) else 'ok'} draft(s) listed). "
+              f"Email to subscribers: {os.getenv('SUBSTACK_SEND_EMAIL', 'false')}")
+        return
 
     columns = sorted(glob.glob(os.path.join(OPED_DIR, f"*_{day.isoformat()}.md")))
     special = special_edition_files()
