@@ -1,6 +1,6 @@
 import { getActiveCountries } from '@/lib/countries'
 import { getCountryDigests } from '@/lib/digests'
-import { getAllOpeds } from '@/lib/oped'
+import { getAllOpeds, getAllFrenchOpeds, frenchOpinionUrl } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
 import { frenchDigestUrl, getFrenchDigest, listFrenchDates } from '@/lib/french'
 
@@ -95,7 +95,16 @@ export async function GET() {
       date: o.date,
     }))
 
-  const entries = [...digestEntries, ...frenchEntries, ...opedEntries]
+  const frenchOpedEntries: NewsEntry[] = (await getAllFrenchOpeds())
+    .filter((o) => isWithinNewsWindow(o.date))
+    .map((o) => ({
+      url: `${BASE}${frenchOpinionUrl(o.slug, o.date, o.title)}`,
+      title: o.title,
+      date: o.date,
+      language: 'fr',
+    }))
+
+  const entries = [...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

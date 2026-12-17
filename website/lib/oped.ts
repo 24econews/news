@@ -1,4 +1,5 @@
 import { API_BASE, RAW_BASE, FETCH_OPTS, fetchText } from './digests'
+import { buildOpinionUrl } from './slugify'
 
 const OPED_DIR = 'digests/opinion'
 
@@ -127,4 +128,42 @@ export function extractOpedExcerpt(paragraphs: string[]): string {
   const sentences = first.match(/(?:[^.!?]|(?<=\d)\.(?=\d))+[.!?]+/g) ?? []
   if (sentences.length >= 2) return sentences.slice(0, 2).join(' ')
   return first.slice(0, 220)
+}
+
+// ── French columns (digests/opinion/<slug>_<date>.fr.md, from 2027-01-04) ──
+
+const FR_FILENAME_RE = /^([a-z-]+)_(\d{4}-\d{2}-\d{2})\.fr\.md$/
+
+export function frenchOpinionUrl(slug: string, date: string, title: string): string {
+  return `/fr${buildOpinionUrl(slug, date, title)}`
+}
+
+export async function getFrenchOped(slug: string, date: string): Promise<OpedContent | null> {
+  if (!isPublished(date)) return null
+  const content = await fetchText(`${RAW_BASE}/${OPED_DIR}/${slug}_${date}.fr.md`)
+  if (!content) return null
+  return parseOped(content, slug, date)
+}
+
+export async function getAllFrenchOpeds(): Promise<OpedContent[]> {
+  let files: Array<{ name: string; type: string }>
+  try {
+    const res = await fetch(`${API_BASE}/${OPED_DIR}`, FETCH_OPTS)
+    if (!res.ok) return []
+    files = await res.json()
+  } catch {
+    return []
+  }
+  const opeds = await Promise.all(
+    files
+      .filter((f) => f.type === 'file' && FR_FILENAME_RE.test(f.name))
+      .map(async (f) => {
+        const [, slug, date] = f.name.match(FR_FILENAME_RE)!
+        const content = await fetchText(`${RAW_BASE}/${OPED_DIR}/${f.name}`)
+        return content ? parseOped(content, slug, date) : null
+      })
+  )
+  return opeds
+    .filter((o): o is OpedContent => o !== null && !!o.title && isPublished(o.date))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }

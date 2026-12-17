@@ -5,6 +5,7 @@ import { getDigest, extractTeaser } from '@/lib/digests'
 import { buildDigestUrl } from '@/lib/slugify'
 import { FRENCH_COUNTRY_NAMES, frenchDigestUrl, getFrenchDigest } from '@/lib/french'
 import DigestViewer from '@/components/DigestViewer'
+import { getFrenchOped, frenchOpinionUrl } from '@/lib/oped'
 
 const BASE = 'https://www.24econews.com'
 
@@ -73,6 +74,21 @@ export default async function FrenchDigestPage({
 
   const [digest, english] = await Promise.all([getFrenchDigest(countrySlug, date), getDigest(countrySlug, date)])
   if (!digest) notFound()
+
+  // The digest's "Related Opinion" link points at the English column; use the
+  // French one instead when it exists (French columns start 2027-01-04).
+  const opinionLink = digest.rawContent.match(
+    /(## Related Opinion\s*\n+)\[([^\]]+)\]\((\/opinion\/([a-z-]+)\/(\d{4}-\d{2}-\d{2})[^)]*)\)/
+  )
+  if (opinionLink) {
+    const frOped = await getFrenchOped(opinionLink[4], opinionLink[5])
+    if (frOped?.title) {
+      digest.rawContent = digest.rawContent.replace(
+        opinionLink[0],
+        `${opinionLink[1]}[${frOped.title}](${frenchOpinionUrl(frOped.slug, frOped.date, frOped.title)})`
+      )
+    }
+  }
 
   const countryName = FRENCH_COUNTRY_NAMES[countrySlug] ?? countryInfo.name
   const canonicalUrl = `${BASE}${frenchDigestUrl(countrySlug, date, digest.title)}`

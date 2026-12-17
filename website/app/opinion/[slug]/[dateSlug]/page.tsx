@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getAllOpeds, getOpedBySlugAndDate, extractOpedExcerpt } from '@/lib/oped'
+import { getAllOpeds, getOpedBySlugAndDate, extractOpedExcerpt, getFrenchOped, frenchOpinionUrl } from '@/lib/oped'
 import { formatDate } from '@/lib/digests'
 import { buildOpinionUrl } from '@/lib/slugify'
 import ShareBar from '@/components/ShareBar'
@@ -33,7 +33,7 @@ export async function generateMetadata({
   const { slug, dateSlug } = await params
   const date = extractDate(dateSlug)
   if (!date) return {}
-  const oped = await getOpedBySlugAndDate(slug, date)
+  const [oped, french] = await Promise.all([getOpedBySlugAndDate(slug, date), getFrenchOped(slug, date)])
   if (!oped) return {}
 
   const description = extractOpedExcerpt(oped.paragraphs)
@@ -43,7 +43,12 @@ export async function generateMetadata({
   return {
     title: `${oped.title} | 24EcoNews Opinion`,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(french?.title
+        ? { languages: { en: url, fr: `${BASE}${frenchOpinionUrl(slug, french.date, french.title)}`, 'x-default': url } }
+        : {}),
+    },
     openGraph: {
       title: oped.title,
       description,
@@ -72,7 +77,7 @@ export default async function OpedPage({
 
   // Returns null both when the file is missing and when its date is still
   // in the future (see isPublished() in lib/oped.ts) — either way, 404.
-  const oped = await getOpedBySlugAndDate(slug, date)
+  const [oped, french] = await Promise.all([getOpedBySlugAndDate(slug, date), getFrenchOped(slug, date)])
   if (!oped) notFound()
 
   const canonicalUrl = `${BASE}${buildOpinionUrl(oped.slug, oped.date, oped.title)}`
@@ -101,15 +106,26 @@ export default async function OpedPage({
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <Link
-          href="/opinion"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          Opinion
-        </Link>
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <Link
+            href="/opinion"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Opinion
+          </Link>
+          {french?.title && (
+            <Link
+              href={frenchOpinionUrl(slug, french.date, french.title)}
+              hrefLang="fr"
+              className="text-sm font-medium text-red-600 hover:text-red-700 transition-colors"
+            >
+              Lire en français
+            </Link>
+          )}
+        </div>
 
         <div className="mb-8 pb-8 border-b border-slate-100">
           <span className="inline-flex items-center px-2.5 py-1 border-2 border-slate-900 text-slate-900 text-xs font-bold uppercase tracking-widest mb-4">

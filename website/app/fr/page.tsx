@@ -9,6 +9,7 @@ import {
   getFrenchDigest,
   listFrenchDates,
 } from '@/lib/french'
+import { getAllFrenchOpeds, extractOpedExcerpt, frenchOpinionUrl } from '@/lib/oped'
 
 const BASE = 'https://www.24econews.com'
 const TITLE = '24EcoNews en français — l’économie de l’Amérique du Sud, chaque jour'
@@ -47,6 +48,8 @@ export default async function FrenchHomePage() {
   )
     .filter((x): x is { country: ReturnType<typeof getActiveCountries>[number]; digest: DigestContent } => !!x)
     .sort((a, b) => b.digest.date.localeCompare(a.digest.date))
+
+  const tribunes = (await getAllFrenchOpeds()).slice(0, 3)
 
   return (
     <div className="bg-white" lang="fr">
@@ -103,6 +106,38 @@ export default async function FrenchHomePage() {
           </div>
         )}
       </section>
+
+      {tribunes.length > 0 && (
+        <section className="border-t border-slate-100 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="inline-flex items-center px-2.5 py-1 border-2 border-slate-900 text-slate-900 text-xs font-bold uppercase tracking-widest">
+                Tribunes
+              </span>
+              <h2 className="text-2xl font-bold text-slate-900 font-serif italic">Les dernières tribunes</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {tribunes.map((o) => {
+                const excerpt = extractOpedExcerpt(o.paragraphs)
+                return (
+                  <Link
+                    key={`${o.slug}-${o.date}`}
+                    href={frenchOpinionUrl(o.slug, o.date, o.title)}
+                    className="block border border-slate-200 bg-white p-6 hover:border-slate-400 hover:shadow-sm transition-all group"
+                  >
+                    <p className="text-xs font-semibold text-slate-700 mb-3">{o.personaName}</p>
+                    <h3 className="text-lg font-bold text-slate-900 leading-snug mb-2 font-serif group-hover:text-red-700 transition-colors line-clamp-2">
+                      {o.title}
+                    </h3>
+                    {excerpt && <p className="text-slate-600 text-sm leading-relaxed mb-3 line-clamp-2">{excerpt}</p>}
+                    <p className="text-xs text-slate-400">{formatDateFr(o.date)}</p>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

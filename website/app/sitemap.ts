@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getActiveCountries } from '@/lib/countries'
 import { getCountryDigests, isTruncatedDigest } from '@/lib/digests'
-import { getAllOpeds } from '@/lib/oped'
+import { getAllOpeds, getAllFrenchOpeds, frenchOpinionUrl } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
 import { frenchDigestUrl, listFrenchDigests } from '@/lib/french'
 
@@ -63,5 +63,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries]
+  const frenchOpeds = await getAllFrenchOpeds()
+  const frenchOpedEntries: MetadataRoute.Sitemap = frenchOpeds.map((o) => ({
+    url: `${BASE}${frenchOpinionUrl(o.slug, o.date, o.title)}`,
+    lastModified: new Date(o.date),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries]
 }

@@ -134,6 +134,16 @@ jobs:
         run: |
           python generation/oped_builder.py
 
+      # French version of the column; does nothing before 2027-01-04
+      # (START_DATE in the script). Never blocks the run.
+      - name: Write French OpEd
+        if: steps.check_oped_day.outputs.is_oped_day == 'true'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python generation/french_oped.py --date "$RUN_DATE"
+
       # Must run after "Generate OpEd piece" (not bundled into the
       # cross-linking step above) so that on OpEd days, that same day's
       # OpEd file already exists on disk before opinion_linker looks for a
