@@ -29,7 +29,7 @@ PODCAST_DIR = os.path.join(REPO_ROOT, "digests", "podcast")
 CUSTOMIZE_PROMPT = (
     "Debate, 15-20 minutes (never over 20). Start with the week's big picture "
     "across the 8 countries, then debate each opinion column: name the "
-    "columnist, say they are an AI persona, state their argument, argue for "
+    "24EcoNews columnist, state their argument, argue for "
     "and against. Use only figures in the sources: never invent, project or "
     "round numbers, and credit a columnist only with what their column says. "
     "Say once the hosts are AI voices. End with what to watch next week. "

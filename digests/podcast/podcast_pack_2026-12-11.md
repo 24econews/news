@@ -11,7 +11,7 @@
 ## Customize prompt (paste into NotebookLM)
 
 ```
-Debate, 15-20 minutes (never over 20). Start with the week's big picture across the 8 countries, then debate each opinion column: name the columnist, say they are an AI persona, state their argument, argue for and against. Use only figures in the sources: never invent, project or round numbers, and credit a columnist only with what their column says. Say once the hosts are AI voices. End with what to watch next week. Audience: investors, economists. Lively, dry humor, no hype.
+Debate, 15-20 minutes (never over 20). Start with the week's big picture across the 8 countries, then debate each opinion column: name the 24EcoNews columnist, state their argument, argue for and against. Use only figures in the sources: never invent, project or round numbers, and credit a columnist only with what their column says. Say once the hosts are AI voices. End with what to watch next week. Audience: investors, economists. Lively, dry humor, no hype.
 ```
 
 Columnists this week: Ricardo Almeida (Market-liberal / fiscal conservative), Camila Duarte (Social-democratic / pro-redistribution), Eduardo Ferraz (Centrist institutionalist / technocrat), Lucía Ibarra (Regional sovereigntist).
