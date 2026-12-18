@@ -197,7 +197,8 @@ def _correct_ungrounded(narrative: str, articles_text: str, digest_date: date, c
         "removed. Never compute your own totals or changes, and never add a comparison over time "
         "(\"N-year low\", \"highest since ...\", \"record\") that no article states.\n\n"
         "Answer with JSON only: a list of objects {\"original\": <the flagged sentence, copied exactly>, "
-        "\"replacement\": <the corrected sentence>}. Answer [] if every claim is supported.\n\n"
+        "\"replacement\": <the corrected sentence>}. Answer [] if every claim is supported. "
+        "Write nothing before or after the JSON.\n\n"
         "ARTICLES:\n" + articles_text
     )
     try:
@@ -207,10 +208,17 @@ def _correct_ungrounded(narrative: str, articles_text: str, digest_date: date, c
             messages=[{"role": "user", "content": prompt}],
         )
         raw = response.content[0].text.strip()
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-        fixes = json.loads(raw)
     except Exception as exc:
         logger.warning(f"[fact check] Correction call failed ({exc}) — digest kept as written.")
+        return narrative
+    # Sonnet sometimes explains before or after the JSON: take the list itself.
+    start, end = raw.find("["), raw.rfind("]")
+    try:
+        fixes = json.loads(raw[start : end + 1]) if start != -1 and end > start else None
+    except json.JSONDecodeError:
+        fixes = None
+    if fixes is None:
+        logger.warning(f"[fact check] Couldn't read the correction reply — digest kept as written. Reply began: {raw[:200]!r}")
         return narrative
 
     corrected = narrative

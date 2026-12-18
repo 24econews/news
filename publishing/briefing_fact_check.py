@@ -95,7 +95,8 @@ def _words_to_number(phrase: str) -> float | None:
         if t in ("a", "an"):
             current = current or 1
         elif t == "half":
-            current = 0.5  # "half a billion"
+            # "half a billion" → 0.5; "three and a half trillion" → 3.5
+            current = current + 0.5 if current else 0.5
         elif t in UNITS:
             current += UNITS[t]
         elif t in TENS:
@@ -173,6 +174,57 @@ def _add_romance_values(corpus: str, vals: dict[str, list[float]]) -> None:
                 vals["amount"].append(v * sc)
 
 
+ROMANCE_WORD_NUMBERS = {
+    "un": 1, "una": 1, "um": 1, "uma": 1, "dos": 2, "dois": 2, "duas": 2, "tres": 3, "três": 3,
+    "cuatro": 4, "quatro": 4, "cinco": 5, "seis": 6, "siete": 7, "sete": 7, "ocho": 8, "oito": 8,
+    "nueve": 9, "nove": 9, "diez": 10, "dez": 10, "medio": 0.5, "meio": 0.5,
+}
+ROMANCE_SPELLED_RE = re.compile(
+    r"\b(" + "|".join(sorted(ROMANCE_WORD_NUMBERS, key=len, reverse=True)) + r")\s+"
+    r"(mil\s+millones|mil\s+milh(?:ões|oes)|millones|millón|millon|milh(?:ões|oes|ão|ao)|"
+    r"bilh(?:ões|oes|ão|ao)|billones|billón|billon|trilh(?:ões|oes|ão|ao))\b",
+    re.IGNORECASE,
+)
+
+# "1.3 and 1.4%", "1,3 y 1,4%", "US$9 billion to US$13 billion", "9.000 y 13.000 millones":
+# the unit is written once, after the second number, but applies to both.
+RANGE_RE = re.compile(
+    r"(\d[\d.,]*)\s*(?:%\s*)?(?:y|e|a|al|and|to|-|–|—)\s*(?:US\$|R\$|\$|USD|BRL)?\s*(\d[\d.,]*)"
+    r"\s*(%|por\s?ciento|(?:mil\s+)?(?:trillion|billion|million|thousand|bn|mn|millones|millón|"
+    r"milh(?:ões|ão)|bilh(?:ões|ão)|billones|billón))",
+    re.IGNORECASE,
+)
+
+
+def _add_spelled_and_ranges(corpus: str, vals: dict[str, list[float]], multilingual: bool) -> None:
+    if multilingual:
+        for m in ROMANCE_SPELLED_RE.finditer(corpus):
+            n = ROMANCE_WORD_NUMBERS[m.group(1).lower()]
+            unit = m.group(2).lower()
+            for pat, scales in ROMANCE_SCALES:
+                if re.search(pat, unit):
+                    vals["amount"].extend(n * sc for sc in scales)
+                    break
+    for m in RANGE_RE.finditer(corpus):
+        unit = m.group(3).lower()
+        readings = _romance_readings(m.group(1)) if multilingual else []
+        try:
+            readings.append(float(m.group(1).replace(",", "")))
+        except ValueError:
+            pass
+        for v in readings:
+            if "%" in unit or "ciento" in unit:
+                vals["pct"].append(v)
+                continue
+            scales = [SCALES[unit]] if unit in SCALES else []
+            if not scales:
+                for pat, sc in ROMANCE_SCALES:
+                    if re.search(pat, unit):
+                        scales = sc
+                        break
+            vals["amount"].extend(v * sc for sc in scales)
+
+
 def corpus_values(corpus: str, multilingual: bool = False) -> dict[str, list[float]]:
     vals: dict[str, list[float]] = {"pct": [], "bps": [], "amount": [], "plain": []}
     for m in NUM_RE.finditer(_clean(corpus)):
@@ -190,6 +242,7 @@ def corpus_values(corpus: str, multilingual: bool = False) -> dict[str, list[flo
             vals["amount"].append(v)
     if multilingual:
         _add_romance_values(corpus, vals)
+    _add_spelled_and_ranges(corpus, vals, multilingual)
     return vals
 
 
