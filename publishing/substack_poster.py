@@ -104,6 +104,23 @@ def build_post(col: dict, slug: str, day: date) -> dict:
     }
 
 
+def wait_for_network(host: str = "substack.com", tries: int = 18, pause: int = 10) -> bool:
+    """A Mac that just woke up may run the job before Wi-Fi is back: wait up
+    to three minutes for the network before giving up."""
+    import socket
+    import time
+
+    for attempt in range(tries):
+        try:
+            socket.getaddrinfo(host, 443)
+            return True
+        except OSError:
+            if attempt == 0:
+                print(f"[substack] No network yet — waiting up to {tries * pause}s for it.")
+            time.sleep(pause)
+    return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", default=None)
@@ -162,6 +179,8 @@ def main() -> None:
             continue
 
         if api is None:
+            if not wait_for_network():
+                sys.exit("[substack] Still no network after waiting — will retry at the next scheduled run.")
             from substack import Api
 
             api = Api(cookies_string=cookies, publication_url=pub_url)
