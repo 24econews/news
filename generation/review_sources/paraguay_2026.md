@@ -1,0 +1,20 @@
+# Paraguay — researched fact pack, January–May 2026
+
+Researched from official sources and major press for the months before 24EcoNews's daily coverage began (June 8, 2026). Each fact is stated as its source states it.
+
+## Growth and the soy harvest
+- The economy grew 6.6% in 2025, 4.2% in 2024 and 4.7% in 2023. Source: [Infobae](https://www.infobae.com/america/america-latina/2026/07/16/el-banco-central-elevo-al-45-la-proyeccion-de-crecimiento-del-pib-de-paraguay-este-ano/)
+- In December 2025 the central bank (BCP) had conservatively projected 2026 growth of 4.2%. Source: [Infobae](https://www.infobae.com/america/america-latina/2026/07/16/el-banco-central-elevo-al-45-la-proyeccion-de-crecimiento-del-pib-de-paraguay-este-ano/)
+- Itaú reported that activity (IMAEP) grew 4.7% year on year in the first quarter, driven by a record soy harvest and strong commerce; it forecast 2026 growth of 4.0%. Source: [Infonegocios](https://infonegocios.com.py/infofinanzas/crecimiento-de-4-7-inflacion-de-2-4-y-una-cosecha-historica-segun-informe-de-itau); [Itaú — Escenario macro Paraguay, June 3, 2026](https://macroattachment.cloud.itau.com.br/attachments/bef58ace-0c3a-46aa-bfc6-27fa6a91aa14/EscenarioMacro-PA_may26.pdf)
+- The BCP's quarterly national accounts later showed first-quarter GDP growth of 5.8% year on year (6.0% excluding agriculture and the binational hydropower plants), the strongest in the region according to the BCP's comparison: Peru 3.5%, Argentina 2.3%, Colombia 2.2%, Brazil 1.8%, Uruguay 0.9%, and a 0.5% contraction in Chile. Source: [Infonegocios](https://infonegocios.com.py/conosur/el-pib-crecio-5-8-durante-el-primer-trimestre-del-ano-el-mejor-desempeno-en-la-region); [La Política Online](https://www.lapoliticaonline.com/paraguay/economia-py/el-gobierno-presume-el-crecimiento-record-y-la-inflacion-0-pero-la-deuda-publica-aumento-14-en-un-ano-8571/)
+- The BCP attributed the guaraní's strength to fundamentals including the projection of a record 2026 soy harvest and Paraguay's investment-grade rating. Source: [La República](https://www.larepublica.co/globoeconomia/expansion-inflacion-y-debate-salarial-marcan-el-rumbo-economico-de-paraguay-4407222)
+
+## Trade
+- Exports grew 14.6% year on year in January–April, mainly on soy shipments; imports rose 12.2%. Source: [Infonegocios](https://infonegocios.com.py/conosur/crecimiento-de-4-7-inflacion-de-2-4-y-una-cosecha-historica-segun-informe-de-itau); [La Nación](https://www.lanacion.com.py/negocios/2026/05/30/indicadores-confirman-auge-economico-en-los-primeros-meses-del-ano/)
+- By May, exports had risen 16.4% for the year so far, driven by agricultural shipments and the maquila regime, whose exports rose 30% (Economy Ministry). Source: [La Nación](https://www.lanacion.com.py/negocios/2026/06/16/deficit-fiscal-se-ubica-en-09-del-pib-a-mayo-mientras-economia-mantiene-dinamismo-segun-el-mef/)
+
+## Inflation, rates and public finances
+- Inflation was 0.1% month on month in May and 2.4% year on year (from 2.3% in April), within the BCP's target range. Source: [Infonegocios](https://infonegocios.com.py/amp/infofinanzas/crecimiento-de-4-7-inflacion-de-2-4-y-una-cosecha-historica-segun-informe-de-itau); [Itaú, June 3, 2026](https://macroattachment.cloud.itau.com.br/attachments/bef58ace-0c3a-46aa-bfc6-27fa6a91aa14/EscenarioMacro-PA_may26.pdf)
+- In May the BCP unanimously held its policy rate at 5.50% for a third consecutive month. Source: [Itaú, June 3, 2026](https://macroattachment.cloud.itau.com.br/attachments/bef58ace-0c3a-46aa-bfc6-27fa6a91aa14/EscenarioMacro-PA_may26.pdf)
+- The fiscal deficit stood at 0.9% of GDP through May (Economy Ministry). Source: [La Nación](https://www.lanacion.com.py/negocios/2026/06/16/deficit-fiscal-se-ubica-en-09-del-pib-a-mayo-mientras-economia-mantiene-dinamismo-segun-el-mef/)
+- Deloitte noted that the evolution of the war in the Middle East would be relevant to the BCP's monetary policy decisions. Source: [Deloitte](https://www.deloitte.com/latam/es/services/financial-advisory/perspectives/perspectivas-economicas-paraguay-junio-2026.html)
