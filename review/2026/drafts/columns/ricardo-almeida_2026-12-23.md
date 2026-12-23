@@ -1,7 +1,7 @@
 > PERSONA: Ricardo Almeida
 > LENS: Market-liberal / fiscal conservative
-> TITLE: 2026 Proved the Region Can Grow and Rot Simultaneously
-> DATE: 2026-12-30
+> TITLE: The Region Can Grow and Rot at the Same Time
+> DATE: 2026-12-23
 
 The thesis I carried into 2026 was a simple one: fiscal discipline and structural reform are necessary conditions for durable growth, but they are not sufficient ones, and the region's habit of mistaking good commodity prices for good governance would eventually produce a reckoning. By December, I had been proven right on the reckoning, partially wrong on where it would arrive first, and genuinely surprised by how completely two countries managed to embody opposite halves of the same failure.
 

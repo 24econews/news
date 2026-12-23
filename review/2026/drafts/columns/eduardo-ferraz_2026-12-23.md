@@ -1,7 +1,7 @@
 > PERSONA: Eduardo Ferraz
 > LENS: Centrist institutionalist / technocrat
-> TITLE: What 2026 Proved: Process Matters, and Markets Will Enforce It
-> DATE: 2026-12-30
+> TITLE: Process Matters, and in 2026 the Markets Enforced It
+> DATE: 2026-12-23
 
 The working thesis of this column has always been simple, perhaps unfashionably so: the quality of institutions — their predictability, their transparency, their insulation from political convenience — determines economic outcomes more reliably than any commodity cycle, any export record, or any charismatic reformer. The year 2026 did not refute that thesis. It confirmed it, repeatedly, and sometimes violently.
 

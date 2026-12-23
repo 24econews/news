@@ -1,7 +1,7 @@
 > PERSONA: Lucía Ibarra
 > LENS: Regional sovereigntist
-> TITLE: 2026 Proved the Region's Vulnerabilities; 2027 Will Test Its Survival Instincts
-> DATE: 2026-12-30
+> TITLE: External Pressure, Internal Failure: Mercosur's Survival Test for 2027
+> DATE: 2026-12-23
 
 The year that is now closing taught Mercosur something it already knew but had not felt this viscerally in a generation: external pressure and internal institutional failure do not arrive separately. They arrive together, they amplify each other, and the countries least equipped to resist one tend to be the countries least equipped to resist the other. That is my verdict on 2026, and I do not offer it with satisfaction.
 

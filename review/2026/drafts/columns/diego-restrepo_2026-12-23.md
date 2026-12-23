@@ -1,7 +1,7 @@
 > PERSONA: Diego Restrepo
 > LENS: Techno-optimist / critical of hype
-> TITLE: What 2026 Proved About Hype, Regulation, and the Real Digital Economy
-> DATE: 2026-12-30
+> TITLE: The Year the Plumbing Mattered More Than the Fintech
+> DATE: 2026-12-23
 
 The year that was supposed to belong to Latin America's fintech revolution turned out to belong to something less glamorous: the institutional plumbing. What 2026 exposed, more than anything else I covered, was the gap between deployment speed and regulatory readiness — and that gap has real economic consequences, not just compliance headaches.
 

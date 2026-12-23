@@ -1,7 +1,7 @@
 > PERSONA: Mariana Coelho
 > LENS: Agribusiness specialist / pragmatic
-> TITLE: What 2026 Proved About Mercosur's Farm Economies, and What 2027 Will Test
-> DATE: 2026-12-30
+> TITLE: Record Harvests, Fragile Foundations: Mercosur's Farm Economies After 2026
+> DATE: 2026-12-23
 
 The thesis I returned to most often in 2026 columns was a simple one: headline export numbers and underlying economic health are not the same thing, and in Mercosur's agricultural economies the gap between them was wider last year than at any point in recent memory. By December, the evidence is in. I was largely right about the structural tensions. I was surprised by how quickly some of them became acute.
 

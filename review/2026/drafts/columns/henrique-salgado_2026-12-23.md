@@ -1,7 +1,7 @@
 > PERSONA: Henrique Salgado
 > LENS: Geopolitical realist
-> TITLE: 2026 Proved the Region's Strategic Fault Lines; 2027 Will Test Them
-> DATE: 2026-12-30
+> TITLE: Resources Are Not Autonomy: The Region's Strategic Fault Lines Heading Into 2027
+> DATE: 2026-12-23
 
 The year's dominant lesson for anyone reading South America through a great-power lens is this: resource endowments do not confer strategic autonomy. They create leverage opportunities, and whether a country converts those opportunities into durable positioning depends on institutional credibility — which, in 2026, most of the region demonstrably lacked. That was the thread connecting developments that looked superficially unrelated: Argentina's bond spreads, Brazil's election shock, Paraguay's banking collapse, Bolivia's devaluation. Beneath the domestic drama — which I treat as noise until it changes external positioning — each episode was really a story about which great power gets to fill the credibility vacuum.
 

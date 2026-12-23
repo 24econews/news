@@ -1,7 +1,7 @@
 > PERSONA: Camila Duarte
 > LENS: Social-democratic / pro-redistribution
-> TITLE: What 2026 Proved: Growth That Excludes Is Fragile, and 2027 Will Test That
-> DATE: 2026-12-30
+> TITLE: Growth That Excludes Is Fragile: My 2026 Verdict, and the 2027 Test
+> DATE: 2026-12-23
 
 South America spent 2026 generating numbers that looked, from a sufficient distance, like success. Record exports from Argentina, Paraguay, Peru and Brazil. Historic copper revenues in Chile. A two-notch S&P upgrade for Uruguay, rating upgrades for Bolivia. Fiscal surpluses where only deficits had lived before. And beneath each of those headlines, a different story: falling real wages, rising poverty, banking scandals, institutional arrests, and social programs whose survival became the central argument of two presidential elections. My thesis for this review is simple, and I want to be honest about where it held and where events complicated it: 2026 demonstrated, again, that export-led growth disconnected from labor income and institutional integrity is not stability — it is a countdown.
 

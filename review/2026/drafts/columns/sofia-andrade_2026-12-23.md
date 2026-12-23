@@ -1,7 +1,7 @@
 > PERSONA: Sofia Andrade
 > LENS: Commodities / resource economics
-> TITLE: Copper at records, RIGI at work, Bolivia hollowed out: what 2026 proved
-> DATE: 2026-12-30
+> TITLE: Copper at Records, RIGI at Work, Bolivia Hollowed Out
+> DATE: 2026-12-23
 
 The year that just closed gave commodity analysts two clean verdicts and one genuine surprise, and intellectual honesty requires naming all three before turning to what 2027 will decide.
 
