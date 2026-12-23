@@ -5,7 +5,7 @@
 
 - 1.1%: quarter-on-quarter GDP growth in Q1 2026, the year's strongest reading, led by agriculture
 - R$9.4 trillion: federal public debt by September, with gross general government debt reaching 83.7% of GDP by October
-- R$5.40: dollar-to-real exchange rate on October 27, the day after Lula's re-election, as a circuit breaker halted trading on B3
+- R$5.40: dollar-to-real exchange rate on October 26, the day after Lula's re-election, as a circuit breaker halted trading on B3
 - 5.6%: unemployment rate in the quarter ending May — the lowest since IBGE began the series in 2012
 - US$100.69: Brent crude on July 24, the peak of an oil shock ignited by renewed U.S.-Iran hostilities
 - R$215.6 billion: total electoral spending package announced by the Lula government ahead of the October vote, per Folha de S.Paulo
@@ -26,9 +26,9 @@ The oil shock changed the calculus. Middle East hostilities drove Brent above US
 
 ## Currency, markets, and the election shock
 
-The real traded around R$5.88 per dollar at end-May, then strengthened through the European summer as the oil shock paused. Dollar inflows in the first half were described as the largest since 2018, and net foreign direct investment grew 33% over the same period.
+The real traded around R$5.88 per dollar at end-May, then strengthened through mid-year. Dollar inflows in the first half were described as the largest since 2018, and net foreign direct investment grew 33% over the same period.
 
-The October elections delivered the year's defining market event. In the first round on October 5, Flávio Bolsonaro of PL secured approximately 47% of valid votes versus Lula's 45%, overturning virtually all major polls and triggering an extraordinary session on October 6: the Ibovespa surged 7.7% to 206,912 points and the dollar fell 4.12% to an intraday low of R$4.953. B3 recorded its largest-ever foreign capital inflow, R$10.6 billion in one session. Lula's victory in the runoff on October 26 reversed every gain. On October 27, the dollar surged 8.21% to R$5.40, triggering B3's circuit breaker for the first time since the pandemic. The Ibovespa entered bear-market territory, falling more than 20% from its October peak of 209,000 points. The real became the world's worst-performing currency in the period, shedding 17.65% against the 20 most-traded currencies since the runoff. The partial recovery following Luiz Carlos Trabuco's nomination as Finance Minister — the Ibovespa surged 6.13% in the week of November 27 — only partially offset the damage. By December 23, the index stood at 165,945 points, trading at 7.8 times earnings versus a historical average of 10.5 times, per Citi.
+The October elections delivered the year's defining market event. In the first round on October 4, Flávio Bolsonaro of PL secured approximately 47% of valid votes versus Lula's 45%, overturning virtually all major polls and triggering an extraordinary session on October 5: the Ibovespa surged 7.7% to 206,912 points and the dollar fell 4.12% to an intraday low of R$4.953. B3 recorded its largest-ever foreign capital inflow, R$10.6 billion in one session. Lula's victory in the runoff on October 25 reversed every gain. On October 26, the dollar surged 8.21% to R$5.40, triggering B3's circuit breaker for the first time since the pandemic. The Ibovespa entered bear-market territory, falling more than 20% from its October peak of 209,000 points. The real became the world's worst-performing currency in the period, shedding 17.65% against the 20 most-traded currencies since the runoff. The partial recovery following Luiz Carlos Trabuco's nomination as Finance Minister — the Ibovespa surged 6.13% in the week of November 27 — only partially offset the damage. By December 23, the index stood at 165,945 points, trading at 7.8 times earnings versus a historical average of 10.5 times, per Citi.
 
 ## Public finances: a deterioration with no clear floor
 
