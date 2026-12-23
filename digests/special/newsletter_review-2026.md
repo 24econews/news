@@ -1,4 +1,4 @@
-# 2026 in Review: eight economies, eight columnists, and what to watch in 2027
+# 2026 Mercosur in Review: eight economies, eight columnists, and what to watch in 2027
 
 Before we take our holiday break, here is our special edition on the year that is ending: a review of 2026 for each of the eight economies we cover, and a piece from each of our eight columnists judging their own calls and setting out the questions that will decide 2027.
 
