@@ -5,8 +5,8 @@
 const HOLIDAY = {
   lastDigestDate: '2026-12-23', // digests of this date carry the notice
   until: '2027-01-04', // the notice disappears on this day (UTC)
-  en: 'Holiday break — 24EcoNews is taking a short pause. Daily briefings resume on Monday, January 4, and the weekly newsletter on Friday, January 8. Happy holidays!',
-  fr: 'Pause des fêtes — 24EcoNews fait une courte pause. Les analyses quotidiennes reprennent le lundi 4 janvier, et la newsletter hebdomadaire le vendredi 8 janvier. Bonnes fêtes !',
+  en: 'Holiday Season Break — 24EcoNews is taking a short pause. Daily briefings resume on Monday, January 4, and the weekly newsletter on Friday, January 8. Happy holidays!',
+  fr: 'Un break pour les fêtes — 24EcoNews fait une courte pause. Les analyses quotidiennes reprennent le lundi 4 janvier, et la newsletter hebdomadaire le vendredi 8 janvier. Bonnes fêtes !',
 }
 
 export function holidayActive(): boolean {
