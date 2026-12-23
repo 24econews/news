@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import HolidayNotice from '@/components/HolidayNotice'
 import type { Metadata } from 'next'
 import { countries, getActiveCountries, type Country } from '@/lib/countries'
 import { getCountryDigests, getDigest, formatDate, extractTeaser, type DigestContent } from '@/lib/digests'
@@ -71,6 +72,7 @@ export default async function HomePage() {
 
   return (
     <div className="bg-white">
+      <HolidayNotice />
 
       {/* ── HERO / LEAD STORY — randomly rotates between countries on each load ── */}
       {allWithContent.length > 0 && <HeroRotator items={allWithContent} />}

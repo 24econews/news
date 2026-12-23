@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import HolidayNotice from '@/components/HolidayNotice'
 import type { Metadata } from 'next'
 import { getActiveCountries } from '@/lib/countries'
 import { extractTeaser, type DigestContent } from '@/lib/digests'
@@ -53,6 +54,7 @@ export default async function FrenchHomePage() {
 
   return (
     <div className="bg-white" lang="fr">
+      <HolidayNotice lang="fr" />
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>

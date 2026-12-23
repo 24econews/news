@@ -5,6 +5,7 @@ import { getDigest, extractTeaser } from '@/lib/digests'
 import { buildDigestUrl } from '@/lib/slugify'
 import { FRENCH_COUNTRY_NAMES, frenchDigestUrl, getFrenchDigest } from '@/lib/french'
 import DigestViewer from '@/components/DigestViewer'
+import HolidayNotice, { isLastDigestBeforeBreak } from '@/components/HolidayNotice'
 import { getFrenchOped, frenchOpinionUrl } from '@/lib/oped'
 
 const BASE = 'https://www.24econews.com'
@@ -136,6 +137,7 @@ export default async function FrenchDigestPage({
         </div>
       )}
 
+      {isLastDigestBeforeBreak(date) && <HolidayNotice lang="fr" />}
       <DigestViewer
         digest={digest}
         country={countrySlug}
