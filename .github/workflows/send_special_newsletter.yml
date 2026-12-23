@@ -1,0 +1,38 @@
+name: Send special newsletter
+
+# One-off special editions (e.g. digests/special/newsletter_review-2026.md).
+# mode=draft only creates a Buttondown draft; mode=live queues the real send.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Newsletter markdown file, e.g. digests/special/newsletter_review-2026.md"
+        required: true
+      mode:
+        description: "draft = Buttondown draft only; live = send to all subscribers"
+        required: true
+        default: draft
+        type: choice
+        options: [draft, live]
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Send
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          FILE: ${{ inputs.file }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test -f "$FILE" || { echo "No such file: $FILE"; exit 1; }
+          if [ "$MODE" = "live" ]; then
+            python publishing/buttondown_sender.py --file "$FILE" --confirm-live-send
+          else
+            python publishing/buttondown_sender.py --file "$FILE" --test-send
+          fi
