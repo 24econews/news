@@ -57,7 +57,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(na
 logger = logging.getLogger("year_review")
 
 YEAR = 2026
-PUBLISH_DATE = date(2026, 12, 30)
+PUBLISH_DATE = date(2026, 12, 23)
 COUNTRIES = ["argentina", "brazil", "chile", "uruguay", "paraguay", "bolivia", "peru", "colombia"]
 RESEARCHED = set(COUNTRIES)  # every country has a research pack for the months before our coverage
 COVERAGE_START = {c: "June" for c in COUNTRIES} | {"argentina": "late May", "brazil": "late May",

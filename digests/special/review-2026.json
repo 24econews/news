@@ -1,0 +1,54 @@
+{
+  "edition": "review-2026",
+  "publish_date": "2026-12-23",
+  "pieces": [
+    {
+      "persona": "Camila Duarte",
+      "title": "Growth That Excludes Is Fragile: My 2026 Verdict, and the 2027 Test",
+      "path": "digests/opinion/camila-duarte_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Diego Restrepo",
+      "title": "The Year the Plumbing Mattered More Than the Fintech",
+      "path": "digests/opinion/diego-restrepo_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Eduardo Ferraz",
+      "title": "Process Matters, and in 2026 the Markets Enforced It",
+      "path": "digests/opinion/eduardo-ferraz_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Henrique Salgado",
+      "title": "Resources Are Not Autonomy: The Region's Strategic Fault Lines Heading Into 2027",
+      "path": "digests/opinion/henrique-salgado_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Lucía Ibarra",
+      "title": "External Pressure, Internal Failure: Mercosur's Survival Test for 2027",
+      "path": "digests/opinion/lucia-ibarra_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Mariana Coelho",
+      "title": "Record Harvests, Fragile Foundations: Mercosur's Farm Economies After 2026",
+      "path": "digests/opinion/mariana-coelho_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Ricardo Almeida",
+      "title": "The Region Can Grow and Rot at the Same Time",
+      "path": "digests/opinion/ricardo-almeida_2026-12-23.md",
+      "needs_human_review": false
+    },
+    {
+      "persona": "Sofia Andrade",
+      "title": "Copper at Records, RIGI at Work, Bolivia Hollowed Out",
+      "path": "digests/opinion/sofia-andrade_2026-12-23.md",
+      "needs_human_review": false
+    }
+  ]
+}

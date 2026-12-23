@@ -12,7 +12,7 @@ It copies:
     review/2026/drafts/columns/<slug>_<date>.md → digests/opinion/<slug>_<date>.md
 and writes the special-edition manifest digests/special/review-2026.json,
 so the weekly briefing and the Substack job treat the columns as a special
-edition. Nothing appears on the site before REVIEW_PUBLISH_DATE (2026-12-30):
+edition. Nothing appears on the site before REVIEW_PUBLISH_DATE (2026-12-23):
 the review pages and the columns are both date-gated.
 """
 
@@ -25,7 +25,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFTS = os.path.join(REPO, "review", "2026", "drafts")
-PUBLISH_DATE = "2026-12-30"
+PUBLISH_DATE = "2026-12-23"
 
 
 def main() -> None:

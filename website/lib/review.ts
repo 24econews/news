@@ -8,7 +8,7 @@ import { RAW_BASE, fetchText } from './digests'
 import { getAllOpeds, type OpedContent } from './oped'
 
 export const REVIEW_YEAR = 2026
-export const REVIEW_PUBLISH_DATE = '2026-12-30'
+export const REVIEW_PUBLISH_DATE = '2026-12-23'
 export const REVIEW_ORDER = ['argentina', 'brazil', 'chile', 'uruguay', 'paraguay', 'bolivia', 'peru', 'colombia']
 
 export interface CountryReview {
