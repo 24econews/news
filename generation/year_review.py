@@ -249,10 +249,36 @@ FORMAT (Markdown):
 ## What to watch in 2027
 <one paragraph on the open questions the year leaves, framed as questions or scenarios grounded in the sources — never as predictions>
 
-STYLE: 1,100 to 1,400 words in all. Clear, authoritative, analytical, in the tone of The Economist or the Financial Times. American spelling. Currency codes as in the sources (BRL, ARS, US$…). No mention of "digests", "sources", "24EcoNews coverage" or how this was written.
+STYLE AND DISCIPLINE:
+- HARD LIMIT: 1,100 to 1,400 words in all. This is a review, not a data dump: tell the story of the year and choose the few figures that matter — no more than three figures in any paragraph, and the year in numbers bullets carry one figure each.
+- Each themed section: two or three paragraphs. Get the chronology right (January before June before July).
+- TODAY IS {today}. Everything dated before today has happened: never present a past event or deadline as upcoming. "What to watch in 2027" is one paragraph of at most 120 words, about genuinely open questions.
+- Be precise about political events: name an election only as the sources describe it.
+- Clear, authoritative, analytical, in the tone of The Economist or the Financial Times. American spelling. Currency codes as in the sources (BRL, ARS, US$…). No bold or italic text. No horizontal rules. No mention of "digests", "sources", "24EcoNews coverage" or how this was written.
+- The first two lines must be exactly "> TITLE: …" and "> STANDFIRST: …" in plain text.
 
 SOURCE MATERIAL:
 {material}"""
+
+
+CUT_PROMPT = """This year-in-review article runs {words} words. Cut it to about 1,300 words. Keep the "> TITLE:" and "> STANDFIRST:" lines, the "## The year in numbers" section and the section structure. Cut repetition and secondary figures first; keep every remaining figure exactly as written; add nothing new. Return only the article.
+
+"""
+
+
+def tidy(text: str) -> str:
+    """Plain title lines, no bold/italic markers, no horizontal rules."""
+    lines = []
+    for ln in text.strip().split("\n"):
+        if ln.strip() == "---":
+            continue
+        if re.match(r"^>\s*\**\s*(TITLE|STANDFIRST)", ln):
+            ln = re.sub(r"\*+", "", ln)
+            ln = re.sub(r"^>\s*(TITLE|STANDFIRST)\s*:\s*", lambda m: f"> {m.group(1)}: ", ln)
+        else:
+            ln = re.sub(r"\*\*(.+?)\*\*", r"\1", ln)
+        lines.append(ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def run_reviews(countries: list[str]) -> None:
@@ -264,7 +290,12 @@ def run_reviews(countries: list[str]) -> None:
                     + f"\n\nOUR DAILY COVERAGE FROM {start.upper()} — month-by-month notes:\n" + summaries_text(country))
         note = (f" — a researched fact pack for the months before {start}, then month-by-month notes on our daily "
                 "coverage. Give the whole year its due weight, not only the months we covered day by day")
-        text = ask(SONNET, REVIEW_PROMPT.format(country=name, year=YEAR, source_note=note, material=material), 6000)
+        text = ask(SONNET, REVIEW_PROMPT.format(country=name, year=YEAR, source_note=note, material=material,
+                                                today=date.today().strftime("%B %-d, %Y")), 6000)
+        text = tidy(text)
+        if len(text.split()) > 1500:
+            logger.info(f"[{country}] {len(text.split())} words — asking for a cut to 1,300")
+            text = tidy(ask(SONNET, CUT_PROMPT.format(words=len(text.split())) + text, 6000))
         text = fix_unverified("country review", f"{name} review", text, country_corpus(country), material)
         os.makedirs(DRAFT_DIR, exist_ok=True)
         with open(os.path.join(DRAFT_DIR, f"{country}.md"), "w", encoding="utf-8") as f:
