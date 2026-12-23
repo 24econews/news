@@ -1,0 +1,62 @@
+name: 2026 year in review (drafts)
+
+# Manual only. Generates the 2026 review special edition as DRAFTS on the
+# branch review-2026-drafts (never on main, so nothing reaches the site).
+# Stages: summaries → reviews → columns. See generation/year_review.py.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "summaries, reviews, columns or all"
+        required: true
+        default: summaries
+      only:
+        description: "Optional: one country (reviews) or persona slug (columns)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Switch to the drafts branch (bring main's latest digests in)
+        run: |
+          git config user.name "24EcoNews"
+          git config user.email "contact-the-team@24econews.com"
+          if git ls-remote --exit-code --heads origin review-2026-drafts; then
+            git fetch origin review-2026-drafts
+            git checkout -B review-2026-drafts origin/review-2026-drafts
+            git merge --no-edit origin/main
+          else
+            git checkout -b review-2026-drafts
+          fi
+      - name: Generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ONLY="${{ github.event.inputs.only }}"
+          STAGE="${{ github.event.inputs.stage }}"
+          ARGS="--stage $STAGE"
+          if [ -n "$ONLY" ]; then
+            if [ "$STAGE" = "columns" ]; then ARGS="$ARGS --persona $ONLY"; else ARGS="$ARGS --country $ONLY"; fi
+          fi
+          python generation/year_review.py $ARGS
+      - name: Commit drafts
+        if: always()
+        run: |
+          git add review/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "2026 review drafts: ${{ github.event.inputs.stage }} ${{ github.event.inputs.only }}"
+            git push origin review-2026-drafts
+          fi
