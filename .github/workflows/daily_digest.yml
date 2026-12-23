@@ -16,7 +16,30 @@ permissions:
   issues: write   # for the failure-alert issue at the end
 
 jobs:
+  # Planned pauses (holidays). While today (UTC) is inside a range below, the
+  # whole run is skipped: no digests, columns, posts or newsletter.
+  # Add or remove "FROM TO" lines as needed (inclusive dates).
+  pause-check:
+    runs-on: ubuntu-latest
+    outputs:
+      paused: ${{ steps.check.outputs.paused }}
+    steps:
+      - id: check
+        run: |
+          TODAY=$(date -u +%F)
+          PAUSED=false
+          while read -r FROM TO; do
+            [ -z "$FROM" ] && continue
+            if [[ ! "$TODAY" < "$FROM" && ! "$TODAY" > "$TO" ]]; then PAUSED=true; fi
+          done <<'RANGES'
+          2026-12-24 2027-01-03
+          RANGES
+          echo "paused=$PAUSED" >> "$GITHUB_OUTPUT"
+          echo "Today $TODAY — paused: $PAUSED"
+
   run-digest:
+    needs: pause-check
+    if: needs.pause-check.outputs.paused != 'true'
     runs-on: ubuntu-latest
 
     steps:
