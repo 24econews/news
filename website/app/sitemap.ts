@@ -4,6 +4,7 @@ import { getCountryDigests, isTruncatedDigest } from '@/lib/digests'
 import { getAllOpeds, getAllFrenchOpeds, frenchOpinionUrl } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
 import { frenchDigestUrl, listFrenchDigests } from '@/lib/french'
+import { REVIEW_ORDER, REVIEW_PUBLISH_DATE, reviewPublished } from '@/lib/review'
 
 export const revalidate = 300
 
@@ -71,5 +72,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries]
+  const reviewEntries: MetadataRoute.Sitemap = reviewPublished()
+    ? ['', ...REVIEW_ORDER.map((c) => `/${c}`)].map((suffix) => ({
+        url: `${BASE}/review/2026${suffix}`,
+        lastModified: new Date(REVIEW_PUBLISH_DATE),
+        changeFrequency: 'yearly' as const,
+        priority: 0.8,
+      }))
+    : []
+
+  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries, ...reviewEntries]
 }
