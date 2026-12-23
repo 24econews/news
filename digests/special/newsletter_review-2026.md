@@ -2,7 +2,7 @@
 
 Before we take our holiday break, here is our special edition on the year that is ending: a review of 2026 for each of the eight economies we cover, and a piece from each of our eight columnists judging their own calls and setting out the questions that will decide 2027.
 
-The reviews cover growth, prices, currencies, public finances and trade, and each closes with what to watch next year. For the months before our daily coverage of a country began, they draw on official statistics and published press reports. The columns disagree with one another on purpose, so read the ones that challenge you most. All sixteen pieces are collected on one page: [2026 in Review](https://www.24econews.com/review/2026).
+The reviews cover growth, prices, currencies, public finances and trade, and each closes with what to watch next year. For the months before our daily coverage of a country began, they draw on official statistics and published press reports. The columns disagree with one another on purpose, so read the ones that challenge you most. All sixteen pieces are collected on one page: [2026 Mercosur in Review](https://www.24econews.com/review/2026).
 
 If this edition is useful, forward it to colleagues who follow the region, and tell us what you think at contact-the-team@24econews.com. Daily briefings resume on Monday, January 4, and this newsletter on Friday, January 8. Happy holidays.
 

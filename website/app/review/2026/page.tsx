@@ -7,7 +7,7 @@ import { buildOpinionUrl } from '@/lib/slugify'
 import { extractOpedExcerpt } from '@/lib/oped'
 
 const BASE = 'https://www.24econews.com'
-const TITLE = '2026 in Review — South America’s economic year, country by country'
+const TITLE = '2026 Mercosur in Review — South America’s economic year, country by country'
 const DESCRIPTION =
   'Eight countries, one year: how Argentina, Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia came through 2026 — and what our columnists will be watching in 2027.'
 
@@ -29,7 +29,7 @@ export default async function Review2026Page() {
       <section className="bg-slate-900 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
           <span className="text-xs font-bold uppercase tracking-widest text-red-400">Special edition</span>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 mb-4 font-serif">2026 in Review</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 mb-4 font-serif">2026 Mercosur in Review</h1>
           <p className="text-slate-300 text-lg max-w-3xl leading-relaxed">{DESCRIPTION}</p>
         </div>
       </section>

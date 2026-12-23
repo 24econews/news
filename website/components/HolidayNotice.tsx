@@ -30,7 +30,7 @@ export default function HolidayNotice({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
           <>
             {' '}
             <Link href="/review/2026" className="font-semibold underline hover:text-red-900">
-              {lang === 'fr' ? 'Lire notre bilan 2026 (en anglais) →' : 'Read our 2026 in Review →'}
+              {lang === 'fr' ? 'Lire notre bilan 2026 du Mercosur (en anglais) →' : 'Read our 2026 Mercosur in Review →'}
             </Link>
           </>
         )}

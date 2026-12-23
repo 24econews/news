@@ -55,7 +55,7 @@ export default async function CountryReviewPage({ params }: { params: Promise<{ 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <Link href="/review/2026" className="text-sm text-slate-500 hover:text-slate-900 transition-colors">
-          ← 2026 in Review
+          ← 2026 Mercosur in Review
         </Link>
         <p className="text-xs font-bold uppercase tracking-widest text-red-600 mt-6 mb-3">
           {c.flag}&nbsp; {c.name} · 2026 in review
