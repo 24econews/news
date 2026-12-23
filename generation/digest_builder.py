@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 from datetime import date
 from typing import List
 
@@ -225,11 +226,19 @@ def _correct_ungrounded(narrative: str, articles_text: str, digest_date: date, c
     for fix in fixes if isinstance(fixes, list) else []:
         original, replacement = fix.get("original", ""), fix.get("replacement", "")
         if original and original in corrected and replacement.strip() != original.strip():
+            before = {i["claim"].lower() for i in find_unverified(original, articles_text, multilingual=True, ref_year=digest_date.year)}
+            after = {i["claim"].lower() for i in find_unverified(replacement, articles_text, multilingual=True, ref_year=digest_date.year)}
+            if after - before:
+                logger.warning(f"[fact check] Rejected a replacement that adds unverified claims {sorted(after - before)}: {replacement!r}")
+                continue
+            if re.match(r"^#", original.strip()):
+                logger.warning(f"[fact check] Rejected a change to a heading: {original!r}")
+                continue
             corrected = corrected.replace(original, replacement.strip(), 1)
             applied += 1
             logger.info(f"[fact check] Replaced: {original!r} -> {replacement!r}")
     if not applied:
-        logger.info("[fact check] Sonnet found every flagged claim supported by the articles — no change.")
+        logger.info("[fact check] No correction applied (Sonnet found the claims supported, or its changes were rejected) — digest kept as written.")
         return narrative
 
     remaining = find_unverified(corrected, articles_text, multilingual=True, ref_year=digest_date.year)

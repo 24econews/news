@@ -81,9 +81,15 @@ ANCHOR_RE = re.compile(rf"since\s+(?:(?:early|late|mid)[\s-]+)?(?:{MONTHS}\s+)?(
 SPAN_RE = re.compile(rf"{NUM_WORD}[\s-](?:year|month|week|decade)s?\b|{NUM_WORD}\s+(?:years|decades|months)\b", re.IGNORECASE)
 
 
+TICKER_RE = re.compile(r"\((?:[^()]*?\b(?:HKEX|NYSE|Nasdaq|B3|BME|BYMA|BCS|BVL|BVC|BVMF|LSE|TSX|ASX|SSE|SZSE|TSE|Euronext|Xetra)\b[^()]*)\)", re.IGNORECASE)
+
+
 def _clean(text: str) -> str:
     text = LINK_TARGET_RE.sub("]", text)
-    return URL_RE.sub("", text)
+    text = URL_RE.sub("", text)
+    # Company headings and stock tickers are not claims to check.
+    text = re.sub(r"^#{1,6} .*$", "", text, flags=re.MULTILINE)
+    return TICKER_RE.sub("", text)
 
 
 def _words_to_number(phrase: str) -> float | None:
@@ -309,7 +315,12 @@ def find_unverified(text: str, corpus: str, multilingual: bool = False, ref_year
         small = kind == "plain" and "." not in raw and "," not in raw and v < 100
         if is_year or small:
             continue
-        pool = vals[kind] if kind != "plain" else vals["plain"] + vals["amount"]
+        if kind == "plain":
+            pool = vals["plain"] + vals["amount"]
+        elif kind == "bps":
+            pool = vals["bps"] + vals["plain"]
+        else:
+            pool = vals[kind]
         if not _found(v, pool):
             issues.append({"claim": m.group(0).strip(), "kind": "figure",
                            "sentence": _sentence_of(cleaned, m.start(), m.end())})
