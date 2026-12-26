@@ -1,0 +1,26 @@
+name: Preview OpEds (no commit)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Space-separated persona:date pairs, e.g. ricardo-almeida:2026-12-21"
+        required: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Generate to a scratch folder (writes nothing to the repo)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python generation/preview_opeds.py --out /tmp/oped_preview ${{ inputs.pairs }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oped-preview
+          path: /tmp/oped_preview/
