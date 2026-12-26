@@ -66,7 +66,7 @@ PROMPT = """You are the editor of 24EcoNews, an economic news site on South Amer
 
 Write the "Why it matters" box that opens today's digest: our own analysis, not a summary.
 
-- In 100 to 160 words, two short paragraphs.
+- 110 to 150 words in total, in two short paragraphs. This limit is strict: the box is cut if it runs longer.
 - First paragraph: what today's main development means and how it fits the trend of the past days or weeks in {country}. Connect it to something specific from the recent digests or the outlook.
 - Second paragraph: who is affected (savers, exporters, investors, the government's plans) and the one thing to watch next.
 - Be analytical and plain. No hype, no "In conclusion", no rhetorical questions, no first person, no headings, no bullet points, no bold.
@@ -82,6 +82,11 @@ RECENT DIGESTS:
 
 2026 OUTLOOK — WHAT TO WATCH IN 2027:
 {outlook}"""
+
+SHORTEN = """Shorten this text to between 110 and 150 words, in two paragraphs. Keep its meaning and its facts; add nothing new. Reply with the shortened text only.
+
+TEXT:
+{text}"""
 
 RETRY = """
 
@@ -153,6 +158,13 @@ def build_box(country: str, day: date, digest_text: str, folder: str) -> str | N
         issues = find_unverified(box, corpus, ref_year=day.year)
         if issues:
             logger.error(f"[{country}] Box left out, still unverified: {[i['claim'] for i in issues]}")
+            return None
+    if len(box.split()) > MAX_WORDS:
+        logger.info(f"[{country}] {len(box.split())} words — shortening")
+        box = tidy(call_sonnet(SHORTEN.format(text=box)))
+        issues = find_unverified(box, corpus, ref_year=day.year)
+        if issues:
+            logger.error(f"[{country}] Box left out after shortening, unverified: {[i['claim'] for i in issues]}")
             return None
     words = len(box.split())
     if not MIN_WORDS <= words <= MAX_WORDS:
