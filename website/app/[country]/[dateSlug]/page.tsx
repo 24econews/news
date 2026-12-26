@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getCountry, getActiveCountries } from '@/lib/countries'
-import { getDigest, getCountryDigests, extractTeaser, isTruncatedDigest } from '@/lib/digests'
+import { getDigest, getCountryDigests, extractTeaser, isTruncatedDigest, isThinDigest } from '@/lib/digests'
 import { buildDigestUrl } from '@/lib/slugify'
 import DigestViewer from '@/components/DigestViewer'
 import HolidayNotice, { isLastDigestBeforeBreak } from '@/components/HolidayNotice'
@@ -56,7 +56,7 @@ export async function generateMetadata({
         ? { languages: { en: url, fr: `${BASE}${frenchDigestUrl(country, date, french.title)}`, 'x-default': url } }
         : {}),
     },
-    ...(isTruncatedDigest(country, date) ? { robots: { index: false, follow: true } } : {}),
+    ...(isTruncatedDigest(country, date) || isThinDigest(digest.rawContent) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

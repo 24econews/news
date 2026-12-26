@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'About | 24EcoNews',
   description:
-    '24EcoNews is an independent economic news platform covering the Mercosur region — Argentina, Brazil, Chile, Uruguay, Paraguay, and Bolivia.',
+    '24EcoNews is an independent economic news platform covering the Mercosur region — Argentina, Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia.',
 }
 
 export default function AboutPage() {
@@ -13,7 +13,7 @@ export default function AboutPage() {
 
       <p className="text-slate-600 leading-relaxed mb-8">
         24EcoNews is an independent economic news platform covering the Mercosur region —
-        Argentina, Brazil, Chile, Uruguay, Paraguay, and Bolivia.
+        Argentina, Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia.
       </p>
 
       <p className="text-slate-600 leading-relaxed mb-10">
@@ -42,6 +42,11 @@ export default function AboutPage() {
           This is, by design, a mix of AI and editorial judgment: AI handles the heavy lifting of
           monitoring dozens of sources and drafting each day&apos;s narrative, while our editorial
           team sets the sourcing, reviews the output, and steers the coverage.
+        </p>
+        <p className="text-slate-600 leading-relaxed mb-4">
+          Each digest opens with a &ldquo;Why it matters&rdquo; box: our own analysis of how the day&apos;s news fits
+          the trend of recent weeks. How we source, check and correct our work is set out in our{' '}
+          <a href="/editorial-standards" className="text-red-600 hover:text-red-700 underline underline-offset-2">editorial standards</a>.
         </p>
         <p className="text-slate-600 leading-relaxed">
           Our weekly Mercosur Briefing is signed &quot;John Dominguez, Editor&quot; — a recurring

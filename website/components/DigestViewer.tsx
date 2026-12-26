@@ -26,6 +26,8 @@ const LABELS = {
     share: 'Share this digest',
     fallbackTitle: 'Economic Analysis',
     published: 'Published',
+    why: 'Why it matters',
+    correction: 'Correction',
   },
   fr: {
     coverage: 'À lire aussi',
@@ -34,6 +36,8 @@ const LABELS = {
     share: 'Partager cet article',
     fallbackTitle: 'Analyse économique',
     published: 'Publié',
+    why: 'Pourquoi c’est important',
+    correction: 'Correctif',
   },
 } as const
 
@@ -214,17 +218,41 @@ function RelatedOpinion({ opinion, lang = 'en' }: { opinion: RelatedOpinionLink 
 // survive the byline filter below and render visibly, in italics.
 const EDITORS_NOTE_RE = /^\*(Editor's note:.+)\*$/
 
+// Written by generation/why_it_matters.py: "## Why it matters", our own
+// short analysis, closed by a "---" line. Shown as a box above the narrative.
+function splitWhyItMatters(content: string): { why: string[]; rest: string } {
+  const m = content.match(/\n## Why it matters\n([\s\S]*?)\n---\n/)
+  if (!m || m.index === undefined) return { why: [], rest: content }
+  const why = m[1].split('\n\n').map((p) => p.trim()).filter(Boolean)
+  return { why, rest: content.slice(0, m.index) + '\n' + content.slice(m.index + m[0].length) }
+}
+
+function WhyItMatters({ paragraphs, lang = 'en' }: { paragraphs: string[]; lang?: Lang }) {
+  if (!paragraphs.length) return null
+  return (
+    <aside className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-6 sm:p-7" style={{ borderLeftWidth: '4px', borderLeftColor: '#d97706' }}>
+      <h2 className="text-xs font-bold uppercase tracking-widest text-amber-800 mb-3">{LABELS[lang].why}</h2>
+      {paragraphs.map((p, i) => (
+        <p key={i} className="text-slate-800 leading-relaxed mb-3 last:mb-0">{p}</p>
+      ))}
+    </aside>
+  )
+}
+
 function NarrativeContent({ rawContent, lang = 'en' }: { rawContent: string; lang?: Lang }) {
-  const { mainContent, coverageItems, opinion } = parseDigestSections(rawContent)
+  const sections = parseDigestSections(rawContent)
+  const { coverageItems, opinion } = sections
+  const { why, rest: mainContent } = splitWhyItMatters(sections.mainContent)
 
   const paragraphs = mainContent
     .split('\n\n')
     .map((p) => p.trim())
-    .filter((p) => p && !p.startsWith('#') && !p.startsWith('>'))
+    .filter((p) => p && p !== '---' && !p.startsWith('#') && !p.startsWith('>'))
     .filter((p) => EDITORS_NOTE_RE.test(p) || !/^\*[^*]+\*$/.test(p))
 
   return (
     <>
+      <WhyItMatters paragraphs={why} lang={lang} />
       <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
         <div className="prose prose-slate max-w-none">
           {paragraphs.map((p, i) => {
@@ -305,6 +333,11 @@ export default function DigestViewer({
               </span>
             ))}
           </div>
+          {digest.corrections?.map((c, i) => (
+            <p key={i} className="mt-4 text-sm text-slate-600 bg-slate-50 border-l-4 border-slate-400 px-4 py-2">
+              <span className="font-semibold text-slate-800">{t.correction} ({c.date}):</span> {c.text}
+            </p>
+          ))}
         </div>
 
           {/* Share bar */}

@@ -12,6 +12,7 @@ export default function Header() {
     { label: 'Home', href: '/' },
     { label: 'Countries', href: '/#countries' },
     { label: 'Opinion', href: '/opinion' },
+    { label: 'Weekly Briefing', href: '/briefing' },
     { label: 'Archive', href: '/archive' },
     { label: 'Search', href: '/search' },
     { label: 'About', href: '/about' },

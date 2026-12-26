@@ -5,14 +5,15 @@ import { countries, getActiveCountries, type Country } from '@/lib/countries'
 import { getCountryDigests, getDigest, formatDate, extractTeaser, type DigestContent } from '@/lib/digests'
 import { getAllOpeds, extractOpedExcerpt } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
-import HeroRotator from '@/components/HeroRotator'
+import { getAllBriefings } from '@/lib/weekly'
+import { reviewPublished } from '@/lib/review'
 import NewsletterSignup from '@/components/NewsletterSignup'
 
 const BASE = 'https://www.24econews.com'
 
 const SITE_TITLE = '24EcoNews — Global Economic Intelligence'
 const SITE_DESCRIPTION =
-  'Daily economic narratives from the world\'s most important emerging markets. Coverage of Argentina, Brazil, and the Mercosur region.'
+  'Daily economic coverage of Argentina, Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia: country digests with our analysis, a weekly briefing and opinion.'
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const activeCountries = getActiveCountries()
 
-  const [latestMetaEntries, allOpeds] = await Promise.all([
+  const [latestMetaEntries, allOpeds, briefings] = await Promise.all([
     Promise.all(
       activeCountries.map(async (c) => {
         const digests = await getCountryDigests(c.slug)
@@ -44,7 +45,11 @@ export default async function HomePage() {
       })
     ),
     getAllOpeds(),
+    getAllBriefings(),
   ])
+  const latestBriefing = briefings[0] ?? null
+  // The year-end special edition leads the page until the end of January.
+  const featureReview = reviewPublished() && new Date().toISOString().slice(0, 10) <= '2027-01-31'
   const latestMetaBySlug = Object.fromEntries(latestMetaEntries)
   const latestOpeds = allOpeds.slice(0, 3)
 
@@ -74,65 +79,63 @@ export default async function HomePage() {
     <div className="bg-white">
       <HolidayNotice />
 
-      {/* ── HERO / LEAD STORY — randomly rotates between countries on each load ── */}
-      {allWithContent.length > 0 && <HeroRotator items={allWithContent} />}
-
-      {/* ── NEWSLETTER SIGNUP ── */}
-      <section className="bg-slate-50 border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 mb-1">
-              Get the Weekly Mercosur Briefing in your inbox
-            </h2>
-            <p className="text-slate-500 text-sm">
-              One email every Friday. The region&apos;s biggest economic stories, distilled.
-            </p>
-          </div>
-          <NewsletterSignup />
-        </div>
-      </section>
-
-      {/* ── TODAY'S BRIEFINGS ── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-bold text-slate-900 mb-8 pl-4 border-l-4 border-red-600">
-          Today&apos;s Briefings
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {allWithContent.map(({ country: c, content, title }) => {
-            const teaser = extractTeaser(content.rawContent)
-            return (
-              <div
-                key={c.slug}
-                className="border border-slate-200 bg-white p-6 hover:shadow-md transition-shadow"
+      {/* ── FROM THE EDITORS — our original work leads the page ── */}
+      {(featureReview || latestBriefing) && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {featureReview ? (
+              <Link
+                href="/review/2026"
+                className="lg:col-span-2 block bg-slate-900 text-white p-8 sm:p-10 hover:bg-slate-800 transition-colors"
               >
-                <span className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3 block">
-                  {c.flag}&nbsp; {c.name}
+                <span className="text-xs font-bold uppercase tracking-widest text-amber-400">Special edition</span>
+                <h2 className="mt-3 text-3xl sm:text-4xl font-bold font-serif leading-tight">2026 Mercosur in Review</h2>
+                <p className="mt-4 text-slate-300 leading-relaxed max-w-xl">
+                  Eight economies, eight columnists, and what to watch in 2027: a review of the year for Argentina,
+                  Brazil, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia, and our columnists&apos; verdicts.
+                </p>
+                <span className="mt-6 inline-block text-sm font-semibold text-amber-400">Read the special edition →</span>
+              </Link>
+            ) : latestBriefing ? (
+              <Link
+                href={`/briefing/${latestBriefing.date}`}
+                className="lg:col-span-2 block bg-slate-900 text-white p-8 sm:p-10 hover:bg-slate-800 transition-colors"
+              >
+                <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                  Mercosur Weekly Briefing · {formatDate(latestBriefing.date)}
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 leading-snug mb-2 line-clamp-2">
-                  <Link
-                    href={buildDigestUrl(c.slug, content.date, title)}
-                    className="hover:text-red-600 transition-colors"
-                  >
-                    {title || 'Read Today\'s Analysis'}
-                  </Link>
-                </h3>
-                <p className="text-xs text-slate-500 mb-4">{formatDate(content.date)}</p>
-                {teaser && (
-                  <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
-                    {teaser}
-                  </p>
+                <h2 className="mt-3 text-3xl sm:text-4xl font-bold font-serif leading-tight">{latestBriefing.title}</h2>
+                {latestBriefing.standfirst && (
+                  <p className="mt-4 text-slate-300 leading-relaxed max-w-xl line-clamp-4">{latestBriefing.standfirst}</p>
                 )}
+                <span className="mt-6 inline-block text-sm font-semibold text-amber-400">Read the briefing →</span>
+              </Link>
+            ) : null}
+            <div className="flex flex-col gap-6">
+              {featureReview && latestBriefing && (
                 <Link
-                  href={buildDigestUrl(c.slug, content.date, title)}
-                  className="text-sm font-semibold text-red-600 hover:text-red-700 transition-colors"
+                  href={`/briefing/${latestBriefing.date}`}
+                  className="block border border-slate-200 p-6 hover:border-slate-400 hover:shadow-sm transition-all"
                 >
-                  Read Analysis →
+                  <span className="text-xs font-bold uppercase tracking-widest text-red-600">Weekly Briefing</span>
+                  <h3 className="mt-2 text-lg font-bold text-slate-900 font-serif leading-snug line-clamp-3">{latestBriefing.title}</h3>
+                  <p className="mt-2 text-xs text-slate-500">{formatDate(latestBriefing.date)} · John Dominguez, Editor</p>
+                </Link>
+              )}
+              <div className="border border-slate-200 p-6 bg-slate-50">
+                <p className="text-sm font-bold text-slate-900 mb-1">How we work</p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Local business press in eight countries, AI-assisted drafting, every figure checked against its
+                  source, and our own analysis on top.
+                </p>
+                <Link href="/editorial-standards" className="mt-3 inline-block text-sm font-semibold text-red-600 hover:text-red-700">
+                  Our editorial standards →
                 </Link>
               </div>
-            )
-          })}
-        </div>
-      </section>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── LATEST OPINION ── */}
       {latestOpeds.length > 0 && (
@@ -178,6 +181,63 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ── NEWSLETTER SIGNUP ── */}
+      <section className="bg-slate-50 border-y border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 mb-1">
+              Get the Weekly Mercosur Briefing in your inbox
+            </h2>
+            <p className="text-slate-500 text-sm">
+              One email every Friday. The region&apos;s biggest economic stories, distilled.
+            </p>
+          </div>
+          <NewsletterSignup />
+        </div>
+      </section>
+
+      {/* ── TODAY'S BRIEFINGS ── */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <h2 className="text-2xl font-bold text-slate-900 mb-8 pl-4 border-l-4 border-red-600">
+          Today&apos;s Country Digests
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {allWithContent.map(({ country: c, content, title }) => {
+            const teaser = extractTeaser(content.rawContent)
+            return (
+              <div
+                key={c.slug}
+                className="border border-slate-200 bg-white p-6 hover:shadow-md transition-shadow"
+              >
+                <span className="text-xs font-bold uppercase tracking-widest text-red-600 mb-3 block">
+                  {c.flag}&nbsp; {c.name}
+                </span>
+                <h3 className="text-xl font-bold text-slate-900 leading-snug mb-2 line-clamp-2">
+                  <Link
+                    href={buildDigestUrl(c.slug, content.date, title)}
+                    className="hover:text-red-600 transition-colors"
+                  >
+                    {title || 'Read Today\'s Analysis'}
+                  </Link>
+                </h3>
+                <p className="text-xs text-slate-500 mb-4">{formatDate(content.date)}</p>
+                {teaser && (
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
+                    {teaser}
+                  </p>
+                )}
+                <Link
+                  href={buildDigestUrl(c.slug, content.date, title)}
+                  className="text-sm font-semibold text-red-600 hover:text-red-700 transition-colors"
+                >
+                  Read Analysis →
+                </Link>
+              </div>
+            )
+          })}
+        </div>
+      </section>
 
       {/* ── COVERAGE MAP ── */}
       <section id="countries" className="border-t border-slate-100 bg-white">
@@ -231,8 +291,9 @@ export default async function HomePage() {
       <section className="bg-slate-50 border-t border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
           <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
-            24EcoNews delivers daily AI-powered economic intelligence on emerging markets.
-            Independent. Data-driven. Updated every morning.
+            24EcoNews covers the economies of South America every weekday: country digests with our own
+            analysis, a weekly briefing and eight opinion columnists.{' '}
+            <Link href="/editorial-standards" className="text-red-600 hover:text-red-700 font-medium">How we work →</Link>
           </p>
         </div>
       </section>

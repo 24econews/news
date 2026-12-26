@@ -11,6 +11,7 @@ import {
   RAW_BASE,
   fetchText,
   parseDigestMetadata,
+  parseCorrections,
   type DigestContent,
   type DigestMeta,
 } from './digests'
@@ -51,7 +52,7 @@ export async function getFrenchDigest(country: string, date: string): Promise<Di
   const rawContent = content
     .replace(/^(?:> )?TITLE:\s*[\s\S]+?(?=\n\s*\n)/m, '')
     .replace(/^(?:> )?(?:IMAGE_URL|IMAGE_THUMB|IMAGE_CREDIT|IMAGE_CREDIT_URL):.*\n?/gm, '')
-  return { ...meta, articles: [], rawContent }
+  return { ...meta, articles: [], rawContent, corrections: parseCorrections(content) }
 }
 
 // Dates of every French digest for a country, newest first.

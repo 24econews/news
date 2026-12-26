@@ -5,6 +5,7 @@ import { getAllOpeds, getAllFrenchOpeds, frenchOpinionUrl } from '@/lib/oped'
 import { buildDigestUrl, buildOpinionUrl } from '@/lib/slugify'
 import { frenchDigestUrl, listFrenchDigests } from '@/lib/french'
 import { REVIEW_ORDER, REVIEW_PUBLISH_DATE, reviewPublished } from '@/lib/review'
+import { listBriefingDates } from '@/lib/weekly'
 
 export const revalidate = 300
 
@@ -18,7 +19,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/fr`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE}/opinion`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/archive`, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${BASE}/search`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/briefing`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE}/editorial-standards`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${BASE}/author/john-dominguez`, changeFrequency: 'weekly', priority: 0.4 },
+    { url: `${BASE}/about`, changeFrequency: 'yearly', priority: 0.3 },
     ...countries.map((c) => ({
       url: `${BASE}/${c.slug}`,
       changeFrequency: 'daily' as const,
@@ -81,5 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     : []
 
-  return [...staticEntries, ...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries, ...reviewEntries]
+  const briefingEntries: MetadataRoute.Sitemap = (await listBriefingDates()).map((d) => ({
+    url: `${BASE}/briefing/${d}`,
+    lastModified: new Date(d),
+    changeFrequency: 'yearly' as const,
+    priority: 0.8,
+  }))
+
+  return [...staticEntries, ...briefingEntries, ...digestEntries, ...frenchEntries, ...opedEntries, ...frenchOpedEntries, ...reviewEntries]
 }

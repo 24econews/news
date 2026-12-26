@@ -14,6 +14,17 @@ export function isTruncatedDigest(country: string, date: string): boolean {
   return TRUNCATED_DIGESTS.has(`${country}|${date}`)
 }
 
+// A digest whose narrative is very short (a slow news day, a failed source)
+// adds little for search readers: it stays on the site but out of the index.
+export const THIN_DIGEST_WORDS = 400
+export function isThinDigest(rawContent: string): boolean {
+  const body = rawContent
+    .split(/\n(?:---\n)?## Related (?:Coverage|Opinion)/)[0]
+    .replace(/^>.*$/gm, '')
+    .replace(/^#.*$/gm, '')
+  return body.split(/\s+/).filter(Boolean).length < THIN_DIGEST_WORDS
+}
+
 const EDITORS_NOTE =
   "*Editor's note: this digest was cut short by a technical fault at the time of publication. We have kept it in the archive as published.*"
 
@@ -62,9 +73,26 @@ export interface DigestMeta {
   image_credit_url?: string
 }
 
+export interface Correction {
+  date: string
+  text: string
+}
+
 export interface DigestContent extends DigestMeta {
   articles: Article[]
   rawContent: string
+  corrections?: Correction[]
+}
+
+// Corrections are recorded in the digest file as metadata lines, placed
+// above the TITLE line (TITLE runs to the next blank line):
+//   > CORRECTION: 2026-12-22 — what was wrong and what changed.
+// The page shows each one as a dated note under the headline.
+export function parseCorrections(content: string): Correction[] {
+  return [...content.matchAll(/^>\s*CORRECTION:\s*(\d{4}-\d{2}-\d{2})\s*[—–-]\s*(.+)$/gm)].map((m) => ({
+    date: m[1],
+    text: m[2].trim(),
+  }))
 }
 
 export async function getAllDigests(): Promise<DigestMeta[]> {
@@ -146,7 +174,7 @@ export async function getDigest(
     .replace(/^(?:> )?(?:IMAGE_URL|IMAGE_THUMB|IMAGE_CREDIT|IMAGE_CREDIT_URL):.*\n?/gm, '')
   if (isTruncatedDigest(country, date)) rawContent = appendEditorsNote(rawContent)
   console.log(`[getDigest] ${country}/${date} title="${meta.title}"`)
-  return { ...meta, articles, rawContent }
+  return { ...meta, articles, rawContent, corrections: parseCorrections(displayContent) }
 }
 
 export async function searchDigests(

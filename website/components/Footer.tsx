@@ -13,12 +13,14 @@ export default function Footer() {
             <span className="text-slate-300">·</span>
             <span className="text-slate-500">Global Economic Intelligence</span>
           </div>
-          <div className="flex items-center gap-6 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
             <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
             <Link href="/opinion" className="hover:text-slate-900 transition-colors">Opinion</Link>
+            <Link href="/briefing" className="hover:text-slate-900 transition-colors">Weekly Briefing</Link>
             <Link href="/archive" className="hover:text-slate-900 transition-colors">Archive</Link>
             <Link href="/search" className="hover:text-slate-900 transition-colors">Search</Link>
             <Link href="/about" className="hover:text-slate-900 transition-colors">About</Link>
+            <Link href="/editorial-standards" className="hover:text-slate-900 transition-colors">Editorial Standards</Link>
             <Link href="/contact" className="hover:text-slate-900 transition-colors">Contact</Link>
             <Link href="/privacy" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
             <a
