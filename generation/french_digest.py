@@ -71,7 +71,7 @@ RÈGLES DE FOND
 RÈGLES DE STRUCTURE (impératives — le site lit ces repères)
 - Première ligne de ta réponse : « > TITLE: » suivi du titre en français, puis une ligne vide.
 - Puis le corps du texte, paragraphe par paragraphe, dans le même ordre, sans titre ni sous-titre ajouté.
-- Recopie EXACTEMENT, sans les traduire, ces lignes-repères quand elles existent : « --- », « ## Corporate Watch », « ## Related Coverage », « ## Related Opinion ». Le site les affiche lui-même en français.
+- Recopie EXACTEMENT, sans les traduire, ces lignes-repères quand elles existent : « --- », « ## Why it matters », « ## Corporate Watch », « ## Related Coverage », « ## Related Opinion ». Le site les affiche lui-même en français.
 - Sous-titres d'entreprises « ### Nom (Bourse: TICKER) » : recopie-les tels quels.
 - Dans « ## Related Coverage » : traduis la ligne en gras **…** et le paragraphe qui suit ; sur chaque ligne « → See also: 🇨🇱 Chile: Titre — /chemin », garde « → See also: », le drapeau et le chemin final (après « — ») exactement, et traduis seulement le nom du pays et le titre.
 - Dans « ## Related Opinion » : garde le lien [Titre](url) avec l'URL inchangée et traduis le titre ; garde le début « By » de la ligne de signature et traduis le reste.
@@ -102,7 +102,7 @@ def markers(text: str) -> list[str]:
     keep = []
     for ln in text.split("\n"):
         s = ln.strip()
-        if s in ("---", "## Corporate Watch", "## Related Coverage", "## Related Opinion") or s.startswith("### "):
+        if s in ("---", "## Why it matters", "## Corporate Watch", "## Related Coverage", "## Related Opinion") or s.startswith("### "):
             keep.append(s)
     return keep
 

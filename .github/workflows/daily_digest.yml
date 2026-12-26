@@ -134,6 +134,14 @@ jobs:
           cp config_colombia.yaml scheduler/config_colombia.yaml
           python scheduler/daily_pipeline.py --country colombia
 
+      # Never blocks the run: a digest whose box fails the figure check is left without one.
+      - name: Add Why it matters analysis
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python generation/why_it_matters.py --date "$RUN_DATE"
+
       - name: Cross-link stories across countries
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

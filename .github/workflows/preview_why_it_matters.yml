@@ -1,0 +1,22 @@
+name: Preview Why it matters (no commit)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Digest date to preview, e.g. 2026-12-23"
+        required: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Preview (prints, writes nothing)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python generation/why_it_matters.py --date "${{ inputs.date }}" --preview
