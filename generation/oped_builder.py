@@ -46,27 +46,39 @@ START_DATE = date(2026, 8, 3)
 
 OPED_WEEKDAYS = (0, 1, 3, 4)  # Monday, Tuesday, Thursday, Friday (Wednesday skipped)
 
-OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 600-800 word opinion column for 24EcoNews's Opinion section.
+TARGET_MIN_WORDS = 550
+TARGET_MAX_WORDS = 700
+# Above this, the column gets one tightening pass (see shorten_oped()).
+HARD_MAX_WORDS = 760
+
+OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 550-700 word opinion column for 24EcoNews's Opinion section.
 
 Your rhetorical style: {style}
 
-Below is recent factual reporting on Brazil and Mercosur economic and political developments.
+Below is recent factual reporting on economic and political developments in Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia.
 
-Before selecting your subject, briefly survey the grounding material from ALL EIGHT countries — Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, and Colombia — not just the country with the most coverage that week. Brazil often generates the most dramatic headlines simply due to its size and market attention, but do not default to it for that reason alone. Actively consider whether Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru, or Colombia offers a more genuinely contestable, opinion-worthy angle this week — a story where reasonable people looking at the same facts would draw different conclusions.
-
-Over time, this column should reflect the full breadth of the Mercosur region, not become a Brazil-only column. Weight your selection accordingly.
+CHOOSING THE SUBJECT
+Survey the material from all eight countries before choosing — not just the country with the most coverage. Brazil generates the most headlines because of its size; do not default to it for that reason.
 {country_nudge}
-Select the single most opinion-worthy story or tension from this material — something genuinely contestable, not settled consensus.
+Pick ONE story — a single decision, policy, data release or conflict — on which reasonable people looking at the same facts would disagree. The column is about that story only. Other countries or stories may appear in one sentence of comparison at most; never survey the region.
 
-Write a sharp, well-argued opinion piece from your stated ideological perspective. Your argument MUST be grounded in the real facts, figures, and events provided below — do not fabricate data, quotes, or events. You may interpret, emphasize, and draw conclusions the underlying reporting doesn't state explicitly, but the underlying facts must be real and traceable to the source material.
+THE ARGUMENT
+- State your thesis in the first two sentences, as a claim a reader could reject. Not a question, not "it is complicated", not a scene-setting anecdote.
+- Every paragraph must advance that single thesis. Use the facts as evidence for it, not as a tour of the data: at most two figures in any paragraph and about eight in the whole column. Choose the figures that prove the point and leave the rest out.
+- Include one paragraph that states the strongest objection to your thesis fairly, then answers it. Do not end that paragraph by conceding the argument away.
+- End with a commitment: what a named government, central bank or institution should do, or what will happen and by when if it does not. The last sentence is a statement, never a question.
+- Write with conviction from your stated perspective. Be willing to criticize your own side when the facts warrant it.
 
-Write with conviction and a clear point of view — this is opinion writing, not neutral reporting. Be willing to criticize your own 'side' when the facts warrant it; intellectual honesty matters more than ideological consistency.
+RULES THAT ARE NEVER BROKEN
+- Every fact, figure, date and event must come from the reporting below. Do not fabricate data, quotes or events. You may interpret and draw conclusions the reporting does not state.
+- If the reporting is thin on a point you want to make, argue it qualitatively. Never fill the gap with a figure, a group, a date or an event that is not in the reporting.
+- Attack policies, institutions, decisions and track records — never a person's character, and never a candidate or party as such. Never tell readers how to vote.
+- Describe corruption, fraud or incompetence only as a court, prosecutor, commission, auditor, regulator or official data reports it, and attribute it to that source.
+- Do not quote politicians or officials directly unless the exact words appear in the reporting.
+- Banned phrases: "masks", "paradox", "remains to be seen", "time will tell", "only time will tell", "none of this means", "make no mistake", "everyone knows", "at a crossroads", "a wake-up call".
 
-Structure: a sharp opening that states your thesis, 3-4 paragraphs of argument grounded in specific facts, a closing that doesn't hedge.
-
-Do not include a byline or title — just the piece itself.
-
-Do your survey and story selection silently. Your output is published exactly as written, so it must contain ONLY the column: no preliminary note explaining which story you chose or why, no "---" separator lines, and no references to "this week's material", "the grounding material", "the reporting provided" or "this column"."""
+FORMAT
+Do not include a byline or title — just the piece itself. Do your survey and story selection silently: your output is published exactly as written, so it must contain ONLY the column — no note explaining your choice, no "---" separator lines, no headings, and no references to "this week's material", "the grounding material", "the reporting provided" or "this column". Stay under 700 words."""
 
 # Word-boundary patterns for each country's name plus its common English
 # adjectival form (e.g. "Brazilian"), used to mechanically infer which
@@ -183,14 +195,14 @@ def get_recent_country_streak(before_day: date, lookback_files: int = 10) -> lis
     return countries
 
 
-def build_prompt(persona: Persona, digests: list[dict], force_non_brazil: bool = False) -> str:
+def build_prompt(persona: Persona, digests: list[dict], avoid_countries: list[str] | None = None) -> str:
     country_nudge = ""
-    if force_non_brazil:
+    if avoid_countries:
+        names = " or ".join(COUNTRY_DISPLAY_NAMES[c] for c in avoid_countries)
         country_nudge = (
-            "\nIMPORTANT: The last two published OpEd pieces both focused primarily on Brazil. "
-            "This piece MUST focus on a different country — Argentina, Chile, Uruguay, Paraguay, "
-            "Bolivia, Peru, or Colombia. Do not select Brazil as your subject this time, even if its news is more "
-            "dramatic.\n"
+            f"\nIMPORTANT: The two previous columns were about {names}. "
+            f"This column MUST be about a different country. Do not choose {names} as your subject, "
+            "even if its news is more dramatic.\n"
         )
 
     instructions = OPINION_PROMPT_TEMPLATE.format(
@@ -235,6 +247,30 @@ def generate_oped(prompt: str) -> str:
     return final_message.content[0].text.strip()
 
 
+SHORTEN_PROMPT = """The opinion column below is too long. Cut it to between 600 and 680 words.
+
+Keep the thesis in the first two sentences, the paragraph that answers the strongest objection, and the committed ending. Cut by removing secondary figures, repeated points and any sentence that does not advance the thesis. Do not add any new fact, figure or claim, and do not change any figure that stays.
+
+Return ONLY the shortened column, with no note, title or "---" lines.
+
+COLUMN:
+"""
+
+
+def shorten_oped(piece: str) -> str:
+    import anthropic
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+    response = client.messages.create(
+        model=MODEL,
+        max_tokens=2048,
+        messages=[{"role": "user", "content": SHORTEN_PROMPT + piece}],
+    )
+    return response.content[0].text.strip()
+
+
 def generate_headline(piece: str) -> str:
     import anthropic
     from dotenv import load_dotenv
@@ -251,9 +287,12 @@ def generate_headline(piece: str) -> str:
         messages=[{
             "role": "user",
             "content": (
-                "Write a headline (max 12 words) that captures the central thesis of "
-                "the opinion column below. It should read like an op-ed headline — "
-                "pointed and specific to the argument, not a generic topic summary.\n\n"
+                "Write a headline (max 12 words) that states the central argument of "
+                "the opinion column below as a claim, with an active verb, the way a "
+                "newspaper op-ed headline does — e.g. 'Chile Should Cut Rates Now, Not "
+                "in March'. Name the country or institution. No questions, no colons "
+                "used to split a topic from a teaser, and never the words 'masks', "
+                "'paradox', 'cannot hide' or 'reveals'.\n\n"
                 "Return ONLY the final headline, nothing else.\n\n" + piece
             ),
         }],
@@ -277,10 +316,11 @@ def strip_planning_note(piece: str) -> str:
     return piece.strip()
 
 
-def save_oped(persona: Persona, day: date, headline: str, piece: str) -> str:
+def save_oped(persona: Persona, day: date, headline: str, piece: str, out_dir: str | None = None) -> str:
     piece = strip_planning_note(piece)
-    os.makedirs(OPED_OUTPUT_DIR, exist_ok=True)
-    path = os.path.join(OPED_OUTPUT_DIR, f"{persona.slug}_{day.isoformat()}.md")
+    out_dir = out_dir or OPED_OUTPUT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"{persona.slug}_{day.isoformat()}.md")
     metadata = (
         f"> PERSONA: {persona.name}\n"
         f"> LENS: {persona.lens_short}\n"
@@ -294,7 +334,7 @@ def save_oped(persona: Persona, day: date, headline: str, piece: str) -> str:
     return path
 
 
-def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, persona_slug: str | None = None) -> None:
+def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, persona_slug: str | None = None, output_dir: str | None = None) -> None:
     day = date.fromisoformat(date_arg) if date_arg else date.today()
 
     if not is_oped_day(day):
@@ -315,7 +355,7 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
 
     logger.info(f"=== OpEd for {day.isoformat()} ({day.strftime('%A')}) — columnist: {persona.name} ===")
 
-    existing_path = os.path.join(OPED_OUTPUT_DIR, f"{persona.slug}_{day.isoformat()}.md")
+    existing_path = os.path.join(output_dir or OPED_OUTPUT_DIR, f"{persona.slug}_{day.isoformat()}.md")
     if not dry_run and os.path.exists(existing_path) and not force:
         raise FileExistsError(
             f"{existing_path} already exists — pass --force to regenerate and overwrite it."
@@ -328,11 +368,12 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
         )
 
     recent_countries = get_recent_country_streak(day)
-    force_non_brazil = len(recent_countries) >= 2 and recent_countries[0] == "brazil" and recent_countries[1] == "brazil"
-    if force_non_brazil:
-        logger.info(f"Last 2 published pieces were both Brazil-focused ({recent_countries[:2]}) — forcing a non-Brazil subject this run")
+    # Never the same country as either of the two previous columns.
+    avoid_countries = list(dict.fromkeys(recent_countries[:2]))
+    if avoid_countries:
+        logger.info(f"Previous two columns were about {avoid_countries} — this one must be about another country")
 
-    prompt = build_prompt(persona, digests, force_non_brazil)
+    prompt = build_prompt(persona, digests, avoid_countries)
 
     if dry_run:
         print(f"=== DRY RUN — OpEd for {day.isoformat()} ({day.strftime('%A')}) ===\n")
@@ -347,7 +388,7 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
         for d in digests:
             print(f"  - [{d['country']}] {d['date']}: {d['title']}")
         print(f"\nRecent country streak (newest first, up to 10): {recent_countries}")
-        print(f"Force non-Brazil this run: {force_non_brazil}")
+        print(f"Countries to avoid this run: {avoid_countries}")
         print(f"\nWould save to: {os.path.join(OPED_OUTPUT_DIR, f'{persona.slug}_{day.isoformat()}.md')}")
         print("\n--- FULL PROMPT ---\n")
         print(prompt)
@@ -356,11 +397,14 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
 
     logger.info("Generating OpEd piece via Claude Sonnet…")
     piece = strip_planning_note(generate_oped(prompt))
+    if len(piece.split()) > HARD_MAX_WORDS:
+        logger.info(f"Column is {len(piece.split())} words — running one tightening pass")
+        piece = strip_planning_note(shorten_oped(piece))
 
     logger.info("Generating headline via Claude Haiku…")
     headline = generate_headline(piece)
 
-    path = save_oped(persona, day, headline, piece)
+    path = save_oped(persona, day, headline, piece, out_dir=output_dir)
     logger.info(f"OpEd piece saved to {path}")
 
     word_count = len(piece.split())
@@ -371,8 +415,8 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
     print(f"Headline: {headline}")
     print(f"Word count: {word_count}")
     print(f"Inferred subject country: {inferred_country or 'unclear'}")
-    if not (600 <= word_count <= 800):
-        logger.warning(f"Word count {word_count} is outside the target 600-800 range.")
+    if not (TARGET_MIN_WORDS <= word_count <= HARD_MAX_WORDS):
+        logger.warning(f"Word count {word_count} is outside the target {TARGET_MIN_WORDS}-{TARGET_MAX_WORDS} range.")
 
 
 if __name__ == "__main__":
@@ -382,10 +426,11 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Show persona selection and prompt without calling the API or saving")
     parser.add_argument("--force", action="store_true", help="Overwrite an existing OpEd file for this persona/date instead of erroring")
     parser.add_argument("--persona", default=None, choices=sorted(PERSONAS_BY_SLUG), help="TESTING ONLY: override the rotation and force a specific persona by slug")
+    parser.add_argument("--output-dir", default=None, help="TESTING ONLY: write the column to this folder instead of digests/opinion/")
     args = parser.parse_args()
 
     try:
-        run(args.date, args.dry_run, args.lookback_days, args.force, args.persona)
+        run(args.date, args.dry_run, args.lookback_days, args.force, args.persona, args.output_dir)
     except Exception as exc:
         logger.error(f"OpEd generation failed: {exc}")
         print(f"ERROR: {exc}", file=sys.stderr)
