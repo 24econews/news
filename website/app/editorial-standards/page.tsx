@@ -54,7 +54,7 @@ export default function EditorialStandardsPage() {
 
       <H2>How AI is used</H2>
       <p className="mb-4">
-        We use AI openly, and every AI-assisted piece is labelled. Software gathers the day&apos;s reporting; an AI
+        We use AI openly, and our daily digests are labelled as AI-generated analysis. Software gathers the day&apos;s reporting; an AI
         model ranks the stories by economic significance and drafts one narrative per country. A second step writes
         the <strong className="text-slate-800">&ldquo;Why it matters&rdquo;</strong> box at the top of each digest:
         our own analysis of how the day&apos;s news fits the trend of recent weeks, drawn from our archive. Stories
@@ -82,9 +82,8 @@ export default function EditorialStandardsPage() {
         Our daily digests and the weekly briefing aim to be neutral reporting. Opinion is published separately,
         under a clear &ldquo;Opinion&rdquo; label, by eight recurring columnists, each with a declared perspective:
         market-liberal, social-democratic, regional-sovereigntist, geopolitical-realist, institutionalist, and
-        specialists in agriculture, technology and commodities. The columnists are editorial personas: each column is
-        drafted with AI to that perspective and must rest on facts from our own reporting. Their views are theirs, not
-        those of 24EcoNews.
+        specialists in agriculture, technology and commodities. Each column must rest on facts from our own reporting.
+        The columnists&apos; views are their own, not those of 24EcoNews.
       </p>
 
       <H2>Bylines</H2>
