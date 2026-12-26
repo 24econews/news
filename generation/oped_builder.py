@@ -49,7 +49,7 @@ OPED_WEEKDAYS = (0, 1, 3, 4)  # Monday, Tuesday, Thursday, Friday (Wednesday ski
 TARGET_MIN_WORDS = 550
 TARGET_MAX_WORDS = 700
 # Above this, the column gets one revision pass (see revise_oped()).
-HARD_MAX_WORDS = 710
+HARD_MAX_WORDS = 700
 
 OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 550-700 word opinion column for 24EcoNews's Opinion section.
 
@@ -271,7 +271,7 @@ def oped_problems(piece: str) -> list[str]:
     words = len(piece.split())
     if words > HARD_MAX_WORDS:
         problems.append(
-            f"It is {words} words. Cut it to between 580 and 660 words by removing secondary "
+            f"It is {words} words. Cut it to between 560 and 640 words (count them) by removing secondary "
             "figures, repeated points and any sentence that does not advance the thesis."
         )
     for pat in BANNED_PATTERNS:
@@ -332,7 +332,7 @@ def generate_headline(piece: str) -> str:
                 "the opinion column below as a claim, with an active verb, the way a "
                 "newspaper op-ed headline does — e.g. 'Chile Should Cut Rates Now, Not "
                 "in March'. Title Case, no final period. It must not claim more than the "
-                "column argues. Name the country or institution. No questions, no colons "
+                "column argues: use the column's own recommendation, in its own terms. Name the country or institution. No questions, no colons "
                 "used to split a topic from a teaser, and never the words 'masks', "
                 "'paradox', 'cannot hide' or 'reveals'.\n\n"
                 "Return ONLY the final headline, nothing else.\n\n" + piece
