@@ -331,8 +331,8 @@ def generate_headline(piece: str) -> str:
                 "Write a headline (max 12 words) that states the central argument of "
                 "the opinion column below as a claim, with an active verb, the way a "
                 "newspaper op-ed headline does — e.g. 'Chile Should Cut Rates Now, Not "
-                "in March'. Title Case, no final period. It must not claim more than the "
-                "column argues: use the column's own recommendation, in its own terms. Name the country or institution. No questions, no colons "
+                "in March'. Title Case, no final period."
+                " Name the country or institution. No questions, no colons "
                 "used to split a topic from a teaser, and never the words 'masks', "
                 "'paradox', 'cannot hide' or 'reveals'.\n\n"
                 "Return ONLY the final headline, nothing else.\n\n" + piece
