@@ -48,7 +48,7 @@ OPED_WEEKDAYS = (0, 1, 3, 4)  # Monday, Tuesday, Thursday, Friday (Wednesday ski
 
 TARGET_MIN_WORDS = 550
 TARGET_MAX_WORDS = 700
-# Above this, the column gets one tightening pass (see shorten_oped()).
+# Above this, the column gets one revision pass (see revise_oped()).
 HARD_MAX_WORDS = 710
 
 OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 550-700 word opinion column for 24EcoNews's Opinion section.
@@ -56,7 +56,7 @@ OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 550-700 word opin
 Your rhetorical style: {style}
 
 The question only you ask: {angle}
-Seven other columnists with different perspectives write for this section. Choose a story where your question gives an argument they would not make, and answer that question.
+Choose a story where that question gives an argument a columnist with a different perspective would not make, and answer it. Never mention other columnists, "my column", "this column" or "the question" in the text — readers see only your argument.
 
 Below is recent factual reporting on economic and political developments in Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia.
 
@@ -72,7 +72,7 @@ THE ARGUMENT
 - End with a commitment: what a named government, central bank or institution should do, or what will happen if it does not. The last sentence is a statement, never a question.
 - Predictions are qualitative or use only thresholds that appear in the reporting. Never invent a forecast number (an exchange rate, a growth rate, a date) of your own.
 - Do not do your own arithmetic. Use figures exactly as the reporting gives them; never compute a new total, difference, share or loss.
-- Write with conviction from your stated perspective. Be willing to criticize your own side when the facts warrant it.
+- Write with conviction from your stated perspective. Be willing to criticize your own side when the facts warrant it — by holding it to your principles, never by abandoning them. Your conclusion must be one your perspective would reach; if the honest conclusion of a story runs against your principles, choose a different story.
 
 RULES THAT ARE NEVER BROKEN
 - Every fact, figure, date and event must come from the reporting below. Do not fabricate data, quotes or events. You may interpret and draw conclusions the reporting does not state.
@@ -257,17 +257,48 @@ def generate_oped(prompt: str) -> str:
     return final_message.content[0].text.strip()
 
 
-SHORTEN_PROMPT = """The opinion column below is too long. Cut it to between 580 and 660 words.
+BANNED_PATTERNS = [
+    r"\bmask(?:s|ed|ing)?\b", r"\bparadox", r"remains to be seen", r"time will tell",
+    r"none of this means", r"make no mistake", r"everyone knows", r"at a crossroads",
+    r"wake-up call", r"other columnists?", r"\bmy column\b", r"\bthis column\b",
+    r"\bthe question (?:that defines|only)",
+]
 
-Keep the thesis in the first two sentences, the paragraph that answers the strongest objection, and the committed ending. Cut by removing secondary figures, repeated points and any sentence that does not advance the thesis. Do not add any new fact, figure or claim, and do not change any figure that stays.
 
-Return ONLY the shortened column, with no note, title or "---" lines.
+def oped_problems(piece: str) -> list[str]:
+    """Mechanical checks on a draft column; each problem is an instruction for revise_oped()."""
+    problems = []
+    words = len(piece.split())
+    if words > HARD_MAX_WORDS:
+        problems.append(
+            f"It is {words} words. Cut it to between 580 and 660 words by removing secondary "
+            "figures, repeated points and any sentence that does not advance the thesis."
+        )
+    for pat in BANNED_PATTERNS:
+        for m in re.finditer(pat, piece, re.IGNORECASE):
+            start = piece.rfind(".", 0, m.start()) + 1
+            end = piece.find(".", m.end())
+            sentence = piece[start:end + 1 if end != -1 else len(piece)].strip()
+            problems.append(f"Rewrite this sentence without the phrase \"{m.group(0)}\": {sentence}")
+    last = piece.strip().split("\n")[-1].strip()
+    if last.endswith("?"):
+        problems.append("The last sentence is a question. End with a statement that commits.")
+    return problems
+
+
+REVISE_PROMPT = """Revise the opinion column below to fix these problems:
+
+{problems}
+
+Keep the thesis in the first two sentences, the paragraph that answers the strongest objection, and the committed ending. Change nothing else. Do not add any new fact, figure or claim, and do not change any figure that stays.
+
+Return ONLY the revised column, with no note, title or "---" lines.
 
 COLUMN:
 """
 
 
-def shorten_oped(piece: str) -> str:
+def revise_oped(piece: str, problems: list[str]) -> str:
     import anthropic
     from dotenv import load_dotenv
 
@@ -276,7 +307,7 @@ def shorten_oped(piece: str) -> str:
     response = client.messages.create(
         model=MODEL,
         max_tokens=2048,
-        messages=[{"role": "user", "content": SHORTEN_PROMPT + piece}],
+        messages=[{"role": "user", "content": REVISE_PROMPT.format(problems="\n".join(f"- {p}" for p in problems)) + piece}],
     )
     return response.content[0].text.strip()
 
@@ -300,7 +331,8 @@ def generate_headline(piece: str) -> str:
                 "Write a headline (max 12 words) that states the central argument of "
                 "the opinion column below as a claim, with an active verb, the way a "
                 "newspaper op-ed headline does — e.g. 'Chile Should Cut Rates Now, Not "
-                "in March'. Title Case, no final period. Name the country or institution. No questions, no colons "
+                "in March'. Title Case, no final period. It must not claim more than the "
+                "column argues. Name the country or institution. No questions, no colons "
                 "used to split a topic from a teaser, and never the words 'masks', "
                 "'paradox', 'cannot hide' or 'reveals'.\n\n"
                 "Return ONLY the final headline, nothing else.\n\n" + piece
@@ -407,9 +439,13 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
 
     logger.info("Generating OpEd piece via Claude Sonnet…")
     piece = strip_planning_note(generate_oped(prompt))
-    if len(piece.split()) > HARD_MAX_WORDS:
-        logger.info(f"Column is {len(piece.split())} words — running one tightening pass")
-        piece = strip_planning_note(shorten_oped(piece))
+    problems = oped_problems(piece)
+    if problems:
+        logger.info(f"Revising the column for {len(problems)} problem(s): {problems}")
+        piece = strip_planning_note(revise_oped(piece, problems))
+        remaining = oped_problems(piece)
+        if remaining:
+            logger.warning(f"Problems left after revision: {remaining}")
 
     logger.info("Generating headline via Claude Haiku…")
     headline = generate_headline(piece)
