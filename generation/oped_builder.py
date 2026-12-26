@@ -49,24 +49,29 @@ OPED_WEEKDAYS = (0, 1, 3, 4)  # Monday, Tuesday, Thursday, Friday (Wednesday ski
 TARGET_MIN_WORDS = 550
 TARGET_MAX_WORDS = 700
 # Above this, the column gets one tightening pass (see shorten_oped()).
-HARD_MAX_WORDS = 760
+HARD_MAX_WORDS = 710
 
 OPINION_PROMPT_TEMPLATE = """You are {name}, {lens}, writing a 550-700 word opinion column for 24EcoNews's Opinion section.
 
 Your rhetorical style: {style}
+
+The question only you ask: {angle}
+Seven other columnists with different perspectives write for this section. Choose a story where your question gives an argument they would not make, and answer that question.
 
 Below is recent factual reporting on economic and political developments in Brazil, Argentina, Chile, Uruguay, Paraguay, Bolivia, Peru and Colombia.
 
 CHOOSING THE SUBJECT
 Survey the material from all eight countries before choosing — not just the country with the most coverage. Brazil generates the most headlines because of its size; do not default to it for that reason.
 {country_nudge}
-Pick ONE story — a single decision, policy, data release or conflict — on which reasonable people looking at the same facts would disagree. The column is about that story only. Other countries or stories may appear in one sentence of comparison at most; never survey the region.
+Pick ONE story that your question fits — a single decision, policy, data release or conflict — on which reasonable people looking at the same facts would disagree. The column is about that story only. Other countries or stories may appear in one sentence of comparison at most; never survey the region.
 
 THE ARGUMENT
 - State your thesis in the first two sentences, as a claim a reader could reject. Not a question, not "it is complicated", not a scene-setting anecdote.
 - Every paragraph must advance that single thesis. Use the facts as evidence for it, not as a tour of the data: at most two figures in any paragraph and about eight in the whole column. Choose the figures that prove the point and leave the rest out.
 - Include one paragraph that states the strongest objection to your thesis fairly, then answers it. Do not end that paragraph by conceding the argument away.
-- End with a commitment: what a named government, central bank or institution should do, or what will happen and by when if it does not. The last sentence is a statement, never a question.
+- End with a commitment: what a named government, central bank or institution should do, or what will happen if it does not. The last sentence is a statement, never a question.
+- Predictions are qualitative or use only thresholds that appear in the reporting. Never invent a forecast number (an exchange rate, a growth rate, a date) of your own.
+- Do not do your own arithmetic. Use figures exactly as the reporting gives them; never compute a new total, difference, share or loss.
 - Write with conviction from your stated perspective. Be willing to criticize your own side when the facts warrant it.
 
 RULES THAT ARE NEVER BROKEN
@@ -75,7 +80,7 @@ RULES THAT ARE NEVER BROKEN
 - Attack policies, institutions, decisions and track records — never a person's character, and never a candidate or party as such. Never tell readers how to vote.
 - Describe corruption, fraud or incompetence only as a court, prosecutor, commission, auditor, regulator or official data reports it, and attribute it to that source.
 - Do not quote politicians or officials directly unless the exact words appear in the reporting.
-- Banned phrases: "masks", "paradox", "remains to be seen", "time will tell", "only time will tell", "none of this means", "make no mistake", "everyone knows", "at a crossroads", "a wake-up call".
+- Banned words and phrases: "mask" or "masks" in any form, "paradox", "remains to be seen", "time will tell", "only time will tell", "none of this means", "make no mistake", "everyone knows", "at a crossroads", "a wake-up call".
 
 FORMAT
 Do not include a byline or title — just the piece itself. Do your survey and story selection silently: your output is published exactly as written, so it must contain ONLY the column — no note explaining your choice, no "---" separator lines, no headings, and no references to "this week's material", "the grounding material", "the reporting provided" or "this column". Stay under 700 words."""
@@ -169,25 +174,29 @@ def _strip_oped_body(content: str) -> str:
     return body.rsplit("\n---\n", 1)[0].strip()
 
 
-def get_recent_country_streak(before_day: date, lookback_files: int = 10) -> list[str]:
-    """Return inferred primary countries for the most recent published pieces before before_day, newest first."""
-    if not os.path.isdir(OPED_OUTPUT_DIR):
-        return []
+def get_recent_country_streak(before_day: date, lookback_files: int = 10, extra_dir: str | None = None) -> list[str]:
+    """Return inferred primary countries for the most recent published pieces before before_day, newest first.
 
+    extra_dir (preview runs only): columns written there replace the
+    published column of the same date, so a sequence of preview runs sees
+    its own earlier output, as the real rotation would.
+    """
     filename_re = re.compile(r"^([a-z-]+)_(\d{4}-\d{2}-\d{2})\.md$")
-    dated_files = []
-    for fname in os.listdir(OPED_OUTPUT_DIR):
-        match = filename_re.match(fname)
-        if not match:
+    by_date: dict[date, str] = {}
+    for folder in [OPED_OUTPUT_DIR, extra_dir]:
+        if not folder or not os.path.isdir(folder):
             continue
-        file_date = date.fromisoformat(match.group(2))
-        if file_date < before_day:
-            dated_files.append((file_date, fname))
-    dated_files.sort(key=lambda t: t[0], reverse=True)
+        for fname in os.listdir(folder):
+            match = filename_re.match(fname)
+            if not match:
+                continue
+            file_date = date.fromisoformat(match.group(2))
+            if file_date < before_day:
+                by_date[file_date] = os.path.join(folder, fname)
 
     countries = []
-    for _, fname in dated_files[:lookback_files]:
-        with open(os.path.join(OPED_OUTPUT_DIR, fname), encoding="utf-8") as f:
+    for file_date in sorted(by_date, reverse=True)[:lookback_files]:
+        with open(by_date[file_date], encoding="utf-8") as f:
             body = _strip_oped_body(f.read())
         country = infer_primary_country(body)
         if country:
@@ -209,6 +218,7 @@ def build_prompt(persona: Persona, digests: list[dict], avoid_countries: list[st
         name=persona.name,
         lens=persona.lens_full,
         style=persona.style,
+        angle=persona.angle or "What does your perspective see in this story that others miss?",
         country_nudge=country_nudge,
     )
 
@@ -247,7 +257,7 @@ def generate_oped(prompt: str) -> str:
     return final_message.content[0].text.strip()
 
 
-SHORTEN_PROMPT = """The opinion column below is too long. Cut it to between 600 and 680 words.
+SHORTEN_PROMPT = """The opinion column below is too long. Cut it to between 580 and 660 words.
 
 Keep the thesis in the first two sentences, the paragraph that answers the strongest objection, and the committed ending. Cut by removing secondary figures, repeated points and any sentence that does not advance the thesis. Do not add any new fact, figure or claim, and do not change any figure that stays.
 
@@ -290,14 +300,14 @@ def generate_headline(piece: str) -> str:
                 "Write a headline (max 12 words) that states the central argument of "
                 "the opinion column below as a claim, with an active verb, the way a "
                 "newspaper op-ed headline does — e.g. 'Chile Should Cut Rates Now, Not "
-                "in March'. Name the country or institution. No questions, no colons "
+                "in March'. Title Case, no final period. Name the country or institution. No questions, no colons "
                 "used to split a topic from a teaser, and never the words 'masks', "
                 "'paradox', 'cannot hide' or 'reveals'.\n\n"
                 "Return ONLY the final headline, nothing else.\n\n" + piece
             ),
         }],
     )
-    return response.content[0].text.strip()
+    return response.content[0].text.strip().strip('"').rstrip(".")
 
 
 def strip_planning_note(piece: str) -> str:
@@ -367,7 +377,7 @@ def run(date_arg: str | None, dry_run: bool, lookback_days: int, force: bool, pe
             f"No digest material found in the {lookback_days} days ending {day.isoformat()} — aborting"
         )
 
-    recent_countries = get_recent_country_streak(day)
+    recent_countries = get_recent_country_streak(day, extra_dir=output_dir)
     # Never the same country as either of the two previous columns.
     avoid_countries = list(dict.fromkeys(recent_countries[:2]))
     if avoid_countries:

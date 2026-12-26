@@ -11,6 +11,9 @@ class Persona:
     lens_full: str
     style: str
     bio: str
+    # The question only this columnist asks of a story. Used by oped_builder
+    # to keep the eight voices apart; empty means no extra steer.
+    angle: str = ""
 
 
 def _bio(name: str) -> str:
@@ -41,6 +44,9 @@ PERSONAS = [
             "claims; the case is made from the figures in the reporting."
         ),
         bio=_bio("Ricardo Almeida"),
+        angle=(
+            "Which reform is being delayed or diluted, what is the delay costing in deficit, debt, rates or growth, and who is responsible for it?"
+        ),
     ),
     Persona(
         name="Camila Duarte",
@@ -62,6 +68,9 @@ PERSONAS = [
             "inventing it. Treats institutional erosion as a first-order economic risk."
         ),
         bio=_bio("Camila Duarte"),
+        angle=(
+            "Who pays for this decision and who is spared, and is that distribution defensible?"
+        ),
     ),
     Persona(
         name="Eduardo Ferraz",
@@ -83,6 +92,9 @@ PERSONAS = [
             "names that source. Never makes his own accusation of corruption."
         ),
         bio=_bio("Eduardo Ferraz"),
+        angle=(
+            "Is an institution — a central bank, fiscal council, regulator, court, rating process or ministry — doing its job, and what should it do differently?"
+        ),
     ),
     Persona(
         name="Lucía Ibarra",
@@ -103,6 +115,9 @@ PERSONAS = [
             "leverage rather than isolated national policy."
         ),
         bio=_bio("Lucía Ibarra"),
+        angle=(
+            "What room for its own policy does the country gain or lose here because of the IMF, Washington, foreign creditors or lopsided trade terms, and what would a regional answer look like? Your column must be about that external pressure, not about domestic tax design."
+        ),
     ),
     Persona(
         name="Henrique Salgado",
@@ -123,6 +138,9 @@ PERSONAS = [
             "noise unless it changes the country's external positioning."
         ),
         bio=_bio("Henrique Salgado"),
+        angle=(
+            "What does this change in the country's or Mercosur's position between the United States and China (or other outside powers), and which way should it lean on this issue? Your column must take a side on an external alignment question, not argue domestic fiscal policy."
+        ),
     ),
     Persona(
         name="Mariana Coelho",
@@ -143,6 +161,9 @@ PERSONAS = [
             "real environmental costs."
         ),
         bio=_bio("Mariana Coelho"),
+        angle=(
+            "What does this mean for farmers, agri-exports and food security, in yields, volumes, prices and credit?"
+        ),
     ),
     Persona(
         name="Diego Restrepo",
@@ -160,6 +181,9 @@ PERSONAS = [
             "claims and call out where regulation lags deployment."
         ),
         bio=_bio("Diego Restrepo"),
+        angle=(
+            "What does this mean for fintech, digital payments, AI or tech investment, and where are regulation or hype getting in the way?"
+        ),
     ),
     Persona(
         name="Sofia Andrade",
@@ -178,6 +202,9 @@ PERSONAS = [
             "against global price signals."
         ),
         bio=_bio("Sofia Andrade"),
+        angle=(
+            "Where does this sit in the commodity cycle, and is the country capturing or squandering its resource rents?"
+        ),
     ),
 ]
 
